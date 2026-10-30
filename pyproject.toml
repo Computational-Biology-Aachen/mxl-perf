@@ -1,0 +1,58 @@
+[project]
+name = "mxl-perf"
+version = "0.1.0"
+description = "How fast can lowerable MxlPy models integrate? Strategies, timings and profiles."
+requires-python = ">=3.13"
+dependencies = [
+    "cffi>=2.0",
+    "diffrax>=0.7",
+    "jax>=0.7",
+    "llvmlite>=0.45",
+    "matplotlib>=3.10",
+    "memray>=1.17",
+    "mxlmodels",
+    "mxlpy",
+    "numba>=0.68.0",
+    "wasmtime>=30",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3.3", "ruff>=0.16.9"]
+
+[tool.uv]
+package = true
+exclude-newer = "3 days"
+exclude-newer-package = { mxlpy = false, mxlmodels = false }
+
+[tool.uv.sources]
+mxlmodels = { path = "../../pkg-py/mxl-models", editable = true }
+mxlpy = { path = "../../pkg-py/MxlPy", editable = true }
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mxl_perf"]
+
+
+[tool.ruff]
+line-length = 88
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "COM812", "CPY001", "D", "E501", "S101", "PLR2004", "ANN401", "T201", "S603", "S607",
+    "PLC0415", # heavy libraries stay out of cases that don't use them, so they can't skew memory
+    "B023",    # microbenchmark closures run inside the loop that defines them
+    "B008",    # same: default arguments deliberately bind per-case values
+    "FBT003",  # ctypes and matplotlib calls with plain flags
+    "SLF001",  # reuses MxlPy private helpers, as MxlPy itself isn't modified here
+    "ARG002",  # strategies share one interface
+    "PERF401", # the report builds its table rows step by step
+    "PLW0108", # the JAX lambda is the code that was measured
+    "C901", "PLR0911", "PLR0913", "PLR0917",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"src/mxl_perf/report.py" = ["RUF001"] # report text uses × and µ

@@ -1,0 +1,131 @@
+{
+  "retained_kb": 325.630859375,
+  "peak_kb": 855.5126953125,
+  "top_retained": [
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:290",
+      "kb": 286.515625,
+      "count": 4
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/common.py:347",
+      "kb": 13.2265625,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/lib/_twodim_base_impl.py:237",
+      "kb": 13.2265625,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:54",
+      "kb": 2.578125,
+      "count": 51
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:341",
+      "kb": 1.546875,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:548",
+      "kb": 1.0546875,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:127",
+      "kb": 1.0546875,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:483",
+      "kb": 0.828125,
+      "count": 4
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_external/array_api_compat/numpy/_aliases.py:94",
+      "kb": 0.548828125,
+      "count": 12
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:92",
+      "kb": 0.42578125,
+      "count": 3
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/common.py:380",
+      "kb": 0.4140625,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:24",
+      "kb": 0.4140625,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.py:626",
+      "kb": 0.3515625,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_lib/_util.py:1138",
+      "kb": 0.34375,
+      "count": 5
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:363",
+      "kb": 0.2109375,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:331",
+      "kb": 0.203125,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:123",
+      "kb": 0.1875,
+      "count": 6
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:109",
+      "kb": 0.15625,
+      "count": 7
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:335",
+      "kb": 0.15625,
+      "count": 1
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:156",
+      "kb": 0.15625,
+      "count": 1
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:150",
+      "kb": 0.15625,
+      "count": 1
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:23",
+      "kb": 0.15625,
+      "count": 1
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:549",
+      "kb": 0.140625,
+      "count": 1
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:99",
+      "kb": 0.1328125,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/_ufunc_config.py:489",
+      "kb": 0.1328125,
+      "count": 2
+    }
+  ]
+}

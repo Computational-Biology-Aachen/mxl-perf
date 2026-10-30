@@ -1,0 +1,132 @@
+ib64/libc.so.6
+1.98K consumed over 1 calls from:
+    0x7fc7210026af
+      in /home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy.libs/libquadmath-96973f99-934c22de.so.0.0.0
+    call_init::call_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:74
+      in /lib64/ld-linux-x86-64.so.2
+    call_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:26
+    _dl_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:121
+      in /lib64/ld-linux-x86-64.so.2
+    _dl_start_user
+      in /lib64/ld-linux-x86-64.so.2
+
+1.38K peak memory consumed over 6 calls from
+_gfortrani_xmalloc
+  in /home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0
+512B consumed over 1 calls from:
+    _gfortrani_fbuf_init
+      in /home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0
+    _gfortrani_init_units
+      in /home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0
+    init
+      in /home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0
+    call_init::call_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:74
+      in /lib64/ld-linux-x86-64.so.2
+    call_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:26
+    _dl_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:121
+      in /lib64/ld-linux-x86-64.so.2
+    _dl_start_user
+      in /lib64/ld-linux-x86-64.so.2
+512B consumed over 1 calls from:
+    _gfortrani_fbuf_init
+      in /home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0
+    _gfortrani_init_units
+      in /home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0
+    init
+      in /home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0
+    call_init::call_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:74
+      in /lib64/ld-linux-x86-64.so.2
+    call_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:26
+    _dl_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:121
+      in /lib64/ld-linux-x86-64.so.2
+    _dl_start_user
+      in /lib64/ld-linux-x86-64.so.2
+256B consumed over 1 calls from:
+    _gfortrani_fbuf_init
+      in /home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0
+    _gfortrani_init_units
+      in /home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0
+    init
+      in /home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0
+    call_init::call_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:74
+      in /lib64/ld-linux-x86-64.so.2
+    call_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:26
+    _dl_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:121
+      in /lib64/ld-linux-x86-64.so.2
+    _dl_start_user
+      in /lib64/ld-linux-x86-64.so.2
+32B consumed over 1 calls from:
+    _gfortrani_fbuf_init
+      in /home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0
+    _gfortrani_init_units
+      in /home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0
+    init
+      in /home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0
+    call_init::call_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:74
+      in /lib64/ld-linux-x86-64.so.2
+    call_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:26
+    _dl_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:121
+      in /lib64/ld-linux-x86-64.so.2
+    _dl_start_user
+      in /lib64/ld-linux-x86-64.so.2
+32B consumed over 1 calls from:
+    _gfortrani_fbuf_init
+      in /home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0
+    _gfortrani_init_units
+      in /home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0
+    init
+      in /home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy.libs/libgfortran-040039e1-0352e75f.so.5.0.0
+    call_init::call_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:74
+      in /lib64/ld-linux-x86-64.so.2
+    call_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:26
+    _dl_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:121
+      in /lib64/ld-linux-x86-64.so.2
+    _dl_start_user
+      in /lib64/ld-linux-x86-64.so.2
+  and 32B from 1 other places
+
+
+MOST TEMPORARY ALLOCATIONS
+1 temporary allocations of 3 allocations in total (33.33%) from
+__GI__IO_file_doallocate
+  in /lib64/libc.so.6
+1 temporary allocations of 1 allocations in total (100.00%) from:
+    __GI__IO_doallocbuf
+      in /lib64/libc.so.6
+    __GI__IO_file_underflow
+      in /lib64/libc.so.6
+    __GI__IO_default_uflow
+      in /lib64/libc.so.6
+    __GI__IO_getline_info
+      in /lib64/libc.so.6
+    fgets
+      in /lib64/libc.so.6
+    main
+      at /home/marvin/git/0-admin/misc/mxl-perf/c/driver.c:92
+      in /home/marvin/git/0-admin/misc/mxl-perf/build/driver-zhu2009-C1
+
+
+total runtime: 0.09s.
+calls to allocation functions: 68 (781/s)
+temporary memory allocations: 1 (11/s)
+peak heap memory consumption: 191.81K
+peak RSS (including heaptrack overhead): 11.60M
+total memory leaked: 25.28K

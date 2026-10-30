@@ -1,0 +1,173 @@
+{
+  "total_num_allocations": 223487,
+  "total_bytes_allocated": 22276893,
+  "allocation_size_histogram": [
+    {
+      "min_bytes": 0,
+      "max_bytes": 16,
+      "count": 464
+    },
+    {
+      "min_bytes": 17,
+      "max_bytes": 36,
+      "count": 73633
+    },
+    {
+      "min_bytes": 37,
+      "max_bytes": 80,
+      "count": 69839
+    },
+    {
+      "min_bytes": 81,
+      "max_bytes": 175,
+      "count": 34673
+    },
+    {
+      "min_bytes": 176,
+      "max_bytes": 381,
+      "count": 41459
+    },
+    {
+      "min_bytes": 382,
+      "max_bytes": 827,
+      "count": 3367
+    },
+    {
+      "min_bytes": 828,
+      "max_bytes": 1795,
+      "count": 20
+    },
+    {
+      "min_bytes": 1796,
+      "max_bytes": 3891,
+      "count": 27
+    },
+    {
+      "min_bytes": 3892,
+      "max_bytes": 8434,
+      "count": 4
+    },
+    {
+      "min_bytes": 8435,
+      "max_bytes": 18280,
+      "count": 1
+    }
+  ],
+  "allocator_type_distribution": {
+    "PYMALLOC_MALLOC": 213762,
+    "PYMALLOC_REALLOC": 9719,
+    "PYMALLOC_CALLOC": 6
+  },
+  "top_allocations_by_size": [
+    {
+      "location": "calculate_inpl:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/types.py:501",
+      "size": 8059936
+    },
+    {
+      "location": "_get_args:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/_kinetic_builder.py:2891",
+      "size": 2099968
+    },
+    {
+      "location": "_get_args:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/_kinetic_builder.py:2886",
+      "size": 1868240
+    },
+    {
+      "location": "__call__:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/_kinetic_builder.py:3249",
+      "size": 1235200
+    },
+    {
+      "location": "calculate_inpl:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/types.py:353",
+      "size": 1096368
+    }
+  ],
+  "top_allocations_by_count": [
+    {
+      "location": "calculate_inpl:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/types.py:501",
+      "count": 54044
+    },
+    {
+      "location": "__call__:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/_kinetic_builder.py:3250",
+      "count": 23160
+    },
+    {
+      "location": "__call__:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/_kinetic_builder.py:3249",
+      "count": 19300
+    },
+    {
+      "location": "_get_args:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/_kinetic_builder.py:2891",
+      "count": 15442
+    },
+    {
+      "location": "_enzyme_atp_dependent:/home/marvin/git/0-admin/pkg-py/mxl-models/src/mxlmodels/zhu2009.py:45",
+      "count": 14833
+    }
+  ],
+  "top_modules_by_allocation_size": [
+    {
+      "module": "mxlpy",
+      "num_allocations": 181431,
+      "total_bytes": 19246664
+    },
+    {
+      "module": "scipy",
+      "num_allocations": 24326,
+      "total_bytes": 2437322
+    },
+    {
+      "module": "mxlmodels",
+      "num_allocations": 15798,
+      "total_bytes": 379152
+    },
+    {
+      "module": "numpy",
+      "num_allocations": 1906,
+      "total_bytes": 210279
+    },
+    {
+      "module": "src",
+      "num_allocations": 26,
+      "total_bytes": 3476
+    }
+  ],
+  "top_modules_by_allocation_count": [
+    {
+      "module": "mxlpy",
+      "num_allocations": 181431,
+      "total_bytes": 19246664
+    },
+    {
+      "module": "scipy",
+      "num_allocations": 24326,
+      "total_bytes": 2437322
+    },
+    {
+      "module": "mxlmodels",
+      "num_allocations": 15798,
+      "total_bytes": 379152
+    },
+    {
+      "module": "numpy",
+      "num_allocations": 1906,
+      "total_bytes": 210279
+    },
+    {
+      "module": "src",
+      "num_allocations": 26,
+      "total_bytes": 3476
+    }
+  ],
+  "metadata": {
+    "start_time": "2026-10-30 18:09:04.603000+01:00",
+    "end_time": "2026-10-30 18:09:04.772000+01:00",
+    "total_allocations": 446862,
+    "total_frames": 0,
+    "peak_memory": 178772,
+    "command_line": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/profile_target.py memray P0 zhu2009 lsoda 1e-8 1e-8 /home/marvin/git/0-admin/misc/mxl-perf/profiles/zhu2009/P0",
+    "pid": 241392,
+    "main_thread_id": 1,
+    "python_allocator": "pymalloc",
+    "has_native_traces": true,
+    "trace_python_allocators": true,
+    "file_format": 0
+  }
+}

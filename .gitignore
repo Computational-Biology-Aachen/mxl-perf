@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+build/
+profiles/**/*.bin
+profiles/**/perf.data*
+node_modules/
+node/.wat/
+profiles/**/*.perf.data
+profiles/**/*.zst
+profiles/**/*.dhat.json
+profiles/**/*.perf.report.txt
+.pixi/

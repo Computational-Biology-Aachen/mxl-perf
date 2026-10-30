@@ -1,0 +1,173 @@
+{
+  "total_num_allocations": 50016469,
+  "total_bytes_allocated": 5592976603,
+  "allocation_size_histogram": [
+    {
+      "min_bytes": 0,
+      "max_bytes": 21,
+      "count": 14721
+    },
+    {
+      "min_bytes": 22,
+      "max_bytes": 64,
+      "count": 26449208
+    },
+    {
+      "min_bytes": 65,
+      "max_bytes": 186,
+      "count": 13378835
+    },
+    {
+      "min_bytes": 187,
+      "max_bytes": 534,
+      "count": 9984881
+    },
+    {
+      "min_bytes": 535,
+      "max_bytes": 1530,
+      "count": 73330
+    },
+    {
+      "min_bytes": 1531,
+      "max_bytes": 4379,
+      "count": 46250
+    },
+    {
+      "min_bytes": 4380,
+      "max_bytes": 12529,
+      "count": 41811
+    },
+    {
+      "min_bytes": 12530,
+      "max_bytes": 35840,
+      "count": 27432
+    },
+    {
+      "min_bytes": 35841,
+      "max_bytes": 102516,
+      "count": 0
+    },
+    {
+      "min_bytes": 102517,
+      "max_bytes": 293232,
+      "count": 1
+    }
+  ],
+  "allocator_type_distribution": {
+    "PYMALLOC_MALLOC": 47252716,
+    "PYMALLOC_REALLOC": 2757257,
+    "PYMALLOC_CALLOC": 6496
+  },
+  "top_allocations_by_size": [
+    {
+      "location": "calculate_inpl:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/types.py:501",
+      "size": 1915397136
+    },
+    {
+      "location": "calculate_inpl:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/types.py:353",
+      "size": 1460074832
+    },
+    {
+      "location": "_get_args:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/_kinetic_builder.py:2891",
+      "size": 699029792
+    },
+    {
+      "location": "_get_args:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/_kinetic_builder.py:2886",
+      "size": 272123456
+    },
+    {
+      "location": "__call__:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/_kinetic_builder.py:3249",
+      "size": 219303424
+    }
+  ],
+  "top_allocations_by_count": [
+    {
+      "location": "calculate_inpl:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/types.py:501",
+      "count": 10802235
+    },
+    {
+      "location": "calculate_inpl:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/types.py:353",
+      "count": 9841107
+    },
+    {
+      "location": "__call__:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/_kinetic_builder.py:3250",
+      "count": 5633632
+    },
+    {
+      "location": "_get_args:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/_kinetic_builder.py:2891",
+      "count": 5139926
+    },
+    {
+      "location": "__call__:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/_kinetic_builder.py:3249",
+      "count": 3426616
+    }
+  ],
+  "top_modules_by_allocation_size": [
+    {
+      "module": "mxlpy",
+      "num_allocations": 36828449,
+      "total_bytes": 5040496348
+    },
+    {
+      "module": "mxlmodels",
+      "num_allocations": 11867792,
+      "total_bytes": 298366320
+    },
+    {
+      "module": "scipy",
+      "num_allocations": 1142737,
+      "total_bytes": 227580052
+    },
+    {
+      "module": "numpy",
+      "num_allocations": 177465,
+      "total_bytes": 26530407
+    },
+    {
+      "module": "src",
+      "num_allocations": 26,
+      "total_bytes": 3476
+    }
+  ],
+  "top_modules_by_allocation_count": [
+    {
+      "module": "mxlpy",
+      "num_allocations": 36828449,
+      "total_bytes": 5040496348
+    },
+    {
+      "module": "mxlmodels",
+      "num_allocations": 11867792,
+      "total_bytes": 298366320
+    },
+    {
+      "module": "scipy",
+      "num_allocations": 1142737,
+      "total_bytes": 227580052
+    },
+    {
+      "module": "numpy",
+      "num_allocations": 177465,
+      "total_bytes": 26530407
+    },
+    {
+      "module": "src",
+      "num_allocations": 26,
+      "total_bytes": 3476
+    }
+  ],
+  "metadata": {
+    "start_time": "2026-10-30 15:51:02.540000+01:00",
+    "end_time": "2026-10-30 15:51:30.524000+01:00",
+    "total_allocations": 100032585,
+    "total_frames": 0,
+    "peak_memory": 895620,
+    "command_line": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/profile_target.py memray P0 ebeling2026 radau 1e-8 1e-8 /home/marvin/git/0-admin/misc/mxl-perf/profiles/ebeling2026/P0",
+    "pid": 188877,
+    "main_thread_id": 1,
+    "python_allocator": "pymalloc",
+    "has_native_traces": true,
+    "trace_python_allocators": true,
+    "file_format": 0
+  }
+}

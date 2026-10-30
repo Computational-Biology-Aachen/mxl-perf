@@ -1,0 +1,131 @@
+{
+  "retained_kb": 26.96875,
+  "peak_kb": 172.07421875,
+  "top_retained": [
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:290",
+      "kb": 18.359375,
+      "count": 4
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1376",
+      "kb": 2.3671875,
+      "count": 101
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1290",
+      "kb": 1.96875,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1333",
+      "kb": 0.875,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:102",
+      "kb": 0.42578125,
+      "count": 3
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:379",
+      "kb": 0.3046875,
+      "count": 1
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:143",
+      "kb": 0.3046875,
+      "count": 1
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.py:626",
+      "kb": 0.3046875,
+      "count": 1
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1291",
+      "kb": 0.28125,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1339",
+      "kb": 0.20703125,
+      "count": 3
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:123",
+      "kb": 0.1875,
+      "count": 6
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:156",
+      "kb": 0.15625,
+      "count": 1
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:150",
+      "kb": 0.15625,
+      "count": 1
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:23",
+      "kb": 0.15625,
+      "count": 1
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:24",
+      "kb": 0.140625,
+      "count": 9
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:356",
+      "kb": 0.1328125,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:173",
+      "kb": 0.1328125,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/common.py:53",
+      "kb": 0.1015625,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:97",
+      "kb": 0.0859375,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:139",
+      "kb": 0.078125,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/profile_target.py:94",
+      "kb": 0.0625,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1351",
+      "kb": 0.0546875,
+      "count": 1
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:124",
+      "kb": 0.0390625,
+      "count": 1
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:157",
+      "kb": 0.03125,
+      "count": 1
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:176",
+      "kb": 0.0234375,
+      "count": 1
+    }
+  ]
+}

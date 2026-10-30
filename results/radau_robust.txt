@@ -1,0 +1,8 @@
+hairer                                   1e-06 time geo 1.00 worst 1.00 | err ratio geo 1.00 worst 1 [zaks2012:3e-05 zhu_2005:4e-11 zhu_2009:1e-07] fails []
+hairer                                   1e-08 time geo 1.00 worst 1.00 | err ratio geo 1.00 worst 1 [zaks2012:1e-07 zhu_2005:2e-11 zhu_2009:5e-09] fails []
+hess=1                                   1e-06 time geo 0.93 worst 1.17 | err ratio geo 1.03 worst 6 [davis2017:2e-07 zhu_2005:7e-11 saadat2021:6e-13] fails []
+hess=1                                   1e-08 time geo 0.94 worst 1.14 | err ratio geo 1.03 worst 6 [elowitz2000_repressilator:2e-07 ebeling_2026:3e-07 saadat2021:6e-13] fails []
+hess=1,thet=0.05,nit=10                  1e-06 time geo 0.88 worst 1.32 | err ratio geo 3.34 worst 1289392 [sird:5e-03 sir:8e-03 salvatori2022:1e-01] fails []
+hess=1,thet=0.05,nit=10                  1e-08 time geo 0.88 worst 1.20 | err ratio geo 2.93 worst 78431 [zaks2012:1e-05 zhu_2005:8e-08 salvatori2022:2e-04] fails []
+hess=1,thet=0.05,nit=10,quot2=1.5,growth=8 1e-06 time geo 0.93 worst 1.25 | err ratio geo 1.52 worst 37 [sird:1e-03 matuszynska2016_npq:2e-05 lam2026:3e-07] fails []
+hess=1,thet=0.05,nit=10,quot2=1.5,growth=8 1e-08 time geo 0.94 worst 1.27 | err ratio geo 1.34 worst 51 [selkov1968_glycolysis_oscillator:9e-07 sird:6e-05 tripartite_dynamics:1e-06] fails []

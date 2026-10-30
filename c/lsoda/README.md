@@ -1,0 +1,1 @@
+`lsoda.c` and `lsoda.h` are unchanged copies from scipy 1.18.1 (`scipy/integrate/src`), the code `solve_ivp(method="LSODA")` runs. See `SCIPY-LICENSE.txt`. `blaslapack_declarations.h` is a small replacement, and `../lsoda_wrapper.c` drives the solver the way scipy's `LSODA` class does.

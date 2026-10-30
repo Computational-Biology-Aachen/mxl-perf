@@ -1,0 +1,12 @@
+{
+  "name": "mxl-perf-node",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@computational-biology-aachen/mxlweb-core": "file:../../../pkg-js/mxlweb-core"
+  },
+  "devDependencies": {
+    "svelte": ">=5.57.2",
+    "tsx": "^4.23.15"
+  }
+}

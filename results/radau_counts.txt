@@ -1,0 +1,8 @@
+## hess=1
+poolman2000      1e-08     0.631 ms err 8.4e-09 nfcn   1095 njac   85 acc  121 rej   1 ndec  129 nsol   323 idid 1
+matuszynska2019  1e-08     3.314 ms err 8.1e-09 nfcn   2123 njac  172 acc  179 rej   3 ndec  199 nsol   648 idid 1
+ebeling2026      1e-08    16.684 ms err 2.7e-07 nfcn   2948 njac  289 acc  339 rej  11 ndec  325 nsol   869 idid 1
+## hess=1 thet=0.05 nit=10 quot2=1.5 growth=8
+poolman2000      1e-08     0.514 ms err 1.7e-08 nfcn   1335 njac   22 acc  135 rej   3 ndec   71 nsol   398 idid 1
+matuszynska2019  1e-08     2.610 ms err 1.6e-08 nfcn   2344 njac   92 acc  183 rej   0 ndec  122 nsol   720 idid 1
+ebeling2026      1e-08     8.919 ms err 7.8e-08 nfcn   3568 njac   74 acc  366 rej   8 ndec  180 nsol  1067 idid 1

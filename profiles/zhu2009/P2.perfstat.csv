@@ -1,0 +1,14 @@
+# started on Fri Oct 30 18:12:13 2026
+
+<not counted>,,cpu_atom/cycles/u,0,0.00,,
+18999024983,,cpu_core/cycles/u,3998897702,100.00,,
+<not counted>,,cpu_atom/instructions/u,0,0.00,,
+58035627608,,cpu_core/instructions/u,3998897702,100.00,,
+<not counted>,,cpu_atom/cache-misses/u,0,0.00,,
+483674,,cpu_core/cache-misses/u,3998897702,100.00,,
+<not counted>,,cpu_atom/cache-references/u,0,0.00,,
+18711338,,cpu_core/cache-references/u,3998897702,100.00,,
+<not counted>,,cpu_atom/branch-misses/u,0,0.00,,
+45242253,,cpu_core/branch-misses/u,3998897702,100.00,,
+<not counted>,,cpu_atom/branches/u,0,0.00,,
+11842612114,,cpu_core/branches/u,3998897702,100.00,,

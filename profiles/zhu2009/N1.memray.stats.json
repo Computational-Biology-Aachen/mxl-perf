@@ -1,0 +1,143 @@
+{
+  "total_num_allocations": 106,
+  "total_bytes_allocated": 58693,
+  "allocation_size_histogram": [
+    {
+      "min_bytes": 0,
+      "max_bytes": 65,
+      "count": 38
+    },
+    {
+      "min_bytes": 66,
+      "max_bytes": 137,
+      "count": 48
+    },
+    {
+      "min_bytes": 138,
+      "max_bytes": 286,
+      "count": 15
+    },
+    {
+      "min_bytes": 287,
+      "max_bytes": 595,
+      "count": 3
+    },
+    {
+      "min_bytes": 596,
+      "max_bytes": 1238,
+      "count": 1
+    },
+    {
+      "min_bytes": 1239,
+      "max_bytes": 2574,
+      "count": 0
+    },
+    {
+      "min_bytes": 2575,
+      "max_bytes": 5349,
+      "count": 0
+    },
+    {
+      "min_bytes": 5350,
+      "max_bytes": 11116,
+      "count": 0
+    },
+    {
+      "min_bytes": 11117,
+      "max_bytes": 23100,
+      "count": 0
+    },
+    {
+      "min_bytes": 23101,
+      "max_bytes": 47999,
+      "count": 1
+    }
+  ],
+  "allocator_type_distribution": {
+    "PYMALLOC_MALLOC": 103,
+    "CALLOC": 2,
+    "REALLOC": 1
+  },
+  "top_allocations_by_size": [
+    {
+      "location": "integrate:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:82",
+      "size": 50476
+    },
+    {
+      "location": "integrate:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:83",
+      "size": 1920
+    },
+    {
+      "location": "cast:/home/marvin/miniforge3/lib/python3.13/ctypes/__init__.py:541",
+      "size": 1408
+    },
+    {
+      "location": "integrate:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:86",
+      "size": 1096
+    },
+    {
+      "location": "run:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:268",
+      "size": 961
+    }
+  ],
+  "top_allocations_by_count": [
+    {
+      "location": "integrate:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:82",
+      "count": 25
+    },
+    {
+      "location": "integrate:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:83",
+      "count": 18
+    },
+    {
+      "location": "cast:/home/marvin/miniforge3/lib/python3.13/ctypes/__init__.py:541",
+      "count": 16
+    },
+    {
+      "location": "integrate:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:86",
+      "count": 14
+    },
+    {
+      "location": "run:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:268",
+      "count": 11
+    }
+  ],
+  "top_modules_by_allocation_size": [
+    {
+      "module": "src",
+      "num_allocations": 81,
+      "total_bytes": 55925
+    },
+    {
+      "module": "numpy",
+      "num_allocations": 25,
+      "total_bytes": 2768
+    }
+  ],
+  "top_modules_by_allocation_count": [
+    {
+      "module": "src",
+      "num_allocations": 81,
+      "total_bytes": 55925
+    },
+    {
+      "module": "numpy",
+      "num_allocations": 25,
+      "total_bytes": 2768
+    }
+  ],
+  "metadata": {
+    "start_time": "2026-10-30 18:13:57.038000+01:00",
+    "end_time": "2026-10-30 18:13:57.077000+01:00",
+    "total_allocations": 197,
+    "total_frames": 0,
+    "peak_memory": 52324,
+    "command_line": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/profile_target.py memray N1 zhu2009 lsoda 1e-8 1e-8 /home/marvin/git/0-admin/misc/mxl-perf/profiles/zhu2009/N1",
+    "pid": 242358,
+    "main_thread_id": 1,
+    "python_allocator": "pymalloc",
+    "has_native_traces": true,
+    "trace_python_allocators": true,
+    "file_format": 0
+  }
+}

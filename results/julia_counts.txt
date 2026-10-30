@@ -1,0 +1,3 @@
+poolman2000 nf=1457 nw=117 nsolve=863 njacs=14 nnonliniter=367 nnonlinconvfail=2 accept=123 reject=5
+matuszynska2019 nf=4202 nw=180 nsolve=1675 njacs=74 nnonliniter=748 nnonlinconvfail=20 accept=174 reject=5
+ebeling2026 nf=5193 nw=297 nsolve=2593 njacs=36 nnonliniter=1121 nnonlinconvfail=6 accept=335 reject=15

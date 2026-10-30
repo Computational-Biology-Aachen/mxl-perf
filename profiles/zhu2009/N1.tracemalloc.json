@@ -1,0 +1,41 @@
+{
+  "retained_kb": 1.2802734375,
+  "peak_kb": 2.5390625,
+  "top_retained": [
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:268",
+      "kb": 0.4443359375,
+      "count": 3
+    },
+    {
+      "where": "/home/marvin/miniforge3/lib/python3.13/ctypes/__init__.py:541",
+      "kb": 0.375,
+      "count": 4
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/_internal.py:267",
+      "kb": 0.25,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:78",
+      "kb": 0.1328125,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/profile_target.py:94",
+      "kb": 0.0625,
+      "count": 2
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:83",
+      "kb": 0.046875,
+      "count": 1
+    },
+    {
+      "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:86",
+      "kb": 0.03125,
+      "count": 1
+    }
+  ]
+}

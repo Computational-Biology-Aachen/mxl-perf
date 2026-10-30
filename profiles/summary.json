@@ -1,0 +1,4081 @@
+{
+  "ebeling2026": {
+    "P0": {
+      "perf_meta": {
+        "runs_stat": 2,
+        "runs_record": 2,
+        "nfev": 7437
+      },
+      "perf_stat": {
+        "cycles": 24877690669.0,
+        "instructions": 76809396807.0,
+        "cache-misses": 2237997.0,
+        "cache-references": 41496079.0,
+        "branch-misses": 128463159.0,
+        "branches": 14762744458.0
+      },
+      "perf_report": {
+        "categories": {
+          "python interpreter": 76.09999999999998,
+          "numpy": 11.190000000000007,
+          "libc (malloc, memcpy)": 2.6599999999999997,
+          "libm": 2.4899999999999998,
+          "blas/lapack": 0.33999999999999997
+        },
+        "top": [
+          {
+            "pct": 29.83,
+            "dso": "python3.13",
+            "symbol": "_PyEval_EvalFrameDefault                                                        "
+          },
+          {
+            "pct": 6.83,
+            "dso": "python3.13",
+            "symbol": "_Py_dict_lookup                                                                 "
+          },
+          {
+            "pct": 2.21,
+            "dso": "python3.13",
+            "symbol": "py_trampoline_evaluator                                                         "
+          },
+          {
+            "pct": 2.19,
+            "dso": "python3.13",
+            "symbol": "PyObject_GC_Del                                                                 "
+          },
+          {
+            "pct": 2.08,
+            "dso": "libm.so.6",
+            "symbol": "fetestexcept                                                                    "
+          },
+          {
+            "pct": 2.07,
+            "dso": "python3.13",
+            "symbol": "_PyFunction_Vectorcall                                                          "
+          },
+          {
+            "pct": 1.99,
+            "dso": "python3.13",
+            "symbol": "insertdict                                                                      "
+          },
+          {
+            "pct": 1.82,
+            "dso": "python3.13",
+            "symbol": "PyObject_Free                                                                   "
+          },
+          {
+            "pct": 1.71,
+            "dso": "python3.13",
+            "symbol": "_PyEval_FrameClearAndPop                                                        "
+          },
+          {
+            "pct": 1.62,
+            "dso": "python3.13",
+            "symbol": "PyObject_Malloc                                                                 "
+          },
+          {
+            "pct": 1.46,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "gentype_alloc                                                                   "
+          },
+          {
+            "pct": 1.45,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "convert_to_double                                                               "
+          },
+          {
+            "pct": 1.26,
+            "dso": "python3.13",
+            "symbol": "tupledealloc                                                                    "
+          },
+          {
+            "pct": 1.23,
+            "dso": "python3.13",
+            "symbol": "initialize_locals                                                               "
+          },
+          {
+            "pct": 1.2,
+            "dso": "libc.so.6",
+            "symbol": "__memset_avx2_unaligned_erms                                                    "
+          },
+          {
+            "pct": 1.12,
+            "dso": "python3.13",
+            "symbol": "PyNumber_Multiply                                                               "
+          },
+          {
+            "pct": 1.09,
+            "dso": "python3.13",
+            "symbol": "PyFunction_NewWithQualName                                                      "
+          },
+          {
+            "pct": 1.01,
+            "dso": "python3.13",
+            "symbol": "gen_iternext                                                                    "
+          },
+          {
+            "pct": 0.98,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "double_multiply                                                                 "
+          },
+          {
+            "pct": 0.93,
+            "dso": "python3.13",
+            "symbol": "dict_dealloc                                                                    "
+          },
+          {
+            "pct": 0.88,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "npy_get_floatstatus_barrier                                                     "
+          },
+          {
+            "pct": 0.81,
+            "dso": "python3.13",
+            "symbol": "PySequence_Tuple                                                                "
+          },
+          {
+            "pct": 0.76,
+            "dso": "python3.13",
+            "symbol": "dictiter_iternextitem                                                           "
+          },
+          {
+            "pct": 0.74,
+            "dso": "python3.13",
+            "symbol": "PyType_IsSubtype                                                                "
+          },
+          {
+            "pct": 0.72,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "npy_clear_floatstatus_barrier                                                   "
+          }
+        ]
+      },
+      "memray": {
+        "total_allocations": 50016469,
+        "total_bytes": 5592976603,
+        "peak_bytes": 895620,
+        "top_by_count": [
+          {
+            "where": "calculate_inpl:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/types.py:501",
+            "count": 10802235
+          },
+          {
+            "where": "calculate_inpl:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/types.py:353",
+            "count": 9841107
+          },
+          {
+            "where": "__call__:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/_kinetic_builder.py:3250",
+            "count": 5633632
+          },
+          {
+            "where": "_get_args:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/_kinetic_builder.py:2891",
+            "count": 5139926
+          },
+          {
+            "where": "__call__:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/_kinetic_builder.py:3249",
+            "count": 3426616
+          }
+        ],
+        "nfev": 7437
+      },
+      "tracemalloc": {
+        "retained_kb": 325.630859375,
+        "peak_kb": 855.5126953125,
+        "top_retained": [
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:290",
+            "kb": 286.515625,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/common.py:347",
+            "kb": 13.2265625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/lib/_twodim_base_impl.py:237",
+            "kb": 13.2265625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:54",
+            "kb": 2.578125,
+            "count": 51
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:341",
+            "kb": 1.546875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:548",
+            "kb": 1.0546875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:127",
+            "kb": 1.0546875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:483",
+            "kb": 0.828125,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_external/array_api_compat/numpy/_aliases.py:94",
+            "kb": 0.548828125,
+            "count": 12
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:92",
+            "kb": 0.42578125,
+            "count": 3
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/common.py:380",
+            "kb": 0.4140625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:24",
+            "kb": 0.4140625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.py:626",
+            "kb": 0.3515625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_lib/_util.py:1138",
+            "kb": 0.34375,
+            "count": 5
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:363",
+            "kb": 0.2109375,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:331",
+            "kb": 0.203125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:123",
+            "kb": 0.1875,
+            "count": 6
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:109",
+            "kb": 0.15625,
+            "count": 7
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:335",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:156",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:150",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:23",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:549",
+            "kb": 0.140625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:99",
+            "kb": 0.1328125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/_ufunc_config.py:489",
+            "kb": 0.1328125,
+            "count": 2
+          }
+        ]
+      },
+      "rhs_share": {
+        "total_per_sim_s": 2.4312455389990646,
+        "inside_callback_per_sim_s": 2.1660309531434905,
+        "nfev_per_sim": 20894.0,
+        "timer_cost_s": 7.282843998837052e-08
+      }
+    },
+    "P1": {
+      "perf_meta": {
+        "runs_stat": 6,
+        "runs_record": 5,
+        "nfev": 7449
+      },
+      "perf_stat": {
+        "cycles": 22040838427.0,
+        "instructions": 62337445528.0,
+        "cache-misses": 3031108.0,
+        "cache-references": 35995487.0,
+        "branch-misses": 163594219.0,
+        "branches": 13108553770.0
+      },
+      "perf_report": {
+        "categories": {
+          "python interpreter": 49.800000000000026,
+          "numpy": 29.350000000000005,
+          "libm": 6.79,
+          "libc (malloc, memcpy)": 3.4199999999999995,
+          "blas/lapack": 1.8300000000000007,
+          "other: math.cpython-313-x86_64-linux-gnu.so": 0.13
+        },
+        "top": [
+          {
+            "pct": 22.47,
+            "dso": "python3.13",
+            "symbol": "_PyEval_EvalFrameDefault                                                        "
+          },
+          {
+            "pct": 5.33,
+            "dso": "libm.so.6",
+            "symbol": "fetestexcept                                                                    "
+          },
+          {
+            "pct": 4.63,
+            "dso": "python3.13",
+            "symbol": "PyObject_Free                                                                   "
+          },
+          {
+            "pct": 4.17,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "gentype_alloc                                                                   "
+          },
+          {
+            "pct": 4.15,
+            "dso": "python3.13",
+            "symbol": "PyObject_Malloc                                                                 "
+          },
+          {
+            "pct": 3.61,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "convert_to_double                                                               "
+          },
+          {
+            "pct": 3.3,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "double_multiply                                                                 "
+          },
+          {
+            "pct": 2.65,
+            "dso": "python3.13",
+            "symbol": "PyNumber_Multiply                                                               "
+          },
+          {
+            "pct": 2.4,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "npy_get_floatstatus_barrier                                                     "
+          },
+          {
+            "pct": 2.29,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "npy_clear_floatstatus_barrier                                                   "
+          },
+          {
+            "pct": 2.11,
+            "dso": "python3.13",
+            "symbol": "PyObject_Init                                                                   "
+          },
+          {
+            "pct": 1.75,
+            "dso": "libc.so.6",
+            "symbol": "__memset_avx2_unaligned_erms                                                    "
+          },
+          {
+            "pct": 1.5,
+            "dso": "python3.13",
+            "symbol": "PyType_IsSubtype                                                                "
+          },
+          {
+            "pct": 1.35,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "double_add                                                                      "
+          },
+          {
+            "pct": 1.12,
+            "dso": "python3.13",
+            "symbol": "_PyEval_FrameClearAndPop                                                        "
+          },
+          {
+            "pct": 1.02,
+            "dso": "libm.so.6",
+            "symbol": "__ieee754_pow_fma                                                               "
+          },
+          {
+            "pct": 0.95,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "double_true_divide                                                              "
+          },
+          {
+            "pct": 0.87,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "double_subtract                                                                 "
+          },
+          {
+            "pct": 0.8,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "fetestexcept@plt                                                                "
+          },
+          {
+            "pct": 0.79,
+            "dso": "python3.13",
+            "symbol": "PyNumber_TrueDivide                                                             "
+          },
+          {
+            "pct": 0.76,
+            "dso": "python3.13",
+            "symbol": "PyNumber_Add                                                                    "
+          },
+          {
+            "pct": 0.67,
+            "dso": "python3.13",
+            "symbol": "PyNumber_Subtract                                                               "
+          },
+          {
+            "pct": 0.65,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "ufunc_generic_fastcall                                                          "
+          },
+          {
+            "pct": 0.63,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArray_DiscoverDTypeAndShape_Recursive                                         "
+          },
+          {
+            "pct": 0.55,
+            "dso": "python3.13",
+            "symbol": "_PyObject_GenericGetAttrWithDict                                                "
+          }
+        ]
+      },
+      "memray": {
+        "total_allocations": 18597428,
+        "total_bytes": 823101133,
+        "peak_bytes": 884016,
+        "top_by_count": [
+          {
+            "where": "model:<string>:4",
+            "count": 942615
+          },
+          {
+            "where": "model:<string>:253",
+            "count": 607463
+          },
+          {
+            "where": "model:<string>:346",
+            "count": 439887
+          },
+          {
+            "where": "model:<string>:207",
+            "count": 439887
+          },
+          {
+            "where": "model:<string>:280",
+            "count": 397993
+          }
+        ],
+        "nfev": 7449
+      },
+      "tracemalloc": {
+        "retained_kb": 324.3037109375,
+        "peak_kb": 854.1357421875,
+        "top_retained": [
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:290",
+            "kb": 286.515625,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/common.py:347",
+            "kb": 13.2265625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/lib/_twodim_base_impl.py:237",
+            "kb": 13.2265625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:341",
+            "kb": 1.484375,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:54",
+            "kb": 1.2333984375,
+            "count": 24
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:548",
+            "kb": 1.0546875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:127",
+            "kb": 1.0546875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_external/array_api_compat/numpy/_aliases.py:94",
+            "kb": 1.04296875,
+            "count": 23
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:483",
+            "kb": 0.828125,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:92",
+            "kb": 0.42578125,
+            "count": 3
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/common.py:380",
+            "kb": 0.4140625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:24",
+            "kb": 0.4140625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.py:626",
+            "kb": 0.3515625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_lib/_util.py:1138",
+            "kb": 0.28125,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:123",
+            "kb": 0.1875,
+            "count": 6
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:109",
+            "kb": 0.15625,
+            "count": 7
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:363",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:335",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:331",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:156",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:150",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:23",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:549",
+            "kb": 0.140625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/_ufunc_config.py:489",
+            "kb": 0.1328125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/profile_target.py:90",
+            "kb": 0.1171875,
+            "count": 3
+          }
+        ]
+      },
+      "rhs_share": {
+        "total_per_sim_s": 0.803205569999894,
+        "inside_callback_per_sim_s": 0.5769701522149262,
+        "nfev_per_sim": 20947.0,
+        "timer_cost_s": 7.559992001915817e-08
+      }
+    },
+    "P2": {
+      "perf_meta": {
+        "runs_stat": 20,
+        "runs_record": 20,
+        "nfev": 7422
+      },
+      "perf_stat": {
+        "cycles": 18638048774.0,
+        "instructions": 35281153472.0,
+        "cache-misses": 3404551.0,
+        "cache-references": 96424698.0,
+        "branch-misses": 136389248.0,
+        "branches": 6491229959.0
+      },
+      "perf_report": {
+        "categories": {
+          "python interpreter": 44.600000000000044,
+          "numpy": 24.40999999999999,
+          "blas/lapack": 10.100000000000003,
+          "libc (malloc, memcpy)": 5.159999999999999,
+          "libm": 2.01,
+          "other: _dispatcher.cpython-313-x86_64-linux-gnu.so": 0.74,
+          "other: _nrt_python.cpython-313-x86_64-linux-gnu.so": 0.51,
+          "other: _helperlib.cpython-313-x86_64-linux-gnu.so": 0.07,
+          "other: ld-linux-x86-64.so.2": 0.06
+        },
+        "top": [
+          {
+            "pct": 16.58,
+            "dso": "python3.13",
+            "symbol": "_PyEval_EvalFrameDefault                                                        "
+          },
+          {
+            "pct": 2.34,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "ufunc_generic_fastcall                                                          "
+          },
+          {
+            "pct": 1.82,
+            "dso": "python3.13",
+            "symbol": "_Py_dict_lookup                                                                 "
+          },
+          {
+            "pct": 1.6,
+            "dso": "python3.13",
+            "symbol": "tupledealloc                                                                    "
+          },
+          {
+            "pct": 1.56,
+            "dso": "python3.13",
+            "symbol": "_PyObject_GenericGetAttrWithDict                                                "
+          },
+          {
+            "pct": 1.56,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "zgemm_kernel_n_HASWELL                                                          "
+          },
+          {
+            "pct": 1.27,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArray_NewFromDescr_int                                                        "
+          },
+          {
+            "pct": 1.25,
+            "dso": "python3.13",
+            "symbol": "_PyType_AllocNoTrack                                                            "
+          },
+          {
+            "pct": 1.08,
+            "dso": "python3.13",
+            "symbol": "initialize_locals                                                               "
+          },
+          {
+            "pct": 1.06,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "ztrsm_kernel_LT_HASWELL                                                         "
+          },
+          {
+            "pct": 1.0,
+            "dso": "python3.13",
+            "symbol": "_PyEval_FrameClearAndPop                                                        "
+          },
+          {
+            "pct": 0.97,
+            "dso": "python3.13",
+            "symbol": "_PyFunction_Vectorcall                                                          "
+          },
+          {
+            "pct": 0.96,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "array_dealloc                                                                   "
+          },
+          {
+            "pct": 0.88,
+            "dso": "libm.so.6",
+            "symbol": "__ieee754_pow_fma                                                               "
+          },
+          {
+            "pct": 0.86,
+            "dso": "python3.13",
+            "symbol": "PyType_IsSubtype                                                                "
+          },
+          {
+            "pct": 0.83,
+            "dso": "libc.so.6",
+            "symbol": "__memset_avx2_unaligned_erms                                                    "
+          },
+          {
+            "pct": 0.82,
+            "dso": "python3.13",
+            "symbol": "PyObject_Free                                                                   "
+          },
+          {
+            "pct": 0.71,
+            "dso": "python3.13",
+            "symbol": "PyObject_Vectorcall                                                             "
+          },
+          {
+            "pct": 0.67,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyUFunc_DefaultLegacyInnerLoopSelector                                          "
+          },
+          {
+            "pct": 0.65,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArrayIdentityHash_GetItem                                                     "
+          },
+          {
+            "pct": 0.62,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "daxpy_k_HASWELL                                                                 "
+          },
+          {
+            "pct": 0.61,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "_npy_parse_arguments                                                            "
+          },
+          {
+            "pct": 0.57,
+            "dso": "libc.so.6",
+            "symbol": "_int_malloc                                                                     "
+          },
+          {
+            "pct": 0.52,
+            "dso": "python3.13",
+            "symbol": "PyObject_GetAttr                                                                "
+          },
+          {
+            "pct": 0.51,
+            "dso": "python3.13",
+            "symbol": "_PyTuple_FromArraySteal                                                         "
+          }
+        ]
+      },
+      "memray": {
+        "total_allocations": 1481585,
+        "total_bytes": 269490587,
+        "peak_bytes": 886826,
+        "top_by_count": [
+          {
+            "where": "<lambda>:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:180",
+            "count": 207572
+          },
+          {
+            "where": "wrapper:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_lib/_util.py:1130",
+            "count": 72764
+          },
+          {
+            "where": "wrapper:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_lib/_util.py:1129",
+            "count": 72764
+          },
+          {
+            "where": "asarray:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_external/array_api_co",
+            "count": 49969
+          },
+          {
+            "where": "wrapper:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_lib/_util.py:1121",
+            "count": 49120
+          }
+        ],
+        "nfev": 7422
+      },
+      "tracemalloc": {
+        "retained_kb": 324.171875,
+        "peak_kb": 854.0537109375,
+        "top_retained": [
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:290",
+            "kb": 286.515625,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/common.py:347",
+            "kb": 13.2265625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/lib/_twodim_base_impl.py:237",
+            "kb": 13.2265625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:341",
+            "kb": 1.484375,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:548",
+            "kb": 1.0546875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:127",
+            "kb": 1.0546875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_external/array_api_compat/numpy/_aliases.py:94",
+            "kb": 0.86328125,
+            "count": 19
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:483",
+            "kb": 0.828125,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:54",
+            "kb": 0.8125,
+            "count": 17
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:180",
+            "kb": 0.59375,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:92",
+            "kb": 0.42578125,
+            "count": 3
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/common.py:380",
+            "kb": 0.4140625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_lib/_util.py:1138",
+            "kb": 0.3984375,
+            "count": 5
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.py:626",
+            "kb": 0.3515625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:331",
+            "kb": 0.203125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:109",
+            "kb": 0.1875,
+            "count": 9
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:123",
+            "kb": 0.1875,
+            "count": 6
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:363",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:335",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:156",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:150",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:23",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:549",
+            "kb": 0.140625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/_ufunc_config.py:489",
+            "kb": 0.1328125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/profile_target.py:90",
+            "kb": 0.1171875,
+            "count": 3
+          }
+        ]
+      },
+      "rhs_share": {
+        "total_per_sim_s": 0.19676797218165698,
+        "inside_callback_per_sim_s": 0.021962247161520117,
+        "nfev_per_sim": 20757.0,
+        "timer_cost_s": 7.072922002407722e-08
+      }
+    },
+    "P3ctypes": {
+      "perf_meta": {
+        "runs_stat": 17,
+        "runs_record": 16,
+        "nfev": 7457
+      },
+      "perf_stat": {
+        "cycles": 20024465029.0,
+        "instructions": 39354956334.0,
+        "cache-misses": 3669770.0,
+        "cache-references": 88753904.0,
+        "branch-misses": 133328231.0,
+        "branches": 7389326470.0
+      },
+      "perf_report": {
+        "categories": {
+          "python interpreter": 50.650000000000105,
+          "numpy": 20.519999999999957,
+          "blas/lapack": 7.7399999999999975,
+          "libc (malloc, memcpy)": 4.8599999999999985,
+          "ctypes/ffi": 2.5099999999999993,
+          "libm": 2.0999999999999996,
+          "model code": 1.46
+        },
+        "top": [
+          {
+            "pct": 16.15,
+            "dso": "python3.13",
+            "symbol": "_PyEval_EvalFrameDefault                                                        "
+          },
+          {
+            "pct": 3.16,
+            "dso": "python3.13",
+            "symbol": "_PyObject_GenericGetAttrWithDict                                                "
+          },
+          {
+            "pct": 2.29,
+            "dso": "python3.13",
+            "symbol": "_Py_dict_lookup                                                                 "
+          },
+          {
+            "pct": 2.02,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "ufunc_generic_fastcall                                                          "
+          },
+          {
+            "pct": 1.41,
+            "dso": "ebeling2026-P3ctypes-O2.so",
+            "symbol": "fcn                                                                             "
+          },
+          {
+            "pct": 1.39,
+            "dso": "python3.13",
+            "symbol": "tupledealloc                                                                    "
+          },
+          {
+            "pct": 1.35,
+            "dso": "python3.13",
+            "symbol": "_PyType_AllocNoTrack                                                            "
+          },
+          {
+            "pct": 1.17,
+            "dso": "libm.so.6",
+            "symbol": "__ieee754_pow_fma                                                               "
+          },
+          {
+            "pct": 1.14,
+            "dso": "python3.13",
+            "symbol": "_PyEval_FrameClearAndPop                                                        "
+          },
+          {
+            "pct": 1.05,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArray_NewFromDescr_int                                                        "
+          },
+          {
+            "pct": 0.94,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "zgemm_kernel_n_HASWELL                                                          "
+          },
+          {
+            "pct": 0.92,
+            "dso": "python3.13",
+            "symbol": "PyObject_GetAttr                                                                "
+          },
+          {
+            "pct": 0.92,
+            "dso": "libc.so.6",
+            "symbol": "__memset_avx2_unaligned_erms                                                    "
+          },
+          {
+            "pct": 0.89,
+            "dso": "python3.13",
+            "symbol": "initialize_locals                                                               "
+          },
+          {
+            "pct": 0.83,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "ztrsm_kernel_LT_HASWELL                                                         "
+          },
+          {
+            "pct": 0.82,
+            "dso": "python3.13",
+            "symbol": "_PyFunction_Vectorcall                                                          "
+          },
+          {
+            "pct": 0.82,
+            "dso": "python3.13",
+            "symbol": "PyObject_Vectorcall                                                             "
+          },
+          {
+            "pct": 0.79,
+            "dso": "python3.13",
+            "symbol": "PyObject_GC_Del                                                                 "
+          },
+          {
+            "pct": 0.76,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "array_dealloc                                                                   "
+          },
+          {
+            "pct": 0.67,
+            "dso": "python3.13",
+            "symbol": "unicode_decode_utf8                                                             "
+          },
+          {
+            "pct": 0.65,
+            "dso": "python3.13",
+            "symbol": "PyObject_Free                                                                   "
+          },
+          {
+            "pct": 0.64,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyUFunc_DefaultLegacyInnerLoopSelector                                          "
+          },
+          {
+            "pct": 0.59,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "daxpy_k_HASWELL                                                                 "
+          },
+          {
+            "pct": 0.59,
+            "dso": "python3.13",
+            "symbol": "PyImport_ImportModuleLevelObject                                                "
+          },
+          {
+            "pct": 0.58,
+            "dso": "python3.13",
+            "symbol": "PyType_IsSubtype                                                                "
+          }
+        ]
+      },
+      "memray": {
+        "total_allocations": 1922398,
+        "total_bytes": 302601800,
+        "peak_bytes": 886424,
+        "top_by_count": [
+          {
+            "where": "fun:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:208",
+            "count": 435794
+          },
+          {
+            "where": "wrapper:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_lib/_util.py:1130",
+            "count": 73182
+          },
+          {
+            "where": "wrapper:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_lib/_util.py:1129",
+            "count": 73182
+          },
+          {
+            "where": "asarray:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_external/array_api_co",
+            "count": 50251
+          },
+          {
+            "where": "wrapper:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_lib/_util.py:1121",
+            "count": 49456
+          }
+        ],
+        "nfev": 7457
+      },
+      "tracemalloc": {
+        "retained_kb": 339.0380859375,
+        "peak_kb": 870.1572265625,
+        "top_retained": [
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:290",
+            "kb": 287.15625,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/common.py:347",
+            "kb": 13.2265625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/lib/_twodim_base_impl.py:237",
+            "kb": 13.2265625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/lib/_shape_base_impl.py:1245",
+            "kb": 5.5234375,
+            "count": 101
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:54",
+            "kb": 5.0302734375,
+            "count": 101
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_external/array_api_compat/numpy/_aliases.py:94",
+            "kb": 4.1328125,
+            "count": 82
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:208",
+            "kb": 1.59375,
+            "count": 34
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:341",
+            "kb": 1.484375,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:548",
+            "kb": 1.0546875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:127",
+            "kb": 1.0546875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:483",
+            "kb": 0.828125,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:92",
+            "kb": 0.42578125,
+            "count": 3
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:207",
+            "kb": 0.4140625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/common.py:380",
+            "kb": 0.4140625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_lib/_util.py:1138",
+            "kb": 0.3984375,
+            "count": 5
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.py:626",
+            "kb": 0.3515625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:109",
+            "kb": 0.21875,
+            "count": 11
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:123",
+            "kb": 0.1875,
+            "count": 6
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:363",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:335",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:331",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:156",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:150",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:23",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:549",
+            "kb": 0.140625,
+            "count": 1
+          }
+        ]
+      },
+      "rhs_share": {
+        "total_per_sim_s": 0.24300477511092644,
+        "inside_callback_per_sim_s": 0.06104414279009992,
+        "nfev_per_sim": 20752.0,
+        "timer_cost_s": 7.375920999038498e-08
+      }
+    },
+    "P3cffi": {
+      "perf_meta": {
+        "runs_stat": 19,
+        "runs_record": 19,
+        "nfev": 7457
+      },
+      "perf_stat": {
+        "cycles": 19543355459.0,
+        "instructions": 37646502100.0,
+        "cache-misses": 3712513.0,
+        "cache-references": 86473987.0,
+        "branch-misses": 131644682.0,
+        "branches": 6840220420.0
+      },
+      "perf_report": {
+        "categories": {
+          "python interpreter": 46.95000000000002,
+          "numpy": 22.709999999999994,
+          "blas/lapack": 9.250000000000005,
+          "libc (malloc, memcpy)": 4.790000000000001,
+          "ctypes/ffi": 2.64,
+          "libm": 2.08,
+          "model code": 1.32,
+          "other: ld-linux-x86-64.so.2": 0.08
+        },
+        "top": [
+          {
+            "pct": 18.72,
+            "dso": "python3.13",
+            "symbol": "_PyEval_EvalFrameDefault                                                        "
+          },
+          {
+            "pct": 2.0,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "ufunc_generic_fastcall                                                          "
+          },
+          {
+            "pct": 1.79,
+            "dso": "python3.13",
+            "symbol": "_PyObject_GenericGetAttrWithDict                                                "
+          },
+          {
+            "pct": 1.69,
+            "dso": "python3.13",
+            "symbol": "_Py_dict_lookup                                                                 "
+          },
+          {
+            "pct": 1.33,
+            "dso": "python3.13",
+            "symbol": "tupledealloc                                                                    "
+          },
+          {
+            "pct": 1.32,
+            "dso": "ebeling2026-P3cffi-O2.so",
+            "symbol": "fcn                                                                             "
+          },
+          {
+            "pct": 1.31,
+            "dso": "python3.13",
+            "symbol": "_PyEval_FrameClearAndPop                                                        "
+          },
+          {
+            "pct": 1.21,
+            "dso": "python3.13",
+            "symbol": "_PyType_AllocNoTrack                                                            "
+          },
+          {
+            "pct": 1.18,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArray_NewFromDescr_int                                                        "
+          },
+          {
+            "pct": 1.18,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "zgemm_kernel_n_HASWELL                                                          "
+          },
+          {
+            "pct": 1.1,
+            "dso": "python3.13",
+            "symbol": "_PyFunction_Vectorcall                                                          "
+          },
+          {
+            "pct": 1.1,
+            "dso": "libm.so.6",
+            "symbol": "__ieee754_pow_fma                                                               "
+          },
+          {
+            "pct": 1.04,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "ztrsm_kernel_LT_HASWELL                                                         "
+          },
+          {
+            "pct": 0.99,
+            "dso": "python3.13",
+            "symbol": "initialize_locals                                                               "
+          },
+          {
+            "pct": 0.92,
+            "dso": "python3.13",
+            "symbol": "PyObject_Free                                                                   "
+          },
+          {
+            "pct": 0.86,
+            "dso": "python3.13",
+            "symbol": "PyObject_Vectorcall                                                             "
+          },
+          {
+            "pct": 0.79,
+            "dso": "libc.so.6",
+            "symbol": "__memset_avx2_unaligned_erms                                                    "
+          },
+          {
+            "pct": 0.78,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "array_dealloc                                                                   "
+          },
+          {
+            "pct": 0.76,
+            "dso": "python3.13",
+            "symbol": "PyType_IsSubtype                                                                "
+          },
+          {
+            "pct": 0.74,
+            "dso": "python3.13",
+            "symbol": "PyObject_GetAttr                                                                "
+          },
+          {
+            "pct": 0.73,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyUFunc_DefaultLegacyInnerLoopSelector                                          "
+          },
+          {
+            "pct": 0.64,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "daxpy_k_HASWELL                                                                 "
+          },
+          {
+            "pct": 0.6,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "_npy_parse_arguments                                                            "
+          },
+          {
+            "pct": 0.59,
+            "dso": "libc.so.6",
+            "symbol": "pthread_mutex_lock@@GLIBC_2.2.5                                                 "
+          },
+          {
+            "pct": 0.46,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArray_DiscoverDTypeAndShape_Recursive                                         "
+          }
+        ]
+      },
+      "memray": {
+        "total_allocations": 1590366,
+        "total_bytes": 286830280,
+        "peak_bytes": 953357,
+        "top_by_count": [
+          {
+            "where": "from_buffer:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/cffi/api.py:358",
+            "count": 124512
+          },
+          {
+            "where": "wrapper:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_lib/_util.py:1130",
+            "count": 73182
+          },
+          {
+            "where": "wrapper:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_lib/_util.py:1129",
+            "count": 73182
+          },
+          {
+            "where": "fun:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:233",
+            "count": 62257
+          },
+          {
+            "where": "asarray:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_external/array_api_co",
+            "count": 50251
+          }
+        ],
+        "nfev": 7457
+      },
+      "tracemalloc": {
+        "retained_kb": 344.390625,
+        "peak_kb": 924.3955078125,
+        "top_retained": [
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:290",
+            "kb": 287.15625,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:54",
+            "kb": 17.1328125,
+            "count": 344
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/common.py:347",
+            "kb": 13.2265625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/lib/_twodim_base_impl.py:237",
+            "kb": 13.2265625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_external/array_api_compat/numpy/_aliases.py:94",
+            "kb": 4.09765625,
+            "count": 91
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:341",
+            "kb": 1.484375,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:548",
+            "kb": 1.0546875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:127",
+            "kb": 1.0546875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:483",
+            "kb": 0.828125,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:92",
+            "kb": 0.42578125,
+            "count": 3
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:232",
+            "kb": 0.4140625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/common.py:380",
+            "kb": 0.4140625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/_lib/_util.py:1138",
+            "kb": 0.3984375,
+            "count": 5
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.py:626",
+            "kb": 0.3515625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:109",
+            "kb": 0.21875,
+            "count": 11
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:331",
+            "kb": 0.203125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:123",
+            "kb": 0.1875,
+            "count": 6
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/cffi/api.py:358",
+            "kb": 0.1640625,
+            "count": 3
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:363",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:335",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:156",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:150",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:23",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/radau.py:549",
+            "kb": 0.140625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/_ufunc_config.py:489",
+            "kb": 0.1328125,
+            "count": 2
+          }
+        ]
+      },
+      "rhs_share": {
+        "total_per_sim_s": 0.21600902959980886,
+        "inside_callback_per_sim_s": 0.03611944996082457,
+        "nfev_per_sim": 20752.0,
+        "timer_cost_s": 7.424508999974933e-08
+      }
+    },
+    "N1": {
+      "perf_meta": {
+        "runs_stat": 233,
+        "runs_record": 232,
+        "nfev": 14797
+      },
+      "perf_stat": {
+        "cycles": 18814741556.0,
+        "instructions": 68294301990.0,
+        "cache-misses": 242751.0,
+        "cache-references": 886563.0,
+        "branch-misses": 116128116.0,
+        "branches": 7413127595.0
+      },
+      "perf_report": {
+        "categories": {
+          "hairer solver": 74.44999999999999,
+          "libm": 15.02,
+          "model code": 10.17
+        },
+        "top": [
+          {
+            "pct": 39.28,
+            "dso": "libhairer-O2.so",
+            "symbol": "elmhes_                                        -      -"
+          },
+          {
+            "pct": 9.67,
+            "dso": "ebeling2026-N1-O2.so",
+            "symbol": "fcn                                            -      -"
+          },
+          {
+            "pct": 9.1,
+            "dso": "libhairer-O2.so",
+            "symbol": "slvrad_                                        -      -"
+          },
+          {
+            "pct": 8.48,
+            "dso": "libm.so.6",
+            "symbol": "__ieee754_pow_fma                              -      -"
+          },
+          {
+            "pct": 7.78,
+            "dso": "libhairer-O2.so",
+            "symbol": "dechc_                                         -      -"
+          },
+          {
+            "pct": 5.21,
+            "dso": "libhairer-O2.so",
+            "symbol": "solhc_                                         -      -"
+          },
+          {
+            "pct": 3.69,
+            "dso": "libhairer-O2.so",
+            "symbol": "solh_                                          -      -"
+          },
+          {
+            "pct": 3.56,
+            "dso": "libhairer-O2.so",
+            "symbol": "radcor_                                        -      -"
+          },
+          {
+            "pct": 2.46,
+            "dso": "libhairer-O2.so",
+            "symbol": "dech_                                          -      -"
+          },
+          {
+            "pct": 2.1,
+            "dso": "libm.so.6",
+            "symbol": "pow@@GLIBC_2.29                                -      -"
+          },
+          {
+            "pct": 2.09,
+            "dso": "libm.so.6",
+            "symbol": "__ieee754_exp_fma                              -      -"
+          },
+          {
+            "pct": 1.86,
+            "dso": "libhairer-O2.so",
+            "symbol": "estrad_                                        -      -"
+          },
+          {
+            "pct": 1.36,
+            "dso": "libm.so.6",
+            "symbol": "exp@@GLIBC_2.29                                -      -"
+          },
+          {
+            "pct": 0.83,
+            "dso": "libhairer-O2.so",
+            "symbol": "decomc_                                        -      -"
+          },
+          {
+            "pct": 0.61,
+            "dso": "libhairer-O2.so",
+            "symbol": "decomr_                                        -      -"
+          },
+          {
+            "pct": 0.36,
+            "dso": "libm.so.6",
+            "symbol": "__ieee754_log_fma                              -      -"
+          },
+          {
+            "pct": 0.29,
+            "dso": "ebeling2026-N1-O2.so",
+            "symbol": "pow@plt                                        -      -"
+          },
+          {
+            "pct": 0.27,
+            "dso": "libm.so.6",
+            "symbol": "__pow_finite@plt                               -      -"
+          },
+          {
+            "pct": 0.23,
+            "dso": "libm.so.6",
+            "symbol": "__exp_finite@plt                               -      -"
+          },
+          {
+            "pct": 0.21,
+            "dso": "ebeling2026-N1-O2.so",
+            "symbol": "exp@plt                                        -      -"
+          },
+          {
+            "pct": 0.07,
+            "dso": "libhairer-O2.so",
+            "symbol": "fcn_dispatch                                   -      -"
+          },
+          {
+            "pct": 0.07,
+            "dso": "libm.so.6",
+            "symbol": "__fmax                                         -      -"
+          },
+          {
+            "pct": 0.06,
+            "dso": "libm.so.6",
+            "symbol": "log@@GLIBC_2.29                                -      -"
+          }
+        ]
+      },
+      "memray": {
+        "total_allocations": 211,
+        "total_bytes": 640472,
+        "peak_bytes": 455723,
+        "top_by_count": [
+          {
+            "where": "cast:/home/marvin/miniforge3/lib/python3.13/ctypes/__init__.py:541",
+            "count": 34
+          },
+          {
+            "where": "integrate:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:77",
+            "count": 27
+          },
+          {
+            "where": "integrate:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:78",
+            "count": 18
+          },
+          {
+            "where": "integrate:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:88",
+            "count": 14
+          },
+          {
+            "where": "as_array:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/ctypeslib/_ctypeslib.",
+            "count": 14
+          }
+        ],
+        "nfev": 14797
+      },
+      "tracemalloc": {
+        "retained_kb": 111.439453125,
+        "peak_kb": 225.2138671875,
+        "top_retained": [
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:290",
+            "kb": 109.3203125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/miniforge3/lib/python3.13/ctypes/__init__.py:541",
+            "kb": 0.9375,
+            "count": 11
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:260",
+            "kb": 0.5068359375,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/_internal.py:267",
+            "kb": 0.25,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:84",
+            "kb": 0.125,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:83",
+            "kb": 0.125,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:78",
+            "kb": 0.09375,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/profile_target.py:90",
+            "kb": 0.0625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:77",
+            "kb": 0.0498046875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:81",
+            "kb": 0.03125,
+            "count": 1
+          }
+        ]
+      }
+    },
+    "N3": {
+      "perf_meta": {
+        "runs_stat": 245,
+        "runs_record": 243,
+        "nfev": 14756
+      },
+      "perf_stat": {
+        "cycles": 18801995155.0,
+        "instructions": 68874610063.0,
+        "cache-misses": 395455.0,
+        "cache-references": 1535995.0,
+        "branch-misses": 117055759.0,
+        "branches": 7424763317.0
+      },
+      "perf_report": {
+        "categories": {
+          "hairer solver": 77.63000000000001,
+          "libm": 12.69,
+          "python interpreter": 0.06
+        },
+        "top": [
+          {
+            "pct": 41.35,
+            "dso": "libhairer-O2.so",
+            "symbol": "elmhes_                              -      -"
+          },
+          {
+            "pct": 9.25,
+            "dso": "libhairer-O2.so",
+            "symbol": "slvrad_                              -      -"
+          },
+          {
+            "pct": 8.12,
+            "dso": "libhairer-O2.so",
+            "symbol": "dechc_                               -      -"
+          },
+          {
+            "pct": 6.89,
+            "dso": "libm.so.6",
+            "symbol": "__ieee754_pow_fma                    -      -"
+          },
+          {
+            "pct": 5.49,
+            "dso": "libhairer-O2.so",
+            "symbol": "solhc_                               -      -"
+          },
+          {
+            "pct": 3.87,
+            "dso": "libhairer-O2.so",
+            "symbol": "solh_                                -      -"
+          },
+          {
+            "pct": 3.44,
+            "dso": "libhairer-O2.so",
+            "symbol": "radcor_                              -      -"
+          },
+          {
+            "pct": 2.51,
+            "dso": "libhairer-O2.so",
+            "symbol": "dech_                                -      -"
+          },
+          {
+            "pct": 2.08,
+            "dso": "libm.so.6",
+            "symbol": "__ieee754_exp_fma                    -      -"
+          },
+          {
+            "pct": 2.01,
+            "dso": "libhairer-O2.so",
+            "symbol": "estrad_                              -      -"
+          },
+          {
+            "pct": 1.62,
+            "dso": "libm.so.6",
+            "symbol": "pow@@GLIBC_2.29                      -      -"
+          },
+          {
+            "pct": 1.29,
+            "dso": "libm.so.6",
+            "symbol": "exp@@GLIBC_2.29                      -      -"
+          },
+          {
+            "pct": 0.93,
+            "dso": "libhairer-O2.so",
+            "symbol": "decomc_                              -      -"
+          },
+          {
+            "pct": 0.57,
+            "dso": "libhairer-O2.so",
+            "symbol": "decomr_                              -      -"
+          },
+          {
+            "pct": 0.39,
+            "dso": "libm.so.6",
+            "symbol": "__ieee754_log_fma                    -      -"
+          },
+          {
+            "pct": 0.24,
+            "dso": "libm.so.6",
+            "symbol": "__exp_finite@plt                     -      -"
+          },
+          {
+            "pct": 0.18,
+            "dso": "libm.so.6",
+            "symbol": "__pow_finite@plt                     -      -"
+          },
+          {
+            "pct": 0.09,
+            "dso": "libhairer-O2.so",
+            "symbol": "fcn_dispatch                         -      -"
+          },
+          {
+            "pct": 0.06,
+            "dso": "python3.13",
+            "symbol": "_PyEval_EvalFrameDefault             -      -"
+          }
+        ]
+      },
+      "memray": {
+        "total_allocations": 211,
+        "total_bytes": 640472,
+        "peak_bytes": 455723,
+        "top_by_count": [
+          {
+            "where": "cast:/home/marvin/miniforge3/lib/python3.13/ctypes/__init__.py:541",
+            "count": 34
+          },
+          {
+            "where": "integrate:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:77",
+            "count": 27
+          },
+          {
+            "where": "integrate:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:78",
+            "count": 18
+          },
+          {
+            "where": "integrate:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:88",
+            "count": 14
+          },
+          {
+            "where": "as_array:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/ctypeslib/_ctypeslib.",
+            "count": 14
+          }
+        ],
+        "nfev": 14756
+      },
+      "tracemalloc": {
+        "retained_kb": 111.392578125,
+        "peak_kb": 225.1669921875,
+        "top_retained": [
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:290",
+            "kb": 109.3203125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/miniforge3/lib/python3.13/ctypes/__init__.py:541",
+            "kb": 0.9375,
+            "count": 11
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:260",
+            "kb": 0.5068359375,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/_internal.py:267",
+            "kb": 0.25,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:84",
+            "kb": 0.125,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:83",
+            "kb": 0.125,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/profile_target.py:90",
+            "kb": 0.0625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:77",
+            "kb": 0.0498046875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:78",
+            "kb": 0.046875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:81",
+            "kb": 0.03125,
+            "count": 1
+          }
+        ]
+      }
+    },
+    "C1": {
+      "c_memory": {
+        "solves": 3,
+        "dhat_total_bytes": 1196053,
+        "dhat_total_blocks": 22,
+        "dhat_peak_bytes": 396973,
+        "heaptrack_allocation_calls": 23
+      }
+    }
+  },
+  "zhu2009": {
+    "P0": {
+      "perf_meta": {
+        "runs_stat": 395,
+        "runs_record": 391,
+        "nfev": 965
+      },
+      "perf_stat": {
+        "cycles": 18564351236.0,
+        "instructions": 61747718717.0,
+        "cache-misses": 602956.0,
+        "cache-references": 8160310.0,
+        "branch-misses": 22029913.0,
+        "branches": 11920837004.0
+      },
+      "perf_report": {
+        "categories": {
+          "python interpreter": 77.60999999999999,
+          "numpy": 10.379999999999999,
+          "libc (malloc, memcpy)": 3.9600000000000004,
+          "libm": 1.73,
+          "other: _odepack.cpython-313-x86_64-linux-gnu.so": 1.66,
+          "blas/lapack": 0.13,
+          "other: ld-linux-x86-64.so.2": 0.06
+        },
+        "top": [
+          {
+            "pct": 28.27,
+            "dso": "python3.13",
+            "symbol": "_PyEval_EvalFrameDefault                                                        "
+          },
+          {
+            "pct": 4.7,
+            "dso": "python3.13",
+            "symbol": "_Py_dict_lookup                                                                 "
+          },
+          {
+            "pct": 2.64,
+            "dso": "python3.13",
+            "symbol": "PyObject_GC_Del                                                                 "
+          },
+          {
+            "pct": 2.0,
+            "dso": "python3.13",
+            "symbol": "insertdict                                                                      "
+          },
+          {
+            "pct": 1.99,
+            "dso": "python3.13",
+            "symbol": "_PyFunction_Vectorcall                                                          "
+          },
+          {
+            "pct": 1.84,
+            "dso": "python3.13",
+            "symbol": "py_trampoline_evaluator                                                         "
+          },
+          {
+            "pct": 1.81,
+            "dso": "python3.13",
+            "symbol": "tupledealloc                                                                    "
+          },
+          {
+            "pct": 1.74,
+            "dso": "python3.13",
+            "symbol": "_PyEval_FrameClearAndPop                                                        "
+          },
+          {
+            "pct": 1.43,
+            "dso": "libm.so.6",
+            "symbol": "fetestexcept                                                                    "
+          },
+          {
+            "pct": 1.31,
+            "dso": "python3.13",
+            "symbol": "PyObject_Malloc                                                                 "
+          },
+          {
+            "pct": 1.3,
+            "dso": "python3.13",
+            "symbol": "PyObject_Free                                                                   "
+          },
+          {
+            "pct": 1.28,
+            "dso": "python3.13",
+            "symbol": "initialize_locals                                                               "
+          },
+          {
+            "pct": 1.17,
+            "dso": "python3.13",
+            "symbol": "PyFunction_NewWithQualName                                                      "
+          },
+          {
+            "pct": 1.15,
+            "dso": "python3.13",
+            "symbol": "dict_dealloc                                                                    "
+          },
+          {
+            "pct": 1.08,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "convert_to_double                                                               "
+          },
+          {
+            "pct": 1.06,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "double_multiply                                                                 "
+          },
+          {
+            "pct": 1.02,
+            "dso": "libc.so.6",
+            "symbol": "__memset_avx2_unaligned_erms                                                    "
+          },
+          {
+            "pct": 1.01,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "gentype_alloc                                                                   "
+          },
+          {
+            "pct": 1.0,
+            "dso": "python3.13",
+            "symbol": "dictiter_iternextitem                                                           "
+          },
+          {
+            "pct": 0.84,
+            "dso": "python3.13",
+            "symbol": "list_iter                                                                       "
+          },
+          {
+            "pct": 0.83,
+            "dso": "python3.13",
+            "symbol": "gen_iternext                                                                    "
+          },
+          {
+            "pct": 0.82,
+            "dso": "python3.13",
+            "symbol": "PyUnicode_FromFormatV                                                           "
+          },
+          {
+            "pct": 0.77,
+            "dso": "_odepack.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "stoda                                                                           "
+          },
+          {
+            "pct": 0.77,
+            "dso": "libc.so.6",
+            "symbol": "printf_positional                                                               "
+          },
+          {
+            "pct": 0.74,
+            "dso": "python3.13",
+            "symbol": "clone_combined_dict_keys                                                        "
+          }
+        ]
+      },
+      "memray": {
+        "total_allocations": 223487,
+        "total_bytes": 22276893,
+        "peak_bytes": 178772,
+        "top_by_count": [
+          {
+            "where": "calculate_inpl:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/types.py:501",
+            "count": 54044
+          },
+          {
+            "where": "__call__:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/_kinetic_builder.py:3250",
+            "count": 23160
+          },
+          {
+            "where": "__call__:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/_kinetic_builder.py:3249",
+            "count": 19300
+          },
+          {
+            "where": "_get_args:/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/_kinetic_builder.py:2891",
+            "count": 15442
+          },
+          {
+            "where": "_enzyme_atp_dependent:/home/marvin/git/0-admin/pkg-py/mxl-models/src/mxlmodels/zhu2009.py:45",
+            "count": 14833
+          }
+        ],
+        "nfev": 965
+      },
+      "tracemalloc": {
+        "retained_kb": 30.4609375,
+        "peak_kb": 172.82421875,
+        "top_retained": [
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:290",
+            "kb": 18.0078125,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/types.py:353",
+            "kb": 3.375,
+            "count": 72
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1376",
+            "kb": 2.3671875,
+            "count": 101
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1290",
+            "kb": 1.96875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1333",
+            "kb": 0.875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:102",
+            "kb": 0.42578125,
+            "count": 3
+          },
+          {
+            "where": "/home/marvin/git/0-admin/pkg-py/MxlPy/src/mxlpy/_kinetic_builder.py:2889",
+            "kb": 0.359375,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:379",
+            "kb": 0.3046875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:143",
+            "kb": 0.3046875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.py:626",
+            "kb": 0.3046875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1291",
+            "kb": 0.28125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1339",
+            "kb": 0.20703125,
+            "count": 3
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:123",
+            "kb": 0.1875,
+            "count": 6
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:156",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:150",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:23",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:24",
+            "kb": 0.140625,
+            "count": 9
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:356",
+            "kb": 0.1328125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:173",
+            "kb": 0.1328125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/common.py:53",
+            "kb": 0.1015625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:97",
+            "kb": 0.0859375,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:139",
+            "kb": 0.078125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/profile_target.py:94",
+            "kb": 0.0625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.py:758",
+            "kb": 0.0625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1351",
+            "kb": 0.0546875,
+            "count": 1
+          }
+        ]
+      },
+      "rhs_share": {
+        "total_per_sim_s": 0.009029662207205285,
+        "inside_callback_per_sim_s": 0.007205505161707422,
+        "nfev_per_sim": 965.0,
+        "timer_cost_s": 7.019934004347306e-08
+      }
+    },
+    "P1": {
+      "perf_meta": {
+        "runs_stat": 1170,
+        "runs_record": 1177,
+        "nfev": 1003
+      },
+      "perf_stat": {
+        "cycles": 18928867585.0,
+        "instructions": 64728882749.0,
+        "cache-misses": 666986.0,
+        "cache-references": 11301827.0,
+        "branch-misses": 34308537.0,
+        "branches": 13669659611.0
+      },
+      "perf_report": {
+        "categories": {
+          "python interpreter": 50.43,
+          "numpy": 29.15,
+          "libc (malloc, memcpy)": 8.040000000000001,
+          "other: _odepack.cpython-313-x86_64-linux-gnu.so": 4.459999999999999,
+          "libm": 3.7699999999999996,
+          "blas/lapack": 0.5899999999999999,
+          "other: ld-linux-x86-64.so.2": 0.05
+        },
+        "top": [
+          {
+            "pct": 19.95,
+            "dso": "python3.13",
+            "symbol": "_PyEval_EvalFrameDefault                                                        "
+          },
+          {
+            "pct": 3.17,
+            "dso": "libm.so.6",
+            "symbol": "fetestexcept                                                                    "
+          },
+          {
+            "pct": 3.16,
+            "dso": "python3.13",
+            "symbol": "PyObject_Free                                                                   "
+          },
+          {
+            "pct": 2.89,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "gentype_alloc                                                                   "
+          },
+          {
+            "pct": 2.77,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "convert_to_double                                                               "
+          },
+          {
+            "pct": 2.65,
+            "dso": "python3.13",
+            "symbol": "PyObject_Malloc                                                                 "
+          },
+          {
+            "pct": 2.33,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "double_multiply                                                                 "
+          },
+          {
+            "pct": 2.11,
+            "dso": "python3.13",
+            "symbol": "PyUnicode_FromFormatV                                                           "
+          },
+          {
+            "pct": 2.09,
+            "dso": "python3.13",
+            "symbol": "PyNumber_Multiply                                                               "
+          },
+          {
+            "pct": 2.02,
+            "dso": "_odepack.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "stoda                                                                           "
+          },
+          {
+            "pct": 1.89,
+            "dso": "libc.so.6",
+            "symbol": "printf_positional                                                               "
+          },
+          {
+            "pct": 1.66,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "npy_get_floatstatus_barrier                                                     "
+          },
+          {
+            "pct": 1.53,
+            "dso": "libc.so.6",
+            "symbol": "__memset_avx2_unaligned_erms                                                    "
+          },
+          {
+            "pct": 1.47,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "npy_clear_floatstatus_barrier                                                   "
+          },
+          {
+            "pct": 1.42,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArray_DiscoverDTypeAndShape_Recursive                                         "
+          },
+          {
+            "pct": 1.37,
+            "dso": "python3.13",
+            "symbol": "PyType_IsSubtype                                                                "
+          },
+          {
+            "pct": 1.34,
+            "dso": "python3.13",
+            "symbol": "_PyEval_FrameClearAndPop                                                        "
+          },
+          {
+            "pct": 1.3,
+            "dso": "python3.13",
+            "symbol": "PyObject_Init                                                                   "
+          },
+          {
+            "pct": 1.15,
+            "dso": "_odepack.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "odepack_lsoda_step                                                              "
+          },
+          {
+            "pct": 0.98,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArray_NewFromDescr_int                                                        "
+          },
+          {
+            "pct": 0.96,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "double_add                                                                      "
+          },
+          {
+            "pct": 0.86,
+            "dso": "python3.13",
+            "symbol": "_PyType_AllocNoTrack                                                            "
+          },
+          {
+            "pct": 0.86,
+            "dso": "python3.13",
+            "symbol": "tupledealloc                                                                    "
+          },
+          {
+            "pct": 0.86,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArray_FromAny_int                                                             "
+          },
+          {
+            "pct": 0.85,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArray_Scalar                                                                  "
+          }
+        ]
+      },
+      "memray": {
+        "total_allocations": 83466,
+        "total_bytes": 4585348,
+        "peak_bytes": 179588,
+        "top_by_count": [
+          {
+            "where": "model:<string>:4",
+            "count": 9027
+          },
+          {
+            "where": "model:<string>:24",
+            "count": 5382
+          },
+          {
+            "where": "model:<string>:34",
+            "count": 5015
+          },
+          {
+            "where": "model:<string>:31",
+            "count": 5015
+          },
+          {
+            "where": "model:<string>:29",
+            "count": 5015
+          }
+        ],
+        "nfev": 1003
+      },
+      "tracemalloc": {
+        "retained_kb": 26.96875,
+        "peak_kb": 172.07421875,
+        "top_retained": [
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:290",
+            "kb": 18.359375,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1376",
+            "kb": 2.3671875,
+            "count": 101
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1290",
+            "kb": 1.96875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1333",
+            "kb": 0.875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:102",
+            "kb": 0.42578125,
+            "count": 3
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:379",
+            "kb": 0.3046875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:143",
+            "kb": 0.3046875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.py:626",
+            "kb": 0.3046875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1291",
+            "kb": 0.28125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1339",
+            "kb": 0.20703125,
+            "count": 3
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:123",
+            "kb": 0.1875,
+            "count": 6
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:156",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:150",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:23",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:24",
+            "kb": 0.140625,
+            "count": 9
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:356",
+            "kb": 0.1328125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:173",
+            "kb": 0.1328125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/common.py:53",
+            "kb": 0.1015625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:97",
+            "kb": 0.0859375,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:139",
+            "kb": 0.078125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/profile_target.py:94",
+            "kb": 0.0625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1351",
+            "kb": 0.0546875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:124",
+            "kb": 0.0390625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:157",
+            "kb": 0.03125,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:176",
+            "kb": 0.0234375,
+            "count": 1
+          }
+        ]
+      },
+      "rhs_share": {
+        "total_per_sim_s": 0.0033877661878085703,
+        "inside_callback_per_sim_s": 0.001769737039524085,
+        "nfev_per_sim": 1003.0,
+        "timer_cost_s": 7.138187997043132e-08
+      }
+    },
+    "P2": {
+      "perf_meta": {
+        "runs_stat": 2169,
+        "runs_record": 2129,
+        "nfev": 967
+      },
+      "perf_stat": {
+        "cycles": 18999024983.0,
+        "instructions": 58035627608.0,
+        "cache-misses": 483674.0,
+        "cache-references": 18711338.0,
+        "branch-misses": 45242253.0,
+        "branches": 11842612114.0
+      },
+      "perf_report": {
+        "categories": {
+          "python interpreter": 53.470000000000034,
+          "numpy": 18.75,
+          "other: _odepack.cpython-313-x86_64-linux-gnu.so": 7.0,
+          "libc (malloc, memcpy)": 5.960000000000001,
+          "other: _dispatcher.cpython-313-x86_64-linux-gnu.so": 3.1200000000000006,
+          "other: _nrt_python.cpython-313-x86_64-linux-gnu.so": 2.5100000000000002,
+          "libm": 1.4900000000000002,
+          "blas/lapack": 1.03,
+          "other: _helperlib.cpython-313-x86_64-linux-gnu.so": 0.19,
+          "other: ld-linux-x86-64.so.2": 0.12
+        },
+        "top": [
+          {
+            "pct": 21.83,
+            "dso": "python3.13",
+            "symbol": "_PyEval_EvalFrameDefault                                                        "
+          },
+          {
+            "pct": 2.91,
+            "dso": "_odepack.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "stoda                                                                           "
+          },
+          {
+            "pct": 2.31,
+            "dso": "python3.13",
+            "symbol": "tupledealloc                                                                    "
+          },
+          {
+            "pct": 1.81,
+            "dso": "_odepack.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "odepack_lsoda_step                                                              "
+          },
+          {
+            "pct": 1.72,
+            "dso": "python3.13",
+            "symbol": "_PyEval_FrameClearAndPop                                                        "
+          },
+          {
+            "pct": 1.66,
+            "dso": "python3.13",
+            "symbol": "vgetargskeywords.constprop.0                                                    "
+          },
+          {
+            "pct": 1.61,
+            "dso": "python3.13",
+            "symbol": "_PyFunction_Vectorcall                                                          "
+          },
+          {
+            "pct": 1.52,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArray_NewFromDescr_int                                                        "
+          },
+          {
+            "pct": 1.4,
+            "dso": "python3.13",
+            "symbol": "PyObject_Vectorcall                                                             "
+          },
+          {
+            "pct": 1.26,
+            "dso": "python3.13",
+            "symbol": "convertsimple.isra.0                                                            "
+          },
+          {
+            "pct": 1.22,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArray_DiscoverDTypeAndShape_Recursive                                         "
+          },
+          {
+            "pct": 1.17,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArray_FromAny_int                                                             "
+          },
+          {
+            "pct": 1.05,
+            "dso": "python3.13",
+            "symbol": "_PyType_AllocNoTrack                                                            "
+          },
+          {
+            "pct": 1.04,
+            "dso": "python3.13",
+            "symbol": "initialize_locals                                                               "
+          },
+          {
+            "pct": 1.0,
+            "dso": "libc.so.6",
+            "symbol": "_int_malloc                                                                     "
+          },
+          {
+            "pct": 0.99,
+            "dso": "_odepack.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "ode_function_thunk                                                              "
+          },
+          {
+            "pct": 0.95,
+            "dso": "python3.13",
+            "symbol": "PyType_IsSubtype                                                                "
+          },
+          {
+            "pct": 0.94,
+            "dso": "python3.13",
+            "symbol": "_Py_dict_lookup                                                                 "
+          },
+          {
+            "pct": 0.85,
+            "dso": "python3.13",
+            "symbol": "_PyObject_GenericGetAttrWithDict                                                "
+          },
+          {
+            "pct": 0.84,
+            "dso": "libc.so.6",
+            "symbol": "__memset_avx2_unaligned_erms                                                    "
+          },
+          {
+            "pct": 0.83,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArray_FromArray                                                               "
+          },
+          {
+            "pct": 0.8,
+            "dso": "_odepack.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "lsoda                                                                           "
+          },
+          {
+            "pct": 0.79,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArray_CanCastArrayTo                                                          "
+          },
+          {
+            "pct": 0.76,
+            "dso": "python3.13",
+            "symbol": "_PyObject_MakeTpCall                                                            "
+          },
+          {
+            "pct": 0.75,
+            "dso": "python3.13",
+            "symbol": "PyObject_Free                                                                   "
+          }
+        ]
+      },
+      "memray": {
+        "total_allocations": 34282,
+        "total_bytes": 3182479,
+        "peak_bytes": 175268,
+        "top_by_count": [
+          {
+            "where": "<lambda>:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:190",
+            "count": 10123
+          },
+          {
+            "where": "run:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1376",
+            "count": 4718
+          },
+          {
+            "where": "_step_impl:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsod",
+            "count": 2718
+          },
+          {
+            "where": "solve_ivp:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.p",
+            "count": 1836
+          },
+          {
+            "where": "solve_ivp:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.p",
+            "count": 1836
+          }
+        ],
+        "nfev": 967
+      },
+      "tracemalloc": {
+        "retained_kb": 26.6328125,
+        "peak_kb": 167.88671875,
+        "top_retained": [
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:290",
+            "kb": 17.9296875,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1376",
+            "kb": 2.3671875,
+            "count": 101
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1290",
+            "kb": 1.96875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1333",
+            "kb": 0.875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:102",
+            "kb": 0.42578125,
+            "count": 3
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:379",
+            "kb": 0.3046875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:143",
+            "kb": 0.3046875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.py:626",
+            "kb": 0.3046875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1291",
+            "kb": 0.28125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1339",
+            "kb": 0.20703125,
+            "count": 3
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:156",
+            "kb": 0.203125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:190",
+            "kb": 0.1875,
+            "count": 10
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:123",
+            "kb": 0.1875,
+            "count": 6
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:150",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:23",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:356",
+            "kb": 0.1328125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:173",
+            "kb": 0.1328125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/common.py:53",
+            "kb": 0.1015625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:97",
+            "kb": 0.0859375,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:139",
+            "kb": 0.078125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/profile_target.py:94",
+            "kb": 0.0625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1351",
+            "kb": 0.0546875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:124",
+            "kb": 0.0390625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:157",
+            "kb": 0.03125,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:176",
+            "kb": 0.0234375,
+            "count": 1
+          }
+        ]
+      },
+      "rhs_share": {
+        "total_per_sim_s": 0.0017865132258910827,
+        "inside_callback_per_sim_s": 0.000452195446431298,
+        "nfev_per_sim": 967.0,
+        "timer_cost_s": 7.097102999978234e-08
+      }
+    },
+    "P3ctypes": {
+      "perf_meta": {
+        "runs_stat": 1162,
+        "runs_record": 1144,
+        "nfev": 967
+      },
+      "perf_stat": {
+        "cycles": 18847659925.0,
+        "instructions": 58497609315.0,
+        "cache-misses": 1255755.0,
+        "cache-references": 18855639.0,
+        "branch-misses": 27084974.0,
+        "branches": 12092483304.0
+      },
+      "perf_report": {
+        "categories": {
+          "python interpreter": 67.02999999999994,
+          "numpy": 10.990000000000007,
+          "ctypes/ffi": 6.63,
+          "libc (malloc, memcpy)": 5.3500000000000005,
+          "other: _odepack.cpython-313-x86_64-linux-gnu.so": 4.47,
+          "libm": 0.83,
+          "blas/lapack": 0.42,
+          "model code": 0.31,
+          "other: ld-linux-x86-64.so.2": 0.05
+        },
+        "top": [
+          {
+            "pct": 17.65,
+            "dso": "python3.13",
+            "symbol": "_PyEval_EvalFrameDefault                                                        "
+          },
+          {
+            "pct": 5.53,
+            "dso": "python3.13",
+            "symbol": "_PyObject_GenericGetAttrWithDict                                                "
+          },
+          {
+            "pct": 4.96,
+            "dso": "python3.13",
+            "symbol": "_Py_dict_lookup                                                                 "
+          },
+          {
+            "pct": 1.96,
+            "dso": "_odepack.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "stoda                                                                           "
+          },
+          {
+            "pct": 1.84,
+            "dso": "python3.13",
+            "symbol": "PyImport_ImportModuleLevelObject                                                "
+          },
+          {
+            "pct": 1.75,
+            "dso": "python3.13",
+            "symbol": "_PyType_AllocNoTrack                                                            "
+          },
+          {
+            "pct": 1.44,
+            "dso": "python3.13",
+            "symbol": "_PyEval_FrameClearAndPop                                                        "
+          },
+          {
+            "pct": 1.28,
+            "dso": "_odepack.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "odepack_lsoda_step                                                              "
+          },
+          {
+            "pct": 1.26,
+            "dso": "python3.13",
+            "symbol": "do_mkvalue                                                                      "
+          },
+          {
+            "pct": 1.26,
+            "dso": "python3.13",
+            "symbol": "tupledealloc                                                                    "
+          },
+          {
+            "pct": 1.2,
+            "dso": "python3.13",
+            "symbol": "object_isinstance                                                               "
+          },
+          {
+            "pct": 1.09,
+            "dso": "python3.13",
+            "symbol": "PyObject_GC_Del                                                                 "
+          },
+          {
+            "pct": 1.08,
+            "dso": "python3.13",
+            "symbol": "unicode_decode_utf8                                                             "
+          },
+          {
+            "pct": 1.07,
+            "dso": "python3.13",
+            "symbol": "PyObject_GetAttr                                                                "
+          },
+          {
+            "pct": 1.03,
+            "dso": "python3.13",
+            "symbol": "_PyObject_MakeTpCall                                                            "
+          },
+          {
+            "pct": 1.0,
+            "dso": "libc.so.6",
+            "symbol": "__memset_avx2_unaligned_erms                                                    "
+          },
+          {
+            "pct": 0.98,
+            "dso": "python3.13",
+            "symbol": "_PyFunction_Vectorcall                                                          "
+          },
+          {
+            "pct": 0.93,
+            "dso": "python3.13",
+            "symbol": "PyObject_Vectorcall                                                             "
+          },
+          {
+            "pct": 0.84,
+            "dso": "python3.13",
+            "symbol": "_PyObject_GC_New                                                                "
+          },
+          {
+            "pct": 0.83,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArray_NewFromDescr_int                                                        "
+          },
+          {
+            "pct": 0.81,
+            "dso": "python3.13",
+            "symbol": "siphash13                                                                       "
+          },
+          {
+            "pct": 0.81,
+            "dso": "_ctypes.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "_stginfo_from_type.lto_priv.0.isra.0                                            "
+          },
+          {
+            "pct": 0.8,
+            "dso": "python3.13",
+            "symbol": "PyObject_IsInstance                                                             "
+          },
+          {
+            "pct": 0.79,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArray_DiscoverDTypeAndShape_Recursive                                         "
+          },
+          {
+            "pct": 0.76,
+            "dso": "python3.13",
+            "symbol": "PyImport_Import                                                                 "
+          }
+        ]
+      },
+      "memray": {
+        "total_allocations": 52657,
+        "total_bytes": 4762637,
+        "peak_bytes": 175444,
+        "top_by_count": [
+          {
+            "where": "fun:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:218",
+            "count": 20309
+          },
+          {
+            "where": "run:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1376",
+            "count": 4718
+          },
+          {
+            "where": "_step_impl:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsod",
+            "count": 2270
+          },
+          {
+            "where": "data:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/_internal.py:333",
+            "count": 1934
+          },
+          {
+            "where": "__init__:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/_internal.py:27",
+            "count": 1934
+          }
+        ],
+        "nfev": 967
+      },
+      "tracemalloc": {
+        "retained_kb": 26.6328125,
+        "peak_kb": 167.90234375,
+        "top_retained": [
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:290",
+            "kb": 17.9296875,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1376",
+            "kb": 2.3671875,
+            "count": 101
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1290",
+            "kb": 1.96875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1333",
+            "kb": 0.875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:102",
+            "kb": 0.42578125,
+            "count": 3
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:379",
+            "kb": 0.3046875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:143",
+            "kb": 0.3046875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.py:626",
+            "kb": 0.3046875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1291",
+            "kb": 0.28125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1339",
+            "kb": 0.20703125,
+            "count": 3
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:123",
+            "kb": 0.1875,
+            "count": 6
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:156",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:150",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:23",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:217",
+            "kb": 0.140625,
+            "count": 9
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:356",
+            "kb": 0.1328125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:173",
+            "kb": 0.1328125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/common.py:53",
+            "kb": 0.1015625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:218",
+            "kb": 0.09375,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:97",
+            "kb": 0.0859375,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:139",
+            "kb": 0.078125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/profile_target.py:94",
+            "kb": 0.0625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1351",
+            "kb": 0.0546875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:124",
+            "kb": 0.0390625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:157",
+            "kb": 0.03125,
+            "count": 1
+          }
+        ]
+      },
+      "rhs_share": {
+        "total_per_sim_s": 0.0033835929746576744,
+        "inside_callback_per_sim_s": 0.001921697560376472,
+        "nfev_per_sim": 967.0,
+        "timer_cost_s": 7.039377000182867e-08
+      }
+    },
+    "P3cffi": {
+      "perf_meta": {
+        "runs_stat": 1668,
+        "runs_record": 1618,
+        "nfev": 967
+      },
+      "perf_stat": {
+        "cycles": 18769877658.0,
+        "instructions": 57390699939.0,
+        "cache-misses": 821374.0,
+        "cache-references": 21775546.0,
+        "branch-misses": 28705761.0,
+        "branches": 11350958286.0
+      },
+      "perf_report": {
+        "categories": {
+          "python interpreter": 55.670000000000016,
+          "numpy": 16.5,
+          "ctypes/ffi": 9.9,
+          "libc (malloc, memcpy)": 5.790000000000002,
+          "other: _odepack.cpython-313-x86_64-linux-gnu.so": 5.539999999999999,
+          "libm": 1.01,
+          "blas/lapack": 0.8600000000000001,
+          "model code": 0.3,
+          "other: ld-linux-x86-64.so.2": 0.21
+        },
+        "top": [
+          {
+            "pct": 26.24,
+            "dso": "python3.13",
+            "symbol": "_PyEval_EvalFrameDefault                                                        "
+          },
+          {
+            "pct": 2.42,
+            "dso": "_odepack.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "stoda                                                                           "
+          },
+          {
+            "pct": 2.39,
+            "dso": "python3.13",
+            "symbol": "_PyEval_FrameClearAndPop                                                        "
+          },
+          {
+            "pct": 1.66,
+            "dso": "python3.13",
+            "symbol": "_PyFunction_Vectorcall                                                          "
+          },
+          {
+            "pct": 1.66,
+            "dso": "python3.13",
+            "symbol": "tupledealloc                                                                    "
+          },
+          {
+            "pct": 1.45,
+            "dso": "python3.13",
+            "symbol": "initialize_locals                                                               "
+          },
+          {
+            "pct": 1.43,
+            "dso": "_cffi_backend.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "cdata_call                                                                      "
+          },
+          {
+            "pct": 1.42,
+            "dso": "_odepack.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "odepack_lsoda_step                                                              "
+          },
+          {
+            "pct": 1.39,
+            "dso": "_cffi_backend.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "ffi_call_int                                                                    "
+          },
+          {
+            "pct": 1.38,
+            "dso": "python3.13",
+            "symbol": "convertsimple.isra.0                                                            "
+          },
+          {
+            "pct": 1.22,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArray_NewFromDescr_int                                                        "
+          },
+          {
+            "pct": 1.12,
+            "dso": "python3.13",
+            "symbol": "_PyObject_GenericGetAttrWithDict                                                "
+          },
+          {
+            "pct": 1.09,
+            "dso": "python3.13",
+            "symbol": "_PyObject_MakeTpCall                                                            "
+          },
+          {
+            "pct": 1.06,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArray_DiscoverDTypeAndShape_Recursive                                         "
+          },
+          {
+            "pct": 1.04,
+            "dso": "python3.13",
+            "symbol": "vgetargskeywords.constprop.0                                                    "
+          },
+          {
+            "pct": 1.03,
+            "dso": "python3.13",
+            "symbol": "PyObject_Free                                                                   "
+          },
+          {
+            "pct": 1.0,
+            "dso": "_multiarray_umath.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "PyArray_FromAny_int                                                             "
+          },
+          {
+            "pct": 0.98,
+            "dso": "python3.13",
+            "symbol": "PyObject_Vectorcall                                                             "
+          },
+          {
+            "pct": 0.95,
+            "dso": "_cffi_backend.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "examine_argument                                                                "
+          },
+          {
+            "pct": 0.9,
+            "dso": "python3.13",
+            "symbol": "_PyType_AllocNoTrack                                                            "
+          },
+          {
+            "pct": 0.82,
+            "dso": "python3.13",
+            "symbol": "PyObject_GC_Del                                                                 "
+          },
+          {
+            "pct": 0.82,
+            "dso": "_cffi_backend.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "convert_from_object                                                             "
+          },
+          {
+            "pct": 0.82,
+            "dso": "_cffi_backend.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "direct_from_buffer                                                              "
+          },
+          {
+            "pct": 0.8,
+            "dso": "libc.so.6",
+            "symbol": "__GI___pthread_mutex_unlock_usercnt                                             "
+          },
+          {
+            "pct": 0.8,
+            "dso": "_odepack.cpython-313-x86_64-linux-gnu.so",
+            "symbol": "ode_function_thunk                                                              "
+          }
+        ]
+      },
+      "memray": {
+        "total_allocations": 37185,
+        "total_bytes": 4027717,
+        "peak_bytes": 175348,
+        "top_by_count": [
+          {
+            "where": "from_buffer:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/cffi/api.py:358",
+            "count": 5802
+          },
+          {
+            "where": "run:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1376",
+            "count": 4718
+          },
+          {
+            "where": "fun:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:243",
+            "count": 2902
+          },
+          {
+            "where": "_step_impl:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsod",
+            "count": 2270
+          },
+          {
+            "where": "from_buffer:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/cffi/api.py:357",
+            "count": 1935
+          }
+        ],
+        "nfev": 967
+      },
+      "tracemalloc": {
+        "retained_kb": 26.5859375,
+        "peak_kb": 167.85546875,
+        "top_retained": [
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:290",
+            "kb": 17.9296875,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1376",
+            "kb": 2.3671875,
+            "count": 101
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1290",
+            "kb": 1.96875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1333",
+            "kb": 0.875,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:102",
+            "kb": 0.42578125,
+            "count": 3
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:379",
+            "kb": 0.3046875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:143",
+            "kb": 0.3046875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/ivp.py:626",
+            "kb": 0.3046875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1291",
+            "kb": 0.28125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1339",
+            "kb": 0.25390625,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/shape_base.py:123",
+            "kb": 0.1875,
+            "count": 6
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:156",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:150",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:23",
+            "kb": 0.15625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:242",
+            "kb": 0.140625,
+            "count": 9
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:356",
+            "kb": 0.1328125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:173",
+            "kb": 0.1328125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/common.py:53",
+            "kb": 0.1015625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/fromnumeric.py:97",
+            "kb": 0.0859375,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:139",
+            "kb": 0.078125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/profile_target.py:94",
+            "kb": 0.0625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1351",
+            "kb": 0.0546875,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:124",
+            "kb": 0.0390625,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:157",
+            "kb": 0.03125,
+            "count": 1
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:176",
+            "kb": 0.0234375,
+            "count": 1
+          }
+        ]
+      },
+      "rhs_share": {
+        "total_per_sim_s": 0.002496302485040478,
+        "inside_callback_per_sim_s": 0.0010372630821713978,
+        "nfev_per_sim": 967.0,
+        "timer_cost_s": 7.669247999729123e-08
+      }
+    },
+    "N1": {
+      "perf_meta": {
+        "runs_stat": 34646,
+        "runs_record": 35321,
+        "nfev": 967
+      },
+      "perf_stat": {
+        "cycles": 18733036246.0,
+        "instructions": 64424484328.0,
+        "cache-misses": 9188735.0,
+        "cache-references": 13682481.0,
+        "branch-misses": 68369467.0,
+        "branches": 11051028313.0
+      },
+      "perf_report": {
+        "categories": {
+          "hairer solver": 49.56000000000001,
+          "libm": 16.400000000000002,
+          "blas/lapack": 16.119999999999997,
+          "libc (malloc, memcpy)": 6.1000000000000005,
+          "model code": 6.0,
+          "python interpreter": 3.019999999999999,
+          "ctypes/ffi": 0.42,
+          "numpy": 0.06
+        },
+        "top": [
+          {
+            "pct": 28.71,
+            "dso": "libhairer-O2.so",
+            "symbol": "stoda                                                                           "
+          },
+          {
+            "pct": 7.62,
+            "dso": "libhairer-O2.so",
+            "symbol": "stoda_get_predicted_values                                                      "
+          },
+          {
+            "pct": 6.58,
+            "dso": "libm.so.6",
+            "symbol": "__ieee754_pow_fma                                                               "
+          },
+          {
+            "pct": 6.53,
+            "dso": "libhairer-O2.so",
+            "symbol": "lsoda                                                                           "
+          },
+          {
+            "pct": 6.24,
+            "dso": "libm.so.6",
+            "symbol": "__fmax                                                                          "
+          },
+          {
+            "pct": 6.0,
+            "dso": "zhu2009-N1-O2.so",
+            "symbol": "fcn                                                                             "
+          },
+          {
+            "pct": 4.83,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "daxpy_k_HASWELL                                                                 "
+          },
+          {
+            "pct": 3.27,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "dtrsv_NUN                                                                       "
+          },
+          {
+            "pct": 2.68,
+            "dso": "libc.so.6",
+            "symbol": "__GI___pthread_mutex_unlock_usercnt                                             "
+          },
+          {
+            "pct": 2.47,
+            "dso": "libc.so.6",
+            "symbol": "pthread_mutex_lock@@GLIBC_2.2.5                                                 "
+          },
+          {
+            "pct": 2.08,
+            "dso": "libhairer-O2.so",
+            "symbol": "fmax@plt                                                                        "
+          },
+          {
+            "pct": 1.69,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "dtrsv_NLU                                                                       "
+          },
+          {
+            "pct": 1.48,
+            "dso": "libm.so.6",
+            "symbol": "pow@@GLIBC_2.29                                                                 "
+          },
+          {
+            "pct": 1.23,
+            "dso": "libm.so.6",
+            "symbol": "__nextafter                                                                     "
+          },
+          {
+            "pct": 1.16,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "scipy_dgetrs_                                                                   "
+          },
+          {
+            "pct": 1.15,
+            "dso": "libhairer-O2.so",
+            "symbol": "stoda_adjust_step_size                                                          "
+          },
+          {
+            "pct": 1.09,
+            "dso": "libhairer-O2.so",
+            "symbol": "run_lsoda                                                                       "
+          },
+          {
+            "pct": 0.94,
+            "dso": "python3.13",
+            "symbol": "_PyEval_EvalFrameDefault                                                        "
+          },
+          {
+            "pct": 0.88,
+            "dso": "libhairer-O2.so",
+            "symbol": "ewset                                                                           "
+          },
+          {
+            "pct": 0.83,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "dgetf2_k                                                                        "
+          },
+          {
+            "pct": 0.8,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "dlaswp_plus                                                                     "
+          },
+          {
+            "pct": 0.68,
+            "dso": "libm.so.6",
+            "symbol": "__fmin                                                                          "
+          },
+          {
+            "pct": 0.59,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "dgetrs_N_single                                                                 "
+          },
+          {
+            "pct": 0.56,
+            "dso": "libc.so.6",
+            "symbol": "__memmove_avx_unaligned_erms                                                    "
+          },
+          {
+            "pct": 0.54,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "dot_compute                                                                     "
+          }
+        ]
+      },
+      "memray": {
+        "total_allocations": 106,
+        "total_bytes": 58693,
+        "peak_bytes": 52324,
+        "top_by_count": [
+          {
+            "where": "integrate:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:82",
+            "count": 25
+          },
+          {
+            "where": "integrate:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:83",
+            "count": 18
+          },
+          {
+            "where": "cast:/home/marvin/miniforge3/lib/python3.13/ctypes/__init__.py:541",
+            "count": 16
+          },
+          {
+            "where": "integrate:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:86",
+            "count": 14
+          },
+          {
+            "where": "run:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:268",
+            "count": 11
+          }
+        ],
+        "nfev": 967
+      },
+      "tracemalloc": {
+        "retained_kb": 1.3271484375,
+        "peak_kb": 2.5859375,
+        "top_retained": [
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:268",
+            "kb": 0.4443359375,
+            "count": 3
+          },
+          {
+            "where": "/home/marvin/miniforge3/lib/python3.13/ctypes/__init__.py:541",
+            "kb": 0.375,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/_internal.py:267",
+            "kb": 0.25,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:78",
+            "kb": 0.1328125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:83",
+            "kb": 0.09375,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/profile_target.py:94",
+            "kb": 0.0625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:86",
+            "kb": 0.03125,
+            "count": 1
+          }
+        ]
+      }
+    },
+    "N3": {
+      "perf_meta": {
+        "runs_stat": 37375,
+        "runs_record": 38190,
+        "nfev": 991
+      },
+      "perf_stat": {
+        "cycles": 18590508079.0,
+        "instructions": 72517209120.0,
+        "cache-misses": 9256060.0,
+        "cache-references": 13879673.0,
+        "branch-misses": 24152442.0,
+        "branches": 12309720390.0
+      },
+      "perf_report": {
+        "categories": {
+          "hairer solver": 49.550000000000004,
+          "blas/lapack": 18.449999999999996,
+          "libm": 15.81,
+          "libc (malloc, memcpy)": 6.779999999999999,
+          "python interpreter": 3.2799999999999994,
+          "ctypes/ffi": 0.38999999999999996
+        },
+        "top": [
+          {
+            "pct": 27.76,
+            "dso": "libhairer-O2.so",
+            "symbol": "stoda                                                                           "
+          },
+          {
+            "pct": 7.21,
+            "dso": "libhairer-O2.so",
+            "symbol": "stoda_get_predicted_values                                                      "
+          },
+          {
+            "pct": 7.18,
+            "dso": "libhairer-O2.so",
+            "symbol": "lsoda                                                                           "
+          },
+          {
+            "pct": 6.47,
+            "dso": "libm.so.6",
+            "symbol": "__fmax                                                                          "
+          },
+          {
+            "pct": 5.72,
+            "dso": "libm.so.6",
+            "symbol": "__ieee754_pow_fma                                                               "
+          },
+          {
+            "pct": 5.64,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "daxpy_k_HASWELL                                                                 "
+          },
+          {
+            "pct": 3.81,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "dtrsv_NUN                                                                       "
+          },
+          {
+            "pct": 3.09,
+            "dso": "libc.so.6",
+            "symbol": "__GI___pthread_mutex_unlock_usercnt                                             "
+          },
+          {
+            "pct": 2.78,
+            "dso": "libc.so.6",
+            "symbol": "pthread_mutex_lock@@GLIBC_2.2.5                                                 "
+          },
+          {
+            "pct": 2.13,
+            "dso": "libhairer-O2.so",
+            "symbol": "fmax@plt                                                                        "
+          },
+          {
+            "pct": 1.89,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "dtrsv_NLU                                                                       "
+          },
+          {
+            "pct": 1.54,
+            "dso": "libm.so.6",
+            "symbol": "pow@@GLIBC_2.29                                                                 "
+          },
+          {
+            "pct": 1.53,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "scipy_dgetrs_                                                                   "
+          },
+          {
+            "pct": 1.46,
+            "dso": "libhairer-O2.so",
+            "symbol": "stoda_adjust_step_size                                                          "
+          },
+          {
+            "pct": 1.2,
+            "dso": "libm.so.6",
+            "symbol": "__nextafter                                                                     "
+          },
+          {
+            "pct": 1.19,
+            "dso": "libhairer-O2.so",
+            "symbol": "run_lsoda                                                                       "
+          },
+          {
+            "pct": 0.97,
+            "dso": "libhairer-O2.so",
+            "symbol": "ewset                                                                           "
+          },
+          {
+            "pct": 0.93,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "dlaswp_plus                                                                     "
+          },
+          {
+            "pct": 0.93,
+            "dso": "python3.13",
+            "symbol": "_PyEval_EvalFrameDefault                                                        "
+          },
+          {
+            "pct": 0.8,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "dgetf2_k                                                                        "
+          },
+          {
+            "pct": 0.64,
+            "dso": "libc.so.6",
+            "symbol": "__memmove_avx_unaligned_erms                                                    "
+          },
+          {
+            "pct": 0.64,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "dgemv_n_HASWELL                                                                 "
+          },
+          {
+            "pct": 0.64,
+            "dso": "libm.so.6",
+            "symbol": "__fmin                                                                          "
+          },
+          {
+            "pct": 0.63,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "dgetrs_N_single                                                                 "
+          },
+          {
+            "pct": 0.51,
+            "dso": "libscipy_openblas-5f890258.so",
+            "symbol": "blas_memory_alloc                                                               "
+          }
+        ]
+      },
+      "memray": {
+        "total_allocations": 106,
+        "total_bytes": 58693,
+        "peak_bytes": 52324,
+        "top_by_count": [
+          {
+            "where": "integrate:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:82",
+            "count": 25
+          },
+          {
+            "where": "integrate:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:83",
+            "count": 18
+          },
+          {
+            "where": "cast:/home/marvin/miniforge3/lib/python3.13/ctypes/__init__.py:541",
+            "count": 16
+          },
+          {
+            "where": "integrate:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:86",
+            "count": 14
+          },
+          {
+            "where": "run:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:268",
+            "count": 11
+          }
+        ],
+        "nfev": 991
+      },
+      "tracemalloc": {
+        "retained_kb": 1.4521484375,
+        "peak_kb": 2.7109375,
+        "top_retained": [
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:268",
+            "kb": 0.5068359375,
+            "count": 4
+          },
+          {
+            "where": "/home/marvin/miniforge3/lib/python3.13/ctypes/__init__.py:541",
+            "kb": 0.4375,
+            "count": 5
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/numpy/_core/_internal.py:267",
+            "kb": 0.25,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:78",
+            "kb": 0.1328125,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:83",
+            "kb": 0.09375,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/profile_target.py:94",
+            "kb": 0.0625,
+            "count": 2
+          },
+          {
+            "where": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/hairer.py:86",
+            "kb": 0.03125,
+            "count": 1
+          }
+        ]
+      }
+    },
+    "C1": {
+      "c_memory": {
+        "solves": 3,
+        "dhat_total_bytes": 314653,
+        "dhat_total_blocks": 46,
+        "dhat_peak_bytes": 110693,
+        "heaptrack_allocation_calls": 68
+      }
+    }
+  }
+}

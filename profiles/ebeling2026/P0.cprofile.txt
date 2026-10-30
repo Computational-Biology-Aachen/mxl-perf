@@ -1,0 +1,38 @@
+         23566107 function calls in 6.139 seconds
+
+   Ordered by: internal time
+   List reduced from 202 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+  1337216    1.382    0.000    2.394    0.000 types.py:490(calculate_inpl)
+  1232746    1.140    0.000    1.992    0.000 types.py:342(calculate_inpl)
+    20894    0.553    0.000    5.694    0.000 _kinetic_builder.py:3220(__call__)
+  8002402    0.537    0.000    0.537    0.000 types.py:501(<genexpr>)
+    20894    0.508    0.000    4.894    0.000 _kinetic_builder.py:2853(_get_args)
+  5516016    0.383    0.000    0.383    0.000 types.py:353(<genexpr>)
+  2611750    0.123    0.000    0.123    0.000 typing.py:2386(cast)
+    20894    0.090    0.000    4.985    0.000 _kinetic_builder.py:3180(get_dependent)
+   900961    0.067    0.000    0.067    0.000 {method 'items' of 'dict' objects}
+   877548    0.066    0.000    0.066    0.000 _kinetic_builder.py:3255(<genexpr>)
+    20894    0.060    0.000    0.060    0.000 ebeling2026.py:366(_atp_pmf_activity2)
+      907    0.054    0.000    2.028    0.002 radau.py:48(solve_collocation_system)
+    20894    0.049    0.000    5.765    0.000 base.py:23(fun_wrapped)
+     6165    0.041    0.000    0.157    0.000 _util.py:1102(wrapper)
+   271622    0.027    0.000    0.027    0.000 ebeling2026.py:62(_mass_action_1s)
+      893    0.026    0.000    6.122    0.007 radau.py:405(_step_impl)
+   250728    0.026    0.000    0.026    0.000 ebeling2026.py:78(_moiety_1)
+     5269    0.026    0.000    0.051    0.000 _decomp_lu.py:193(_lu_solve)
+    31386    0.025    0.000    0.025    0.000 {built-in method numpy.asarray}
+    20894    0.025    0.000    0.025    0.000 ebeling2026.py:574(_rate_fnr_2019)
+   104470    0.025    0.000    0.025    0.000 ebeling2026.py:880(_mass_action_22_rev)
+    20894    0.024    0.000    0.024    0.000 ebeling2026.py:44(_initial_delta_psi)
+    20894    0.023    0.000    0.023    0.000 {built-in method fromkeys}
+    20894    0.021    0.000    0.021    0.000 ebeling2026.py:1030(_v_ndh1)
+    20894    0.021    0.000    0.021    0.000 ebeling2026.py:821(_rate_ascorbate_peroxidase)
+    20894    0.020    0.000    0.020    0.000 ebeling2026.py:381(_pmf_in_v)
+    20894    0.018    0.000    0.018    0.000 ebeling2026.py:418(_reg_kea)
+    20894    0.018    0.000    0.018    0.000 ebeling2026.py:392(_keq_cytb6f)
+   104470    0.018    0.000    0.018    0.000 ebeling2026.py:686(_rapid_equilibrium_1s_1p)
+      896    0.017    0.000    0.023    0.000 _decomp_lu.py:19(lu_factor)
+
+

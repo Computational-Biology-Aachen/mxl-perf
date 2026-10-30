@@ -1,0 +1,38 @@
+         84264 function calls in 0.022 seconds
+
+   Ordered by: internal time
+   List reduced from 76 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     6755    0.006    0.000    0.009    0.000 types.py:490(calculate_inpl)
+      965    0.004    0.000    0.018    0.000 _kinetic_builder.py:3220(__call__)
+    32810    0.002    0.000    0.002    0.000 types.py:501(<genexpr>)
+      965    0.002    0.000    0.012    0.000 _kinetic_builder.py:2853(_get_args)
+      965    0.001    0.000    0.014    0.000 _kinetic_builder.py:3180(get_dependent)
+      456    0.001    0.000    0.020    0.000 {built-in method scipy.integrate._odepack.lsoda}
+      965    0.001    0.000    0.001    0.000 types.py:342(calculate_inpl)
+     2895    0.001    0.000    0.001    0.000 zhu2009.py:38(_enzyme_atp_dependent)
+      965    0.001    0.000    0.019    0.000 base.py:23(fun_wrapped)
+     3860    0.001    0.000    0.001    0.000 fns.py:506(michaelis_menten_1s)
+     6757    0.001    0.000    0.001    0.000 {method 'items' of 'dict' objects}
+     9650    0.000    0.000    0.000    0.000 typing.py:2386(cast)
+     5790    0.000    0.000    0.000    0.000 _kinetic_builder.py:3255(<genexpr>)
+      968    0.000    0.000    0.000    0.000 {built-in method numpy.asarray}
+      456    0.000    0.000    0.021    0.000 lsoda.py:155(_step_impl)
+        1    0.000    0.000    0.022    0.022 ivp.py:160(solve_ivp)
+      965    0.000    0.000    0.020    0.000 base.py:156(fun)
+      456    0.000    0.000    0.021    0.000 _ode.py:1355(run)
+      965    0.000    0.000    0.000    0.000 {built-in method fromkeys}
+      456    0.000    0.000    0.021    0.000 base.py:179(step)
+     1930    0.000    0.000    0.000    0.000 types.py:353(<genexpr>)
+      457    0.000    0.000    0.000    0.000 {method 'copy' of 'numpy.ndarray' objects}
+        1    0.000    0.000    0.000    0.000 shape_base.py:78(atleast_2d)
+     1369    0.000    0.000    0.000    0.000 {method 'append' of 'list' objects}
+      965    0.000    0.000    0.000    0.000 zhu2009.py:48(_calculate_a)
+      456    0.000    0.000    0.000    0.000 _ode.py:431(successful)
+      462    0.000    0.000    0.000    0.000 {built-in method builtins.len}
+        1    0.000    0.000    0.000    0.000 shape_base.py:218(vstack)
+      457    0.000    0.000    0.000    0.000 {built-in method numpy.asanyarray}
+        5    0.000    0.000    0.000    0.000 {method 'match' of 're.Pattern' objects}
+
+

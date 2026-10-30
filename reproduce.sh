@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Full measurement sequence, serial so nothing disturbs the timings.
+# Each case and profiling step has its own time and memory limit, as does each stage here.
+# Usage: ./reproduce.sh [cpu]   Pick a performance core whose hyperthread sibling is idle.
+set -euo pipefail
+cd "$(dirname "$0")"
+CPU="${1:-4}"
+export UV_PROJECT_ENVIRONMENT="$PWD/.venv"
+uv sync -q
+(cd node && npm ci --silent)
+make -s -C c wasm-math
+J=build/julia/julia-1.13.3
+if [ ! -x "$J/bin/julia" ]; then
+  mkdir -p build/julia
+  curl -fsSL https://julialang-s3.julialang.org/bin/linux/x64/1.13/julia-1.13.3-linux-x86_64.tar.gz | tar xz -C build/julia
+fi
+JULIA_DEPOT_PATH="$PWD/build/julia-depot" "$J/bin/julia" --project=julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
+PY=.venv/bin/python
+limit() { systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 -p RuntimeMaxSec="$1" "${@:2}"; }
+limit 1200 "$PY" -m mxl_perf.profile_all --cpu "$CPU"
+limit 300 taskset -c "$CPU" "$PY" -m mxl_perf.boundary results/boundary.json
+limit 2700 "$PY" -m mxl_perf.matrix results/policy1 --policy --cpu "$CPU" --budget 8 --timeout 300
+limit 1800 "$PY" -m mxl_perf.matrix results/policy2 --policy --cpu "$CPU" --budget 3 --timeout 300
+limit 1200 "$PY" -m mxl_perf.matrix results/tuned1 --tuned --cpu "$CPU" --budget 8 --timeout 200
+limit 900 "$PY" -m mxl_perf.matrix results/tuned2 --tuned --cpu "$CPU" --budget 3 --timeout 200
+"$PY" -m mxl_perf.report

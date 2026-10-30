@@ -1,0 +1,170 @@
+.6
+    __GI__IO_default_uflow
+      in /lib64/libc.so.6
+    __GI__IO_getline_info
+      in /lib64/libc.so.6
+    fgets
+      in /lib64/libc.so.6
+    main
+      at /home/marvin/git/0-admin/misc/mxl-perf/c/driver.c:88
+      in /home/marvin/git/0-admin/misc/mxl-perf/build/driver-ebeling2026-C1
+1 calls with 0B peak consumption from:
+    __GI__IO_doallocbuf
+      in /lib64/libc.so.6
+    __GI__IO_file_overflow
+      in /lib64/libc.so.6
+    __GI__IO_file_xsputn
+      in /lib64/libc.so.6
+    __printf_buffer_flush_to_file
+      in /lib64/libc.so.6
+    __printf_buffer_to_file_done
+      in /lib64/libc.so.6
+    __vfprintf_internal
+      in /lib64/libc.so.6
+    __printf
+      in /lib64/libc.so.6
+    main
+      at /home/marvin/git/0-admin/misc/mxl-perf/c/driver.c:92
+      in /home/marvin/git/0-admin/misc/mxl-perf/build/driver-ebeling2026-C1
+
+2 calls to allocation functions with 656B peak consumption from
+main
+  at /home/marvin/git/0-admin/misc/mxl-perf/c/driver.c:41
+  in /home/marvin/git/0-admin/misc/mxl-perf/build/driver-ebeling2026-C1
+1 calls with 328B peak consumption from:
+1 calls with 328B peak consumption from:
+
+2 calls to allocation functions with 1.86K peak consumption from
+main
+  at /home/marvin/git/0-admin/misc/mxl-perf/c/driver.c:42
+  in /home/marvin/git/0-admin/misc/mxl-perf/build/driver-ebeling2026-C1
+1 calls with 328B peak consumption from:
+1 calls with 1.53K peak consumption from:
+
+2 calls to allocation functions with 0B peak consumption from
+__fopen_internal
+  in /lib64/libc.so.6
+1 calls with 0B peak consumption from:
+    main
+      at /home/marvin/git/0-admin/misc/mxl-perf/c/driver.c:38
+      in /home/marvin/git/0-admin/misc/mxl-perf/build/driver-ebeling2026-C1
+1 calls with 0B peak consumption from:
+    main
+      at /home/marvin/git/0-admin/misc/mxl-perf/c/driver.c:87
+      in /home/marvin/git/0-admin/misc/mxl-perf/build/driver-ebeling2026-C1
+
+1 calls to allocation functions with 0B peak consumption from
+main
+  at /home/marvin/git/0-admin/misc/mxl-perf/c/driver.c:63
+  in /home/marvin/git/0-admin/misc/mxl-perf/build/driver-ebeling2026-C1
+1 calls with 0B peak consumption from:
+
+1 calls to allocation functions with 73.73K peak consumption from
+_GLOBAL__sub_I_eh_alloc.cc
+  in /lib64/libstdc++.so.6
+1 calls with 73.73K peak consumption from:
+    call_init::call_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:74
+      in /lib64/ld-linux-x86-64.so.2
+    call_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:26
+    _dl_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:121
+      in /lib64/ld-linux-x86-64.so.2
+    _dl_start_user
+      in /lib64/ld-linux-x86-64.so.2
+
+
+PEAK MEMORY CONSUMERS
+328.00K peak memory consumed over 3 calls from
+init_output
+  at ../../../pkg-js/mxlweb-core/src-c/radau5_wrapper.c:106
+  in /home/marvin/git/0-admin/misc/mxl-perf/build/driver-ebeling2026-C1
+328.00K consumed over 1 calls from:
+    main
+      at /home/marvin/git/0-admin/misc/mxl-perf/c/driver.c:57
+      in /home/marvin/git/0-admin/misc/mxl-perf/build/driver-ebeling2026-C1
+
+73.73K peak memory consumed over 1 calls from
+_GLOBAL__sub_I_eh_alloc.cc
+  in /lib64/libstdc++.so.6
+73.73K consumed over 1 calls from:
+    call_init::call_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:74
+      in /lib64/ld-linux-x86-64.so.2
+    call_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:26
+    _dl_init
+      at /usr/src/debug/glibc-2.42-16.fc43.x86_64/elf/dl-init.c:121
+      in /lib64/ld-linux-x86-64.so.2
+    _dl_start_user
+      in /lib64/ld-linux-x86-64.so.2
+
+57.89K peak memory consumed over 3 calls from
+run_radau5
+  at ../../../pkg-js/mxlweb-core/src-c/radau5_wrapper.c:212
+  in /home/marvin/git/0-admin/misc/mxl-perf/build/driver-ebeling2026-C1
+57.89K consumed over 1 calls from:
+    main
+      at /home/marvin/git/0-admin/misc/mxl-perf/c/driver.c:57
+      in /home/marvin/git/0-admin/misc/mxl-perf/build/driver-ebeling2026-C1
+
+8.00K peak memory consumed over 3 calls from
+init_output
+  at ../../../pkg-js/mxlweb-core/src-c/radau5_wrapper.c:105
+  in /home/marvin/git/0-admin/misc/mxl-perf/build/driver-ebeling2026-C1
+8.00K consumed over 1 calls from:
+    main
+      at /home/marvin/git/0-admin/misc/mxl-perf/c/driver.c:57
+      in /home/marvin/git/0-admin/misc/mxl-perf/build/driver-ebeling2026-C1
+
+1.86K peak memory consumed over 2 calls from
+main
+  at /home/marvin/git/0-admin/misc/mxl-perf/c/driver.c:42
+  in /home/marvin/git/0-admin/misc/mxl-perf/build/driver-ebeling2026-C1
+1.53K consumed over 1 calls from:
+328B consumed over 1 calls from:
+
+656B peak memory consumed over 2 calls from
+main
+  at /home/marvin/git/0-admin/misc/mxl-perf/c/driver.c:41
+  in /home/marvin/git/0-admin/misc/mxl-perf/build/driver-ebeling2026-C1
+328B consumed over 1 calls from:
+328B consumed over 1 calls from:
+
+572B peak memory consumed over 3 calls from
+run_radau5
+  at ../../../pkg-js/mxlweb-core/src-c/radau5_wrapper.c:213
+  in /home/marvin/git/0-admin/misc/mxl-perf/build/driver-ebeling2026-C1
+572B consumed over 1 calls from:
+    main
+      at /home/marvin/git/0-admin/misc/mxl-perf/c/driver.c:57
+      in /home/marvin/git/0-admin/misc/mxl-perf/build/driver-ebeling2026-C1
+
+
+MOST TEMPORARY ALLOCATIONS
+1 temporary allocations of 3 allocations in total (33.33%) from
+__GI__IO_file_doallocate
+  in /lib64/libc.so.6
+1 temporary allocations of 1 allocations in total (100.00%) from:
+    __GI__IO_doallocbuf
+      in /lib64/libc.so.6
+    __GI__IO_file_underflow
+      in /lib64/libc.so.6
+    __GI__IO_default_uflow
+      in /lib64/libc.so.6
+    __GI__IO_getline_info
+      in /lib64/libc.so.6
+    fgets
+      in /lib64/libc.so.6
+    main
+      at /home/marvin/git/0-admin/misc/mxl-perf/c/driver.c:88
+      in /home/marvin/git/0-admin/misc/mxl-perf/build/driver-ebeling2026-C1
+
+
+total runtime: 0.62s.
+calls to allocation functions: 23 (37/s)
+temporary memory allocations: 1 (1/s)
+peak heap memory consumption: 470.70K
+peak RSS (including heaptrack overhead): 5.03M
+total memory leaked: 6.61K

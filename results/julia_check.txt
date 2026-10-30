@@ -1,0 +1,12 @@
+salvatori2022 1.0e-6 Success err 0.03558698761337765 acc 36 jac 2
+salvatori2022 1.0e-8 Success err 2.384021520521455e-8 acc 72 jac 2
+matuszynska2016_npq 1.0e-6 Success err 5.483325661043442e-7 acc 86 jac 75
+matuszynska2016_npq 1.0e-8 Success err 9.81011066572669e-9 acc 153 jac 71
+sir 1.0e-6 Success err 0.00011081355025789263 acc 28 jac 3
+sir 1.0e-8 Success err 0.0008469237500562625 acc 53 jac 2
+zaks2012 1.0e-6 Success err 1.4066531714500041e-5 acc 94 jac 35
+zaks2012 1.0e-8 Success err 2.5225687632681544e-7 acc 183 jac 37
+lam2026 1.0e-6 Success err 5.270084602043227e-7 acc 22 jac 3
+lam2026 1.0e-8 Success err 4.904068871417422e-8 acc 42 jac 2
+tripartite_dynamics 1.0e-6 Success err 3.48191748421533e-5 acc 262 jac 5
+tripartite_dynamics 1.0e-8 Success err 1.0766205099204052e-5 acc 545 jac 3

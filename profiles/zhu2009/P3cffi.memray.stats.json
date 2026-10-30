@@ -1,0 +1,163 @@
+{
+  "total_num_allocations": 37185,
+  "total_bytes_allocated": 4027717,
+  "allocation_size_histogram": [
+    {
+      "min_bytes": 0,
+      "max_bytes": 16,
+      "count": 463
+    },
+    {
+      "min_bytes": 17,
+      "max_bytes": 36,
+      "count": 11831
+    },
+    {
+      "min_bytes": 37,
+      "max_bytes": 80,
+      "count": 10961
+    },
+    {
+      "min_bytes": 81,
+      "max_bytes": 175,
+      "count": 4756
+    },
+    {
+      "min_bytes": 176,
+      "max_bytes": 380,
+      "count": 8655
+    },
+    {
+      "min_bytes": 381,
+      "max_bytes": 825,
+      "count": 470
+    },
+    {
+      "min_bytes": 826,
+      "max_bytes": 1789,
+      "count": 20
+    },
+    {
+      "min_bytes": 1790,
+      "max_bytes": 3877,
+      "count": 27
+    },
+    {
+      "min_bytes": 3878,
+      "max_bytes": 8400,
+      "count": 1
+    },
+    {
+      "min_bytes": 8401,
+      "max_bytes": 18200,
+      "count": 1
+    }
+  ],
+  "allocator_type_distribution": {
+    "PYMALLOC_MALLOC": 37113,
+    "PYMALLOC_REALLOC": 66,
+    "PYMALLOC_CALLOC": 6
+  },
+  "top_allocations_by_size": [
+    {
+      "location": "run:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1376",
+      "size": 567520
+    },
+    {
+      "location": "fun:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:243",
+      "size": 518376
+    },
+    {
+      "location": "from_buffer:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/cffi/api.py:357",
+      "size": 495168
+    },
+    {
+      "location": "from_buffer:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/cffi/api.py:358",
+      "size": 402272
+    },
+    {
+      "location": "fun_wrapped:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/base.py:24",
+      "size": 278560
+    }
+  ],
+  "top_allocations_by_count": [
+    {
+      "location": "from_buffer:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/cffi/api.py:358",
+      "count": 5802
+    },
+    {
+      "location": "run:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ode.py:1376",
+      "count": 4718
+    },
+    {
+      "location": "fun:/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/strategies.py:243",
+      "count": 2902
+    },
+    {
+      "location": "_step_impl:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/scipy/integrate/_ivp/lsoda.py:173",
+      "count": 2270
+    },
+    {
+      "location": "from_buffer:/home/marvin/git/0-admin/misc/mxl-perf/.venv/lib/python3.13/site-packages/cffi/api.py:357",
+      "count": 1935
+    }
+  ],
+  "top_modules_by_allocation_size": [
+    {
+      "module": "scipy",
+      "num_allocations": 21788,
+      "total_bytes": 2254130
+    },
+    {
+      "module": "cffi",
+      "num_allocations": 7737,
+      "total_bytes": 897440
+    },
+    {
+      "module": "src",
+      "num_allocations": 5763,
+      "total_bytes": 670796
+    },
+    {
+      "module": "numpy",
+      "num_allocations": 1897,
+      "total_bytes": 205351
+    }
+  ],
+  "top_modules_by_allocation_count": [
+    {
+      "module": "scipy",
+      "num_allocations": 21788,
+      "total_bytes": 2254130
+    },
+    {
+      "module": "cffi",
+      "num_allocations": 7737,
+      "total_bytes": 897440
+    },
+    {
+      "module": "src",
+      "num_allocations": 5763,
+      "total_bytes": 670796
+    },
+    {
+      "module": "numpy",
+      "num_allocations": 1897,
+      "total_bytes": 205351
+    }
+  ],
+  "metadata": {
+    "start_time": "2026-10-30 18:13:29.253000+01:00",
+    "end_time": "2026-10-30 18:13:29.313000+01:00",
+    "total_allocations": 74287,
+    "total_frames": 0,
+    "peak_memory": 175348,
+    "command_line": "/home/marvin/git/0-admin/misc/mxl-perf/src/mxl_perf/profile_target.py memray P3cffi zhu2009 lsoda 1e-8 1e-8 /home/marvin/git/0-admin/misc/mxl-perf/profiles/zhu2009/P3cffi",
+    "pid": 242252,
+    "main_thread_id": 1,
+    "python_allocator": "pymalloc",
+    "has_native_traces": true,
+    "trace_python_allocators": true,
+    "file_format": 0
+  }
+}
