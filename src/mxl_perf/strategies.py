@@ -137,6 +137,97 @@ class P0Simulator(Strategy):
         return Outcome(True, len(values), values[self.low.var_names].to_numpy()[-1])
 
 
+class P0SimulatorRaw(P0Simulator):
+    """P0sim, reading the simulator's raw variables and skipping all derived values."""
+
+    name = "P0simraw"
+
+    def run(self) -> Outcome:
+        from mxlpy import Simulator
+        from mxlpy.integrators import Scipy
+
+        y0 = dict(zip(self.low.var_names, self.y0, strict=True))
+        sim = Simulator(
+            self.model,
+            y0=y0,
+            integrator=partial(Scipy, method=SCIPY_METHOD[self.solver]),
+            test_run=False,
+        )
+        sim.simulate(self.bench.t_end)
+        if sim.variables is None:
+            return Outcome(ok=False, n_steps=0, y_end=self.y0, message="failed")
+        values = sim.variables[-1]
+        return Outcome(True, len(values), values[self.low.var_names].to_numpy()[-1])
+
+
+class _MxlpyNative(Strategy):
+    """MxlPy's own Native integrator, through the user-facing `Simulator`."""
+
+    family = "mxlpy-native"
+    solvers = ("radau",)
+    backend = "llvm"
+    reuse_jacobian = False
+
+    def _simulator(self) -> Any:
+        from mxlpy import Native, Simulator
+
+        y0 = dict(zip(self.low.var_names, self.y0, strict=True))
+        integrator = partial(
+            Native, backend=self.backend, reuse_jacobian=self.reuse_jacobian,
+            rtol=self.rtol, atol=self.atol,
+        )  # fmt: skip
+        return Simulator(self.model, y0=y0, integrator=integrator, test_run=False)
+
+    def prepare(self) -> None:
+        self._timed("compile_s", self._simulator)
+
+    def run(self) -> Outcome:
+        res = self._simulator().simulate(self.bench.t_end).get_result().value
+        if isinstance(res, Exception):
+            return Outcome(ok=False, n_steps=0, y_end=self.y0, message=str(res))
+        values = res.variables
+        return Outcome(True, len(values), values[self.low.var_names].to_numpy()[-1])
+
+
+class MxlpyNativeLlvm(_MxlpyNative):
+    name = "MN"
+
+
+class MxlpyNativeReuse(_MxlpyNative):
+    name = "MNreuse"
+    reuse_jacobian = True
+
+
+class MxlpyNativeWasm(_MxlpyNative):
+    name = "MNwasm"
+    backend = "wasm"
+
+
+class _MxlpyNativeRaw(_MxlpyNative):
+    """Reads the simulator's raw variables, skipping all derived values."""
+
+    def run(self) -> Outcome:
+        sim = self._simulator().simulate(self.bench.t_end)
+        if sim.variables is None:
+            return Outcome(ok=False, n_steps=0, y_end=self.y0, message="failed")
+        values = sim.variables[-1]
+        return Outcome(True, len(values), values[self.low.var_names].to_numpy()[-1])
+
+
+class MxlpyNativeRawLlvm(_MxlpyNativeRaw):
+    name = "MNraw"
+
+
+class MxlpyNativeRawReuse(_MxlpyNativeRaw):
+    name = "MNreuseraw"
+    reuse_jacobian = True
+
+
+class MxlpyNativeRawWasm(_MxlpyNativeRaw):
+    name = "MNwasmraw"
+    backend = "wasm"
+
+
 class _OverflowSafeMath:
     """Generated code calls `math.exp`, which raises where the model's `np.exp` gives inf."""
 
@@ -534,5 +625,7 @@ REGISTRY: dict[str, type[Strategy]] = {
     for c in (
         P0Model, P0Simulator, P1Flat, P2NumbaWrapped, P3Ctypes, P3Cffi,
         N1CShared, N2NumbaCfunc, N3Llvm, W1Wasmtime, W1bWasmMath, J1Jax,
+        MxlpyNativeLlvm, MxlpyNativeReuse, MxlpyNativeWasm, P0SimulatorRaw,
+        MxlpyNativeRawLlvm, MxlpyNativeRawReuse, MxlpyNativeRawWasm,
     )
 }  # fmt: skip

@@ -23,4 +23,8 @@ limit 2700 "$PY" -m mxl_perf.matrix results/policy1 --policy --cpu "$CPU" --budg
 limit 1800 "$PY" -m mxl_perf.matrix results/policy2 --policy --cpu "$CPU" --budget 3 --timeout 300
 limit 1200 "$PY" -m mxl_perf.matrix results/tuned1 --tuned --cpu "$CPU" --budget 8 --timeout 200
 limit 900 "$PY" -m mxl_perf.matrix results/tuned2 --tuned --cpu "$CPU" --budget 3 --timeout 200
+# Needs pkg-py/MxlPy on a branch with the Native integrator.
+limit 900 "$PY" -m mxl_perf.matrix results/native3 --native --cpu "$CPU" --budget 8 --timeout 120
+limit 600 "$PY" -m mxl_perf.matrix results/native4 --native --cpu "$CPU" --budget 3 --timeout 120
+limit 200 taskset -c "$CPU" "$PY" -W ignore -m mxl_perf.native_overhead results/native_overhead.json
 "$PY" -m mxl_perf.report

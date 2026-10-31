@@ -91,6 +91,25 @@ def tuned_cases() -> list[tuple[str, str, str, float, float]]:
     return out
 
 
+def native_cases() -> list[tuple[str, str, str, float, float]]:
+    """MxlPy's Native integrator through `Simulator`, with `Simulator` Radau alongside."""
+    out = []
+    for name in BENCHES:
+        b = BENCHES[name]
+        out += [
+            (s, name, "radau", *DEFAULT_TOL)
+            for s in ("P0sim", "P0simraw", "MNraw", "MNreuseraw", "MNwasmraw")
+        ]
+        if not b.stiff:
+            out += [(s, name, "lsoda", *DEFAULT_TOL) for s in ("P0sim", "P0simraw")]
+        out += [
+            (s, name, "radau", t, t)
+            for s in ("MN", "MNreuse", "MNwasm")
+            for t in POLICY_SWEEP
+        ]
+    return out
+
+
 def run_case(
     case: tuple[str, str, str, float, float], args: argparse.Namespace
 ) -> dict[str, Any]:
@@ -161,6 +180,7 @@ def main() -> None:
     p.add_argument("--timeout", type=int, default=600)
     p.add_argument("--policy", action="store_true", help="LSODA non-stiff, Radau stiff")
     p.add_argument("--tuned", action="store_true", help="stiff Radau rows after tuning")
+    p.add_argument("--native", action="store_true", help="MxlPy's Native integrator")
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "machine.json").write_text(json.dumps(machine(), indent=2))
@@ -172,7 +192,15 @@ def main() -> None:
             if r["status"] == "error":
                 continue
             done.add((r["strategy"], r["model"], r["solver"], r["rtol"], r["atol"]))
-    chosen = tuned_cases() if args.tuned else policy_cases() if args.policy else cases()
+    chosen = (
+        native_cases()
+        if args.native
+        else tuned_cases()
+        if args.tuned
+        else policy_cases()
+        if args.policy
+        else cases()
+    )
     todo = [c for c in chosen if c not in done]
     print(f"{len(todo)} cases to run", flush=True)
     with path.open("a") as f:

@@ -1,0 +1,11 @@
+{
+  "cpu": "Intel(R) Core(TM) Ultra 7 165H",
+  "kernel": "7.2.4-100.fc43.x86_64",
+  "python": "3.13.13",
+  "governor": "performance",
+  "shas": {
+    "../../pkg-py/MxlPy": "1a415033",
+    "../../pkg-py/mxl-models": "3311b19",
+    "../../pkg-js/mxlweb-core": "5b86584"
+  }
+}

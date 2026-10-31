@@ -1,0 +1,211 @@
+89 cases to run
+[1/89] ('P0sim', 'lotka_volterra', 'radau', 1e-08, 1e-08) -> ok
+[2/89] ('P0simraw', 'lotka_volterra', 'radau', 1e-08, 1e-08) -> ok
+[3/89] ('MNraw', 'lotka_volterra', 'radau', 1e-08, 1e-08) -> ok
+[4/89] ('MNreuseraw', 'lotka_volterra', 'radau', 1e-08, 1e-08) -> ok
+[5/89] ('MNwasmraw', 'lotka_volterra', 'radau', 1e-08, 1e-08) -> ok
+[6/89] ('P0sim', 'lotka_volterra', 'lsoda', 1e-08, 1e-08) -> ok
+[7/89] ('P0simraw', 'lotka_volterra', 'lsoda', 1e-08, 1e-08) -> ok
+[8/89] ('MN', 'lotka_volterra', 'radau', 0.0001, 0.0001) -> ok
+[9/89] ('MN', 'lotka_volterra', 'radau', 1e-06, 1e-06) -> ok
+[10/89] ('MN', 'lotka_volterra', 'radau', 1e-08, 1e-08) -> ok
+[11/89] ('MN', 'lotka_volterra', 'radau', 1e-10, 1e-10) -> ok
+[12/89] ('MNreuse', 'lotka_volterra', 'radau', 0.0001, 0.0001) -> gate_failed_trajectory
+[13/89] ('MNreuse', 'lotka_volterra', 'radau', 1e-06, 1e-06) -> ok
+[14/89] ('MNreuse', 'lotka_volterra', 'radau', 1e-08, 1e-08) -> ok
+[15/89] ('MNreuse', 'lotka_volterra', 'radau', 1e-10, 1e-10) -> ok
+[16/89] ('MNwasm', 'lotka_volterra', 'radau', 0.0001, 0.0001) -> ok
+[17/89] ('MNwasm', 'lotka_volterra', 'radau', 1e-06, 1e-06) -> ok
+[18/89] ('MNwasm', 'lotka_volterra', 'radau', 1e-08, 1e-08) -> ok
+[19/89] ('MNwasm', 'lotka_volterra', 'radau', 1e-10, 1e-10) -> ok
+[20/89] ('P0sim', 'zhu2009', 'radau', 1e-08, 1e-08) -> ok
+[21/89] ('P0simraw', 'zhu2009', 'radau', 1e-08, 1e-08) -> ok
+[22/89] ('MNraw', 'zhu2009', 'radau', 1e-08, 1e-08) -> ok
+[23/89] ('MNreuseraw', 'zhu2009', 'radau', 1e-08, 1e-08) -> ok
+[24/89] ('MNwasmraw', 'zhu2009', 'radau', 1e-08, 1e-08) -> ok
+[25/89] ('P0sim', 'zhu2009', 'lsoda', 1e-08, 1e-08) -> ok
+[26/89] ('P0simraw', 'zhu2009', 'lsoda', 1e-08, 1e-08) -> ok
+[27/89] ('MN', 'zhu2009', 'radau', 0.0001, 0.0001) -> ok
+[28/89] ('MN', 'zhu2009', 'radau', 1e-06, 1e-06) -> ok
+[29/89] ('MN', 'zhu2009', 'radau', 1e-08, 1e-08) -> ok
+[30/89] ('MN', 'zhu2009', 'radau', 1e-10, 1e-10) -> ok
+[31/89] ('MNreuse', 'zhu2009', 'radau', 0.0001, 0.0001) -> ok
+[32/89] ('MNreuse', 'zhu2009', 'radau', 1e-06, 1e-06) -> ok
+[33/89] ('MNreuse', 'zhu2009', 'radau', 1e-08, 1e-08) -> ok
+[34/89] ('MNreuse', 'zhu2009', 'radau', 1e-10, 1e-10) -> ok
+[35/89] ('MNwasm', 'zhu2009', 'radau', 0.0001, 0.0001) -> ok
+[36/89] ('MNwasm', 'zhu2009', 'radau', 1e-06, 1e-06) -> ok
+[37/89] ('MNwasm', 'zhu2009', 'radau', 1e-08, 1e-08) -> ok
+[38/89] ('MNwasm', 'zhu2009', 'radau', 1e-10, 1e-10) -> ok
+[39/89] ('P0sim', 'poolman2000', 'radau', 1e-08, 1e-08) -> ok
+[40/89] ('P0simraw', 'poolman2000', 'radau', 1e-08, 1e-08) -> ok
+[41/89] ('MNraw', 'poolman2000', 'radau', 1e-08, 1e-08) -> ok
+[42/89] ('MNreuseraw', 'poolman2000', 'radau', 1e-08, 1e-08) -> ok
+[43/89] ('MNwasmraw', 'poolman2000', 'radau', 1e-08, 1e-08) -> ok
+[44/89] ('MN', 'poolman2000', 'radau', 0.0001, 0.0001) -> ok
+[45/89] ('MN', 'poolman2000', 'radau', 1e-06, 1e-06) -> ok
+[46/89] ('MN', 'poolman2000', 'radau', 1e-08, 1e-08) -> ok
+[47/89] ('MN', 'poolman2000', 'radau', 1e-10, 1e-10) -> ok
+[48/89] ('MNreuse', 'poolman2000', 'radau', 0.0001, 0.0001) -> ok
+[49/89] ('MNreuse', 'poolman2000', 'radau', 1e-06, 1e-06) -> ok
+[50/89] ('MNreuse', 'poolman2000', 'radau', 1e-08, 1e-08) -> ok
+[51/89] ('MNreuse', 'poolman2000', 'radau', 1e-10, 1e-10) -> ok
+[52/89] ('MNwasm', 'poolman2000', 'radau', 0.0001, 0.0001) -> ok
+[53/89] ('MNwasm', 'poolman2000', 'radau', 1e-06, 1e-06) -> ok
+[54/89] ('MNwasm', 'poolman2000', 'radau', 1e-08, 1e-08) -> ok
+[55/89] ('MNwasm', 'poolman2000', 'radau', 1e-10, 1e-10) -> ok
+[56/89] ('P0sim', 'matuszynska2019', 'radau', 1e-08, 1e-08) -> ok
+[57/89] ('P0simraw', 'matuszynska2019', 'radau', 1e-08, 1e-08) -> ok
+[58/89] ('MNraw', 'matuszynska2019', 'radau', 1e-08, 1e-08) -> ok
+[59/89] ('MNreuseraw', 'matuszynska2019', 'radau', 1e-08, 1e-08) -> ok
+[60/89] ('MNwasmraw', 'matuszynska2019', 'radau', 1e-08, 1e-08) -> ok
+[61/89] ('MN', 'matuszynska2019', 'radau', 0.0001, 0.0001) -> ok
+[62/89] ('MN', 'matuszynska2019', 'radau', 1e-06, 1e-06) -> ok
+[63/89] ('MN', 'matuszynska2019', 'radau', 1e-08, 1e-08) -> ok
+[64/89] ('MN', 'matuszynska2019', 'radau', 1e-10, 1e-10) -> ok
+[65/89] ('MNreuse', 'matuszynska2019', 'radau', 0.0001, 0.0001) -> ok
+[66/89] ('MNreuse', 'matuszynska2019', 'radau', 1e-06, 1e-06) -> ok
+[67/89] ('MNreuse', 'matuszynska2019', 'radau', 1e-08, 1e-08) -> ok
+[68/89] ('MNreuse', 'matuszynska2019', 'radau', 1e-10, 1e-10) -> ok
+[69/89] ('MNwasm', 'matuszynska2019', 'radau', 0.0001, 0.0001) -> ok
+[70/89] ('MNwasm', 'matuszynska2019', 'radau', 1e-06, 1e-06) -> ok
+[71/89] ('MNwasm', 'matuszynska2019', 'radau', 1e-08, 1e-08) -> ok
+[72/89] ('MNwasm', 'matuszynska2019', 'radau', 1e-10, 1e-10) -> ok
+[73/89] ('P0sim', 'ebeling2026', 'radau', 1e-08, 1e-08) -> ok
+[74/89] ('P0simraw', 'ebeling2026', 'radau', 1e-08, 1e-08) -> ok
+[75/89] ('MNraw', 'ebeling2026', 'radau', 1e-08, 1e-08) -> ok
+[76/89] ('MNreuseraw', 'ebeling2026', 'radau', 1e-08, 1e-08) -> ok
+[77/89] ('MNwasmraw', 'ebeling2026', 'radau', 1e-08, 1e-08) -> ok
+[78/89] ('MN', 'ebeling2026', 'radau', 0.0001, 0.0001) -> ok
+[79/89] ('MN', 'ebeling2026', 'radau', 1e-06, 1e-06) -> ok
+[80/89] ('MN', 'ebeling2026', 'radau', 1e-08, 1e-08) -> ok
+[81/89] ('MN', 'ebeling2026', 'radau', 1e-10, 1e-10) -> ok
+[82/89] ('MNreuse', 'ebeling2026', 'radau', 0.0001, 0.0001) -> ok
+[83/89] ('MNreuse', 'ebeling2026', 'radau', 1e-06, 1e-06) -> ok
+[84/89] ('MNreuse', 'ebeling2026', 'radau', 1e-08, 1e-08) -> ok
+[85/89] ('MNreuse', 'ebeling2026', 'radau', 1e-10, 1e-10) -> ok
+[86/89] ('MNwasm', 'ebeling2026', 'radau', 0.0001, 0.0001) -> ok
+[87/89] ('MNwasm', 'ebeling2026', 'radau', 1e-06, 1e-06) -> ok
+[88/89] ('MNwasm', 'ebeling2026', 'radau', 1e-08, 1e-08) -> ok
+[89/89] ('MNwasm', 'ebeling2026', 'radau', 1e-10, 1e-10) -> ok
+native3=0
+89 cases to run
+[1/89] ('P0sim', 'lotka_volterra', 'radau', 1e-08, 1e-08) -> ok
+[2/89] ('P0simraw', 'lotka_volterra', 'radau', 1e-08, 1e-08) -> ok
+[3/89] ('MNraw', 'lotka_volterra', 'radau', 1e-08, 1e-08) -> ok
+[4/89] ('MNreuseraw', 'lotka_volterra', 'radau', 1e-08, 1e-08) -> ok
+[5/89] ('MNwasmraw', 'lotka_volterra', 'radau', 1e-08, 1e-08) -> ok
+[6/89] ('P0sim', 'lotka_volterra', 'lsoda', 1e-08, 1e-08) -> ok
+[7/89] ('P0simraw', 'lotka_volterra', 'lsoda', 1e-08, 1e-08) -> ok
+[8/89] ('MN', 'lotka_volterra', 'radau', 0.0001, 0.0001) -> ok
+[9/89] ('MN', 'lotka_volterra', 'radau', 1e-06, 1e-06) -> ok
+[10/89] ('MN', 'lotka_volterra', 'radau', 1e-08, 1e-08) -> ok
+[11/89] ('MN', 'lotka_volterra', 'radau', 1e-10, 1e-10) -> ok
+[12/89] ('MNreuse', 'lotka_volterra', 'radau', 0.0001, 0.0001) -> gate_failed_trajectory
+[13/89] ('MNreuse', 'lotka_volterra', 'radau', 1e-06, 1e-06) -> ok
+[14/89] ('MNreuse', 'lotka_volterra', 'radau', 1e-08, 1e-08) -> ok
+[15/89] ('MNreuse', 'lotka_volterra', 'radau', 1e-10, 1e-10) -> ok
+[16/89] ('MNwasm', 'lotka_volterra', 'radau', 0.0001, 0.0001) -> ok
+[17/89] ('MNwasm', 'lotka_volterra', 'radau', 1e-06, 1e-06) -> ok
+[18/89] ('MNwasm', 'lotka_volterra', 'radau', 1e-08, 1e-08) -> ok
+[19/89] ('MNwasm', 'lotka_volterra', 'radau', 1e-10, 1e-10) -> ok
+[20/89] ('P0sim', 'zhu2009', 'radau', 1e-08, 1e-08) -> ok
+[21/89] ('P0simraw', 'zhu2009', 'radau', 1e-08, 1e-08) -> ok
+[22/89] ('MNraw', 'zhu2009', 'radau', 1e-08, 1e-08) -> ok
+[23/89] ('MNreuseraw', 'zhu2009', 'radau', 1e-08, 1e-08) -> ok
+[24/89] ('MNwasmraw', 'zhu2009', 'radau', 1e-08, 1e-08) -> ok
+[25/89] ('P0sim', 'zhu2009', 'lsoda', 1e-08, 1e-08) -> ok
+[26/89] ('P0simraw', 'zhu2009', 'lsoda', 1e-08, 1e-08) -> ok
+[27/89] ('MN', 'zhu2009', 'radau', 0.0001, 0.0001) -> ok
+[28/89] ('MN', 'zhu2009', 'radau', 1e-06, 1e-06) -> ok
+[29/89] ('MN', 'zhu2009', 'radau', 1e-08, 1e-08) -> ok
+[30/89] ('MN', 'zhu2009', 'radau', 1e-10, 1e-10) -> ok
+[31/89] ('MNreuse', 'zhu2009', 'radau', 0.0001, 0.0001) -> ok
+[32/89] ('MNreuse', 'zhu2009', 'radau', 1e-06, 1e-06) -> ok
+[33/89] ('MNreuse', 'zhu2009', 'radau', 1e-08, 1e-08) -> ok
+[34/89] ('MNreuse', 'zhu2009', 'radau', 1e-10, 1e-10) -> ok
+[35/89] ('MNwasm', 'zhu2009', 'radau', 0.0001, 0.0001) -> ok
+[36/89] ('MNwasm', 'zhu2009', 'radau', 1e-06, 1e-06) -> ok
+[37/89] ('MNwasm', 'zhu2009', 'radau', 1e-08, 1e-08) -> ok
+[38/89] ('MNwasm', 'zhu2009', 'radau', 1e-10, 1e-10) -> ok
+[39/89] ('P0sim', 'poolman2000', 'radau', 1e-08, 1e-08) -> ok
+[40/89] ('P0simraw', 'poolman2000', 'radau', 1e-08, 1e-08) -> ok
+[41/89] ('MNraw', 'poolman2000', 'radau', 1e-08, 1e-08) -> ok
+[42/89] ('MNreuseraw', 'poolman2000', 'radau', 1e-08, 1e-08) -> ok
+[43/89] ('MNwasmraw', 'poolman2000', 'radau', 1e-08, 1e-08) -> ok
+[44/89] ('MN', 'poolman2000', 'radau', 0.0001, 0.0001) -> ok
+[45/89] ('MN', 'poolman2000', 'radau', 1e-06, 1e-06) -> ok
+[46/89] ('MN', 'poolman2000', 'radau', 1e-08, 1e-08) -> ok
+[47/89] ('MN', 'poolman2000', 'radau', 1e-10, 1e-10) -> ok
+[48/89] ('MNreuse', 'poolman2000', 'radau', 0.0001, 0.0001) -> ok
+[49/89] ('MNreuse', 'poolman2000', 'radau', 1e-06, 1e-06) -> ok
+[50/89] ('MNreuse', 'poolman2000', 'radau', 1e-08, 1e-08) -> ok
+[51/89] ('MNreuse', 'poolman2000', 'radau', 1e-10, 1e-10) -> ok
+[52/89] ('MNwasm', 'poolman2000', 'radau', 0.0001, 0.0001) -> ok
+[53/89] ('MNwasm', 'poolman2000', 'radau', 1e-06, 1e-06) -> ok
+[54/89] ('MNwasm', 'poolman2000', 'radau', 1e-08, 1e-08) -> ok
+[55/89] ('MNwasm', 'poolman2000', 'radau', 1e-10, 1e-10) -> ok
+[56/89] ('P0sim', 'matuszynska2019', 'radau', 1e-08, 1e-08) -> ok
+[57/89] ('P0simraw', 'matuszynska2019', 'radau', 1e-08, 1e-08) -> ok
+[58/89] ('MNraw', 'matuszynska2019', 'radau', 1e-08, 1e-08) -> ok
+[59/89] ('MNreuseraw', 'matuszynska2019', 'radau', 1e-08, 1e-08) -> ok
+[60/89] ('MNwasmraw', 'matuszynska2019', 'radau', 1e-08, 1e-08) -> ok
+[61/89] ('MN', 'matuszynska2019', 'radau', 0.0001, 0.0001) -> ok
+[62/89] ('MN', 'matuszynska2019', 'radau', 1e-06, 1e-06) -> ok
+[63/89] ('MN', 'matuszynska2019', 'radau', 1e-08, 1e-08) -> ok
+[64/89] ('MN', 'matuszynska2019', 'radau', 1e-10, 1e-10) -> ok
+[65/89] ('MNreuse', 'matuszynska2019', 'radau', 0.0001, 0.0001) -> ok
+[66/89] ('MNreuse', 'matuszynska2019', 'radau', 1e-06, 1e-06) -> ok
+[67/89] ('MNreuse', 'matuszynska2019', 'radau', 1e-08, 1e-08) -> ok
+[68/89] ('MNreuse', 'matuszynska2019', 'radau', 1e-10, 1e-10) -> ok
+[69/89] ('MNwasm', 'matuszynska2019', 'radau', 0.0001, 0.0001) -> ok
+[70/89] ('MNwasm', 'matuszynska2019', 'radau', 1e-06, 1e-06) -> ok
+[71/89] ('MNwasm', 'matuszynska2019', 'radau', 1e-08, 1e-08) -> ok
+[72/89] ('MNwasm', 'matuszynska2019', 'radau', 1e-10, 1e-10) -> ok
+[73/89] ('P0sim', 'ebeling2026', 'radau', 1e-08, 1e-08) -> ok
+[74/89] ('P0simraw', 'ebeling2026', 'radau', 1e-08, 1e-08) -> ok
+[75/89] ('MNraw', 'ebeling2026', 'radau', 1e-08, 1e-08) -> ok
+[76/89] ('MNreuseraw', 'ebeling2026', 'radau', 1e-08, 1e-08) -> ok
+[77/89] ('MNwasmraw', 'ebeling2026', 'radau', 1e-08, 1e-08) -> ok
+[78/89] ('MN', 'ebeling2026', 'radau', 0.0001, 0.0001) -> ok
+[79/89] ('MN', 'ebeling2026', 'radau', 1e-06, 1e-06) -> ok
+[80/89] ('MN', 'ebeling2026', 'radau', 1e-08, 1e-08) -> ok
+[81/89] ('MN', 'ebeling2026', 'radau', 1e-10, 1e-10) -> ok
+[82/89] ('MNreuse', 'ebeling2026', 'radau', 0.0001, 0.0001) -> ok
+[83/89] ('MNreuse', 'ebeling2026', 'radau', 1e-06, 1e-06) -> ok
+[84/89] ('MNreuse', 'ebeling2026', 'radau', 1e-08, 1e-08) -> ok
+[85/89] ('MNreuse', 'ebeling2026', 'radau', 1e-10, 1e-10) -> ok
+[86/89] ('MNwasm', 'ebeling2026', 'radau', 0.0001, 0.0001) -> ok
+[87/89] ('MNwasm', 'ebeling2026', 'radau', 1e-06, 1e-06) -> ok
+[88/89] ('MNwasm', 'ebeling2026', 'radau', 1e-08, 1e-08) -> ok
+[89/89] ('MNwasm', 'ebeling2026', 'radau', 1e-10, 1e-10) -> ok
+native4=0
+zhu2009 {'build_s': 0.022, 'simulate_s': 0.179, 'get_result_s': 0.005, 'variables_s': 0.434, 'plain_variables_s': 0.034, 'clear_and_simulate_s': 0.218, 'integrator_only_s': 0.109}
+   simulator.py:simulate 0.288
+   int_native.py:integrate 0.17
+   int_native.py:integrate_time_course 0.152
+   int_native.py:_solve 0.136
+   simulator.py:_handle_simulation_results 0.116
+   frame.py:__init__ 0.112
+   llvm_backend.py:solve 0.092
+   int_native.py:_compile 0.078
+poolman2000 {'build_s': 0.046, 'simulate_s': 0.816, 'get_result_s': 0.005, 'variables_s': 0.75, 'plain_variables_s': 0.034, 'clear_and_simulate_s': 0.897, 'integrator_only_s': 0.759}
+   simulator.py:simulate 1.008
+   int_native.py:integrate 0.874
+   int_native.py:integrate_time_course 0.853
+   int_native.py:_solve 0.833
+   llvm_backend.py:solve 0.711
+   int_native.py:_compile 0.224
+   lower.py:fingerprint 0.14
+   simulator.py:_handle_simulation_results 0.131
+ebeling2026 {'build_s': 0.163, 'simulate_s': 20.454, 'get_result_s': 0.01, 'variables_s': 2.151, 'plain_variables_s': 0.037, 'clear_and_simulate_s': 20.719, 'integrator_only_s': 20.333}
+   simulator.py:simulate 20.941
+   int_native.py:integrate 20.747
+   int_native.py:integrate_time_course 20.71
+   int_native.py:_solve 20.672
+   llvm_backend.py:solve 20.192
+   int_native.py:_compile 0.923
+   lower.py:fingerprint 0.548
+   simulator.py:__init__ 0.504
+overhead=0
+check=0

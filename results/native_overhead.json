@@ -1,0 +1,131 @@
+{
+ "zhu2009": {
+  "build_s": 2.222400053142337e-05,
+  "simulate_s": 0.0001787489991329494,
+  "get_result_s": 4.782499672728591e-06,
+  "variables_s": 0.00043361549978726543,
+  "plain_variables_s": 3.442050001467578e-05,
+  "clear_and_simulate_s": 0.00021762850064988015,
+  "integrator_only_s": 0.00010890600060520228,
+  "hot": [
+   {
+    "where": "simulator.py:simulate",
+    "cumulative_ms_per_run": 0.28751233333333337
+   },
+   {
+    "where": "int_native.py:integrate",
+    "cumulative_ms_per_run": 0.16990316666666666
+   },
+   {
+    "where": "int_native.py:integrate_time_course",
+    "cumulative_ms_per_run": 0.15208986666666668
+   },
+   {
+    "where": "int_native.py:_solve",
+    "cumulative_ms_per_run": 0.13625803333333336
+   },
+   {
+    "where": "simulator.py:_handle_simulation_results",
+    "cumulative_ms_per_run": 0.11551043333333334
+   },
+   {
+    "where": "frame.py:__init__",
+    "cumulative_ms_per_run": 0.11197873333333334
+   },
+   {
+    "where": "llvm_backend.py:solve",
+    "cumulative_ms_per_run": 0.09242033333333333
+   },
+   {
+    "where": "int_native.py:_compile",
+    "cumulative_ms_per_run": 0.07799470000000001
+   }
+  ]
+ },
+ "poolman2000": {
+  "build_s": 4.627550060831709e-05,
+  "simulate_s": 0.0008161900004779454,
+  "get_result_s": 5.332500222721137e-06,
+  "variables_s": 0.0007504494997192523,
+  "plain_variables_s": 3.4423000215610955e-05,
+  "clear_and_simulate_s": 0.0008974415004558978,
+  "integrator_only_s": 0.0007585154999105725,
+  "hot": [
+   {
+    "where": "simulator.py:simulate",
+    "cumulative_ms_per_run": 1.0078153333333333
+   },
+   {
+    "where": "int_native.py:integrate",
+    "cumulative_ms_per_run": 0.8741998000000001
+   },
+   {
+    "where": "int_native.py:integrate_time_course",
+    "cumulative_ms_per_run": 0.852618
+   },
+   {
+    "where": "int_native.py:_solve",
+    "cumulative_ms_per_run": 0.8325375666666667
+   },
+   {
+    "where": "llvm_backend.py:solve",
+    "cumulative_ms_per_run": 0.7108969666666667
+   },
+   {
+    "where": "int_native.py:_compile",
+    "cumulative_ms_per_run": 0.22439846666666666
+   },
+   {
+    "where": "lower.py:fingerprint",
+    "cumulative_ms_per_run": 0.13974826666666668
+   },
+   {
+    "where": "simulator.py:_handle_simulation_results",
+    "cumulative_ms_per_run": 0.13125406666666664
+   }
+  ]
+ },
+ "ebeling2026": {
+  "build_s": 0.00016321649945894023,
+  "simulate_s": 0.02045356100097706,
+  "get_result_s": 1.0241999916615896e-05,
+  "variables_s": 0.0021511525001187692,
+  "plain_variables_s": 3.66000003850786e-05,
+  "clear_and_simulate_s": 0.020719066000310704,
+  "integrator_only_s": 0.020333257999482157,
+  "hot": [
+   {
+    "where": "simulator.py:simulate",
+    "cumulative_ms_per_run": 20.941177733333333
+   },
+   {
+    "where": "int_native.py:integrate",
+    "cumulative_ms_per_run": 20.7467937
+   },
+   {
+    "where": "int_native.py:integrate_time_course",
+    "cumulative_ms_per_run": 20.709598433333333
+   },
+   {
+    "where": "int_native.py:_solve",
+    "cumulative_ms_per_run": 20.67247926666667
+   },
+   {
+    "where": "llvm_backend.py:solve",
+    "cumulative_ms_per_run": 20.192142966666665
+   },
+   {
+    "where": "int_native.py:_compile",
+    "cumulative_ms_per_run": 0.9227237
+   },
+   {
+    "where": "lower.py:fingerprint",
+    "cumulative_ms_per_run": 0.5476273666666666
+   },
+   {
+    "where": "simulator.py:__init__",
+    "cumulative_ms_per_run": 0.5035223666666667
+   }
+  ]
+ }
+}

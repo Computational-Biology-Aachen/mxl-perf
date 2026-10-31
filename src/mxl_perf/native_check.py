@@ -18,7 +18,6 @@ sys.path.insert(0, str(__file__).rsplit("/misc/", 1)[0] + "/pkg-py/mxl-models/sr
 
 import mxlmodels
 import numpy as np
-
 from mxlpy import Native, Scipy, Simulator
 from mxlpy.integrators.int_native import NativeLoweringError
 
@@ -33,12 +32,12 @@ CONFIGS = {
 }
 
 
-class _Timeout(Exception):
+class _TimeoutError(Exception):
     pass
 
 
 def _alarm(*_: object) -> None:
-    raise _Timeout
+    raise _TimeoutError
 
 
 def _final(fn: Any, integrator: Any) -> tuple[np.ndarray, float, float]:
@@ -55,12 +54,45 @@ def _final(fn: Any, integrator: Any) -> tuple[np.ndarray, float, float]:
     return res.iloc[-1].to_numpy(dtype=float), build, best
 
 
+def _outputs(fn: Any) -> dict[str, Any]:
+    """Compiled against Python results on one model, reading every column."""
+    from mxlpy.integrators import int_native
+
+    sim = Simulator(fn(), integrator=partial(Native, backend="llvm")).simulate(T_END)
+    res = sim.get_result().unwrap_or_err()
+    t0 = time.perf_counter()
+    res._compute_args()
+    first = time.perf_counter() - t0
+    res.raw_args.clear()
+    t0 = time.perf_counter()
+    compiled = res._compute_args()[0]
+    again = time.perf_counter() - t0
+    t0 = time.perf_counter()
+    python = res._python_args(res.raw_variables[0])
+    python_s = time.perf_counter() - t0
+    key = ("outputs", "llvm", int_native.fingerprint(res.model))
+    a, b = compiled[python.columns].to_numpy(dtype=float), python.to_numpy(dtype=float)
+    mask = np.isfinite(b) & (np.abs(b) > 1e-10)
+    return {
+        "compiled": int_native._CACHE.get(key) is not None,
+        "first_s": first,
+        "again_s": again,
+        "python_s": python_s,
+        "columns": b.shape[1],
+        "max_rel_diff": float((np.abs(a - b)[mask] / np.abs(b)[mask]).max())
+        if mask.any()
+        else 0.0,
+    }
+
+
 def main() -> None:
     warnings.simplefilter("ignore")
     signal.signal(signal.SIGALRM, _alarm)
     rows = []
     for name, fn in inspect.getmembers(mxlmodels, inspect.isfunction):
-        if not name.startswith("get_") or any(p.default is p.empty for p in inspect.signature(fn).parameters.values()):
+        if not name.startswith("get_") or any(
+            p.default is p.empty for p in inspect.signature(fn).parameters.values()
+        ):
             continue
         row: dict[str, Any] = {"model": name.removeprefix("get_")}
         rows.append(row)
@@ -76,7 +108,11 @@ def main() -> None:
             signal.alarm(CASE_LIMIT_S)
             try:
                 y, build, sim = _final(fn, integrator)
-                err = None if ref is None else float(np.max(np.abs(y - ref) / (np.abs(ref) + 1e-6)))
+                err = (
+                    None
+                    if ref is None
+                    else float(np.max(np.abs(y - ref) / (np.abs(ref) + 1e-6)))
+                )
                 row[label] = {"build_s": build, "sim_s": sim, "err": err}
             except NativeLoweringError as e:
                 row[label] = {"status": "not lowerable", "message": str(e)[:200]}
@@ -84,7 +120,22 @@ def main() -> None:
                 row[label] = {"status": type(e).__name__, "message": str(e)[:200]}
             finally:
                 signal.alarm(0)
-        print(row["model"], {k: (v if isinstance(v, str) else v.get("status", "ok")) for k, v in row.items() if k != "model"}, flush=True)
+        signal.alarm(CASE_LIMIT_S)
+        try:
+            row["outputs"] = _outputs(fn)
+        except BaseException as e:  # noqa: BLE001
+            row["outputs"] = {"status": type(e).__name__, "message": str(e)[:200]}
+        finally:
+            signal.alarm(0)
+        print(
+            row["model"],
+            {
+                k: (v if isinstance(v, str) else v.get("status", "ok"))
+                for k, v in row.items()
+                if k != "model"
+            },
+            flush=True,
+        )
         with open(sys.argv[1], "w") as f:  # noqa: PTH123
             json.dump(rows, f, indent=1)
 
