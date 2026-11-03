@@ -92,7 +92,10 @@ def tuned_cases() -> list[tuple[str, str, str, float, float]]:
 
 
 def native_cases() -> list[tuple[str, str, str, float, float]]:
-    """MxlPy's Native integrator through `Simulator`, with `Simulator` Radau alongside."""
+    """MxlPy's Native integrator through `Simulator`, with `Simulator` alongside.
+
+    Non-stiff models also run LSODA, on both sides.
+    """
     out = []
     for name in BENCHES:
         b = BENCHES[name]
@@ -101,7 +104,10 @@ def native_cases() -> list[tuple[str, str, str, float, float]]:
             for s in ("P0sim", "P0simraw", "MNraw", "MNreuseraw", "MNwasmraw")
         ]
         if not b.stiff:
-            out += [(s, name, "lsoda", *DEFAULT_TOL) for s in ("P0sim", "P0simraw")]
+            out += [
+                (s, name, "lsoda", *DEFAULT_TOL)
+                for s in ("P0sim", "P0simraw", "MNlsoda", "MNlsodaraw")
+            ]
         out += [
             (s, name, "radau", t, t)
             for s in ("MN", "MNreuse", "MNwasm")

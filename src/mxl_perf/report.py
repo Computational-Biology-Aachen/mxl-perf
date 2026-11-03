@@ -979,11 +979,9 @@ def raw_rows(n: dict[tuple[str, str, str, float], dict[str, Any]]) -> list[list[
     for m in MODELS:
         mn = med(n["MNraw", m, "radau", TOL])
         radau = med(n["P0simraw", m, "radau", TOL])
-        lsoda = n.get(("P0simraw", m, "lsoda", TOL))
         rows.append([
             m, fmt(mn), fmt(med(n["MNreuseraw", m, "radau", TOL])), fmt(med(n["MNwasmraw", m, "radau", TOL])),
-            fmt(radau), f"{radau / mn:.0f}×", fmt(med(lsoda)) if lsoda else "–",
-            f"{med(lsoda) / mn:.0f}×" if lsoda else "–",
+            fmt(radau), f"{radau / mn:.0f}×",
         ])  # fmt: skip
     return rows
 
@@ -996,12 +994,24 @@ def full_rows(
     for m in MODELS:
         mn = med(n["MN", m, "radau", TOL])
         radau = med(n["P0sim", m, "radau", TOL])
-        lsoda = n.get(("P0sim", m, "lsoda", TOL))
         rows.append([
             m, fmt(mn), fmt(med(n["MNreuse", m, "radau", TOL])), fmt(med(n["MNwasm", m, "radau", TOL])),
-            fmt(med(old["MN", TOL, m])), fmt(radau), f"{radau / mn:.0f}×", fmt(med(lsoda)) if lsoda else "–",
-            f"{med(lsoda) / mn:.0f}×" if lsoda else "–",
+            fmt(med(old["MN", TOL, m])), fmt(radau), f"{radau / mn:.0f}×",
         ])  # fmt: skip
+    return rows
+
+
+def lsoda_rows(
+    n: dict[tuple[str, str, str, float], dict[str, Any]], suffix: str
+) -> list[list[Any]]:
+    """Native LSODA against Simulator LSODA, on the non-stiff models only."""
+    rows = []
+    for m in MODELS:
+        if SOLVER[m] != "lsoda":
+            continue
+        mn = med(n[f"MNlsoda{suffix}", m, "lsoda", TOL])
+        lsoda = med(n[f"P0sim{suffix}", m, "lsoda", TOL])
+        rows.append([m, fmt(mn), fmt(lsoda), f"{lsoda / mn:.0f}×"])
     return rows
 
 
@@ -1057,21 +1067,33 @@ def write_native_report() -> None:
         REPORTS / "08-native-mxlpy.md"
     ).write_text(f"""# MxlPy's `Native` integrator through `Simulator`
 
-Each case builds a new `Simulator` and runs `simulate(500)` at rtol = atol = 1e-8. MN is the llvm backend, MNreuse adds `reuse_jacobian=True`, and MNwasm is the wasm backend, all with Radau. Each scipy row uses the same `Simulator` path.
+Each case builds a new `Simulator` and runs `simulate(500)` at rtol = atol = 1e-8. MN is the llvm backend, MNreuse adds `reuse_jacobian=True`, and MNwasm is the wasm backend, all with Radau. MNlsoda is the llvm backend with LSODA (SciPy's C code, vendored through mxl-solvers). Each scipy row uses the same `Simulator` path with the same method, and gain is scipy's time divided by `Native`'s.
 
 ## Integration alone
 
 Reads the simulator's raw variables and skips all derived values. This is the fair comparison of integration: {min(raw):.0f}-{max(raw):.0f}× over scipy Radau.
 
-{table(["Model", "MN", "MNreuse", "MNwasm", "Scipy Radau", "MN gain", "Scipy LSODA", "Gain over LSODA"], raw_rows(n))}
+### Radau
 
-The LSODA columns only cover the non-stiff models, and compare different methods, because `Native` has only Radau so far.
+{table(["Model", "MN", "MNreuse", "MNwasm", "Scipy Radau", "Gain"], raw_rows(n))}
+
+### LSODA
+
+Non-stiff models only.
+
+{table(["Model", "MNlsoda", "Scipy LSODA", "Gain"], lsoda_rows(n, "raw"))}
 
 ## Reading all results
 
 Reads `.variables`. Results can be selected freely after a simulation, so `Native` compiles a function computing every variable, parameter, derived value, reaction, surrogate output and readout on first read. It gains {min(full):.0f}-{max(full):.0f}× over scipy Radau, which still computes these in Python.
 
-{table(["Model", "MN", "MNreuse", "MNwasm", "MN, Python outputs", "Scipy Radau", "MN gain", "Scipy LSODA", "Gain over LSODA"], full_rows(n, old))}
+### Radau
+
+{table(["Model", "MN", "MNreuse", "MNwasm", "MN, Python outputs", "Scipy Radau", "Gain"], full_rows(n, old))}
+
+### LSODA
+
+{table(["Model", "MNlsoda", "Scipy LSODA", "Gain"], lsoda_rows(n, ""))}
 
 Compiled outputs were checked on every `mxl-models` model that runs. All {len(outs)} of them compile, and computing outputs is {min(gains):.0f}-{max(gains):.0f}× faster (geometric mean {float(np.exp(np.mean(np.log(gains)))):.0f}×). Where a readout can't be compiled, outputs use the Python path and integration stays native.
 

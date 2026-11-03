@@ -27,6 +27,7 @@ CONFIGS = {
     "llvm": partial(Native, backend="llvm"),
     "llvm_reuse": partial(Native, backend="llvm", reuse_jacobian=True),
     "wasm": partial(Native, backend="wasm"),
+    "llvm_lsoda": partial(Native, backend="llvm", method="LSODA"),
     "scipy_lsoda": partial(Scipy, method="LSODA"),
     "scipy_radau": partial(Scipy, method="Radau"),
 }

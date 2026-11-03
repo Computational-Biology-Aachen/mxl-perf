@@ -166,6 +166,7 @@ class _MxlpyNative(Strategy):
     family = "mxlpy-native"
     solvers = ("radau",)
     backend = "llvm"
+    method = "Radau"
     reuse_jacobian = False
 
     def _simulator(self) -> Any:
@@ -173,8 +174,8 @@ class _MxlpyNative(Strategy):
 
         y0 = dict(zip(self.low.var_names, self.y0, strict=True))
         integrator = partial(
-            Native, backend=self.backend, reuse_jacobian=self.reuse_jacobian,
-            rtol=self.rtol, atol=self.atol,
+            Native, backend=self.backend, method=self.method,
+            reuse_jacobian=self.reuse_jacobian, rtol=self.rtol, atol=self.atol,
         )  # fmt: skip
         return Simulator(self.model, y0=y0, integrator=integrator, test_run=False)
 
@@ -203,6 +204,12 @@ class MxlpyNativeWasm(_MxlpyNative):
     backend = "wasm"
 
 
+class MxlpyNativeLsoda(_MxlpyNative):
+    name = "MNlsoda"
+    solvers = ("lsoda",)
+    method = "LSODA"
+
+
 class _MxlpyNativeRaw(_MxlpyNative):
     """Reads the simulator's raw variables, skipping all derived values."""
 
@@ -226,6 +233,12 @@ class MxlpyNativeRawReuse(_MxlpyNativeRaw):
 class MxlpyNativeRawWasm(_MxlpyNativeRaw):
     name = "MNwasmraw"
     backend = "wasm"
+
+
+class MxlpyNativeRawLsoda(_MxlpyNativeRaw):
+    name = "MNlsodaraw"
+    solvers = ("lsoda",)
+    method = "LSODA"
 
 
 class _OverflowSafeMath:
@@ -627,5 +640,6 @@ REGISTRY: dict[str, type[Strategy]] = {
         N1CShared, N2NumbaCfunc, N3Llvm, W1Wasmtime, W1bWasmMath, J1Jax,
         MxlpyNativeLlvm, MxlpyNativeReuse, MxlpyNativeWasm, P0SimulatorRaw,
         MxlpyNativeRawLlvm, MxlpyNativeRawReuse, MxlpyNativeRawWasm,
+        MxlpyNativeLsoda, MxlpyNativeRawLsoda,
     )
 }  # fmt: skip

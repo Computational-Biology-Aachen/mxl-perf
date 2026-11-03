@@ -1,34 +1,52 @@
 # MxlPy's `Native` integrator through `Simulator`
 
-Each case builds a new `Simulator` and runs `simulate(500)` at rtol = atol = 1e-8. MN is the llvm backend, MNreuse adds `reuse_jacobian=True`, and MNwasm is the wasm backend, all with Radau. Each scipy row uses the same `Simulator` path.
+Each case builds a new `Simulator` and runs `simulate(500)` at rtol = atol = 1e-8. MN is the llvm backend, MNreuse adds `reuse_jacobian=True`, and MNwasm is the wasm backend, all with Radau. MNlsoda is the llvm backend with LSODA (SciPy's C code, vendored through mxl-solvers). Each scipy row uses the same `Simulator` path with the same method, and gain is scipy's time divided by `Native`'s.
 
 ## Integration alone
 
 Reads the simulator's raw variables and skips all derived values. This is the fair comparison of integration: 117-1141× over scipy Radau.
 
-| Model | MN | MNreuse | MNwasm | Scipy Radau | MN gain | Scipy LSODA | Gain over LSODA |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| lotka_volterra | 614 µs | 681 µs | 917 µs | 700.4 ms | 1141× | 22.7 ms | 37× |
-| zhu2009 | 353 µs | 353 µs | 591 µs | 64.5 ms | 183× | 10.6 ms | 30× |
-| poolman2000 | 1.0 ms | 886 µs | 1.4 ms | 154.3 ms | 147× | – | – |
-| matuszynska2019 | 4.0 ms | 3.3 ms | 6.0 ms | 766.8 ms | 192× | – | – |
-| ebeling2026 | 20.8 ms | 11.1 ms | 22.5 ms | 2.42 s | 117× | – | – |
+### Radau
 
-The LSODA columns only cover the non-stiff models, and compare different methods, because `Native` has only Radau so far.
+| Model | MN | MNreuse | MNwasm | Scipy Radau | Gain |
+| --- | --- | --- | --- | --- | --- |
+| lotka_volterra | 614 µs | 681 µs | 917 µs | 700.4 ms | 1141× |
+| zhu2009 | 353 µs | 353 µs | 591 µs | 64.5 ms | 183× |
+| poolman2000 | 1.0 ms | 886 µs | 1.4 ms | 154.3 ms | 147× |
+| matuszynska2019 | 4.0 ms | 3.3 ms | 6.0 ms | 766.8 ms | 192× |
+| ebeling2026 | 20.8 ms | 11.1 ms | 22.5 ms | 2.42 s | 117× |
+
+### LSODA
+
+Non-stiff models only.
+
+| Model | MNlsoda | Scipy LSODA | Gain |
+| --- | --- | --- | --- |
+| lotka_volterra | 451 µs | 23.9 ms | 53× |
+| zhu2009 | 400 µs | 11.3 ms | 28× |
 
 ## Reading all results
 
 Reads `.variables`. Results can be selected freely after a simulation, so `Native` compiles a function computing every variable, parameter, derived value, reaction, surrogate output and readout on first read. It gains 86-687× over scipy Radau, which still computes these in Python.
 
-| Model | MN | MNreuse | MNwasm | MN, Python outputs | Scipy Radau | MN gain | Scipy LSODA | Gain over LSODA |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| lotka_volterra | 975 µs | 1.0 ms | 1.5 ms | 3.3 ms | 669.1 ms | 687× | 25.2 ms | 26× |
-| zhu2009 | 796 µs | 799 µs | 1.3 ms | 3.6 ms | 68.2 ms | 86× | 13.8 ms | 17× |
-| poolman2000 | 1.8 ms | 1.7 ms | 2.3 ms | 6.4 ms | 160.5 ms | 88× | – | – |
-| matuszynska2019 | 5.3 ms | 4.6 ms | 7.5 ms | 14.8 ms | 785.9 ms | 147× | – | – |
-| ebeling2026 | 22.7 ms | 12.9 ms | 25.0 ms | 39.9 ms | 2.41 s | 106× | – | – |
+### Radau
 
-Compiled outputs were checked on every `mxl-models` model that runs. All 29 of them compile, and computing outputs is 6-22× faster (geometric mean 12×). Where a readout can't be compiled, outputs use the Python path and integration stays native.
+| Model | MN | MNreuse | MNwasm | MN, Python outputs | Scipy Radau | Gain |
+| --- | --- | --- | --- | --- | --- | --- |
+| lotka_volterra | 975 µs | 1.0 ms | 1.5 ms | 3.3 ms | 669.1 ms | 687× |
+| zhu2009 | 796 µs | 799 µs | 1.3 ms | 3.6 ms | 68.2 ms | 86× |
+| poolman2000 | 1.8 ms | 1.7 ms | 2.3 ms | 6.4 ms | 160.5 ms | 88× |
+| matuszynska2019 | 5.3 ms | 4.6 ms | 7.5 ms | 14.8 ms | 785.9 ms | 147× |
+| ebeling2026 | 22.7 ms | 12.9 ms | 25.0 ms | 39.9 ms | 2.41 s | 106× |
+
+### LSODA
+
+| Model | MNlsoda | Scipy LSODA | Gain |
+| --- | --- | --- | --- |
+| lotka_volterra | 804 µs | 27.1 ms | 34× |
+| zhu2009 | 872 µs | 14.8 ms | 17× |
+
+Compiled outputs were checked on every `mxl-models` model that runs. All 29 of them compile, and computing outputs is 6-29× faster (geometric mean 12×). Where a readout can't be compiled, outputs use the Python path and integration stays native.
 
 The largest relative difference from the Python values is 1e-04 among values above 1e-10. These are in `phosphoglucomutase`, whose rate is a small difference of very large terms, and the absolute difference is a multiple of the rounding step of those terms.
 
@@ -66,4 +84,4 @@ Time and final-state error, using the metric in [REPORT.md](REPORT.md).
 
 ## Reproducibility
 
-88 of 88 cases agree within 10% between runs (8 s and 3 s budget per case), and the worst differs 1.09×. The only failed case is `reuse_jacobian` on `lotka_volterra` at rtol 1e-4, which misses the 1e-3 trajectory check.
+92 of 92 cases agree within 10% between runs (8 s and 3 s budget per case), and the worst differs 1.09×. The only failed case is `reuse_jacobian` on `lotka_volterra` at rtol 1e-4, which misses the 1e-3 trajectory check.
