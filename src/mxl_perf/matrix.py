@@ -106,7 +106,10 @@ def native_cases() -> list[tuple[str, str, str, float, float]]:
         if not b.stiff:
             out += [
                 (s, name, "lsoda", *DEFAULT_TOL)
-                for s in ("P0sim", "P0simraw", "MNlsoda", "MNlsodaraw")
+                for s in (
+                    "P0sim", "P0simraw", "MNlsoda", "MNlsodaraw", "MNwasmlsoda",
+                    "MNwasmlsodaraw",
+                )  # fmt: skip
             ]
         out += [
             (s, name, "radau", t, t)

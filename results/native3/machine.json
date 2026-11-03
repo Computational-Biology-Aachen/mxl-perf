@@ -4,8 +4,8 @@
   "python": "3.13.13",
   "governor": "performance",
   "shas": {
-    "../../pkg-py/MxlPy": "d80e3777",
+    "../../pkg-py/MxlPy": "2d4c3bca",
     "../../pkg-py/mxl-models": "bac8f49",
-    "../../pkg-js/mxlweb-core": "3caf2f0"
+    "../../pkg-js/mxlweb-core": "68f92a8"
   }
 }

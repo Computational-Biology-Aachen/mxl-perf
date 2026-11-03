@@ -1,6 +1,6 @@
 # MxlPy's `Native` integrator through `Simulator`
 
-Each case builds a new `Simulator` and runs `simulate(500)` at rtol = atol = 1e-8. MN is the llvm backend, MNreuse adds `reuse_jacobian=True`, and MNwasm is the wasm backend, all with Radau. MNlsoda is the llvm backend with LSODA (SciPy's C code, vendored through mxl-solvers). Each scipy row uses the same `Simulator` path with the same method, and gain is scipy's time divided by `Native`'s.
+Each case builds a new `Simulator` and runs `simulate(500)` at rtol = atol = 1e-8. MN is the llvm backend, MNreuse adds `reuse_jacobian=True`, and MNwasm is the wasm backend, all with Radau. MNlsoda and MNwasmlsoda are the llvm and wasm backends with LSODA (SciPy's C code, vendored through mxl-solvers). Each scipy row uses the same `Simulator` path with the same method, and gain is scipy's time divided by `Native`'s.
 
 ## Integration alone
 
@@ -20,10 +20,10 @@ Reads the simulator's raw variables and skips all derived values. This is the fa
 
 Non-stiff models only.
 
-| Model | MNlsoda | Scipy LSODA | Gain |
-| --- | --- | --- | --- |
-| lotka_volterra | 451 µs | 23.9 ms | 53× |
-| zhu2009 | 400 µs | 11.3 ms | 28× |
+| Model | MNlsoda | MNwasmlsoda | Scipy LSODA | Gain |
+| --- | --- | --- | --- | --- |
+| lotka_volterra | 452 µs | 763 µs | 22.8 ms | 50× |
+| zhu2009 | 373 µs | 644 µs | 11.2 ms | 30× |
 
 ## Reading all results
 
@@ -41,10 +41,10 @@ Reads `.variables`. Results can be selected freely after a simulation, so `Nativ
 
 ### LSODA
 
-| Model | MNlsoda | Scipy LSODA | Gain |
-| --- | --- | --- | --- |
-| lotka_volterra | 804 µs | 27.1 ms | 34× |
-| zhu2009 | 872 µs | 14.8 ms | 17× |
+| Model | MNlsoda | MNwasmlsoda | Scipy LSODA | Gain |
+| --- | --- | --- | --- | --- |
+| lotka_volterra | 793 µs | 1.3 ms | 26.0 ms | 33× |
+| zhu2009 | 837 µs | 1.3 ms | 14.5 ms | 17× |
 
 Compiled outputs were checked on every `mxl-models` model that runs. All 29 of them compile, and computing outputs is 6-29× faster (geometric mean 12×). Where a readout can't be compiled, outputs use the Python path and integration stays native.
 
@@ -84,4 +84,4 @@ Time and final-state error, using the metric in [REPORT.md](REPORT.md).
 
 ## Reproducibility
 
-92 of 92 cases agree within 10% between runs (8 s and 3 s budget per case), and the worst differs 1.09×. The only failed case is `reuse_jacobian` on `lotka_volterra` at rtol 1e-4, which misses the 1e-3 trajectory check.
+95 of 96 cases agree within 10% between runs (8 s and 3 s budget per case), and the worst differs 1.13×. The only failed case is `reuse_jacobian` on `lotka_volterra` at rtol 1e-4, which misses the 1e-3 trajectory check.

@@ -1010,8 +1010,9 @@ def lsoda_rows(
         if SOLVER[m] != "lsoda":
             continue
         mn = med(n[f"MNlsoda{suffix}", m, "lsoda", TOL])
+        wasm = med(n[f"MNwasmlsoda{suffix}", m, "lsoda", TOL])
         lsoda = med(n[f"P0sim{suffix}", m, "lsoda", TOL])
-        rows.append([m, fmt(mn), fmt(lsoda), f"{lsoda / mn:.0f}×"])
+        rows.append([m, fmt(mn), fmt(wasm), fmt(lsoda), f"{lsoda / mn:.0f}×"])
     return rows
 
 
@@ -1067,7 +1068,7 @@ def write_native_report() -> None:
         REPORTS / "08-native-mxlpy.md"
     ).write_text(f"""# MxlPy's `Native` integrator through `Simulator`
 
-Each case builds a new `Simulator` and runs `simulate(500)` at rtol = atol = 1e-8. MN is the llvm backend, MNreuse adds `reuse_jacobian=True`, and MNwasm is the wasm backend, all with Radau. MNlsoda is the llvm backend with LSODA (SciPy's C code, vendored through mxl-solvers). Each scipy row uses the same `Simulator` path with the same method, and gain is scipy's time divided by `Native`'s.
+Each case builds a new `Simulator` and runs `simulate(500)` at rtol = atol = 1e-8. MN is the llvm backend, MNreuse adds `reuse_jacobian=True`, and MNwasm is the wasm backend, all with Radau. MNlsoda and MNwasmlsoda are the llvm and wasm backends with LSODA (SciPy's C code, vendored through mxl-solvers). Each scipy row uses the same `Simulator` path with the same method, and gain is scipy's time divided by `Native`'s.
 
 ## Integration alone
 
@@ -1081,7 +1082,7 @@ Reads the simulator's raw variables and skips all derived values. This is the fa
 
 Non-stiff models only.
 
-{table(["Model", "MNlsoda", "Scipy LSODA", "Gain"], lsoda_rows(n, "raw"))}
+{table(["Model", "MNlsoda", "MNwasmlsoda", "Scipy LSODA", "Gain"], lsoda_rows(n, "raw"))}
 
 ## Reading all results
 
@@ -1093,7 +1094,7 @@ Reads `.variables`. Results can be selected freely after a simulation, so `Nativ
 
 ### LSODA
 
-{table(["Model", "MNlsoda", "Scipy LSODA", "Gain"], lsoda_rows(n, ""))}
+{table(["Model", "MNlsoda", "MNwasmlsoda", "Scipy LSODA", "Gain"], lsoda_rows(n, ""))}
 
 Compiled outputs were checked on every `mxl-models` model that runs. All {len(outs)} of them compile, and computing outputs is {min(gains):.0f}-{max(gains):.0f}× faster (geometric mean {float(np.exp(np.mean(np.log(gains)))):.0f}×). Where a readout can't be compiled, outputs use the Python path and integration stays native.
 

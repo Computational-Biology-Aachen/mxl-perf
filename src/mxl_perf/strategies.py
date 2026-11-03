@@ -210,6 +210,11 @@ class MxlpyNativeLsoda(_MxlpyNative):
     method = "LSODA"
 
 
+class MxlpyNativeWasmLsoda(MxlpyNativeLsoda):
+    name = "MNwasmlsoda"
+    backend = "wasm"
+
+
 class _MxlpyNativeRaw(_MxlpyNative):
     """Reads the simulator's raw variables, skipping all derived values."""
 
@@ -239,6 +244,11 @@ class MxlpyNativeRawLsoda(_MxlpyNativeRaw):
     name = "MNlsodaraw"
     solvers = ("lsoda",)
     method = "LSODA"
+
+
+class MxlpyNativeRawWasmLsoda(MxlpyNativeRawLsoda):
+    name = "MNwasmlsodaraw"
+    backend = "wasm"
 
 
 class _OverflowSafeMath:
@@ -640,6 +650,7 @@ REGISTRY: dict[str, type[Strategy]] = {
         N1CShared, N2NumbaCfunc, N3Llvm, W1Wasmtime, W1bWasmMath, J1Jax,
         MxlpyNativeLlvm, MxlpyNativeReuse, MxlpyNativeWasm, P0SimulatorRaw,
         MxlpyNativeRawLlvm, MxlpyNativeRawReuse, MxlpyNativeRawWasm,
-        MxlpyNativeLsoda, MxlpyNativeRawLsoda,
+        MxlpyNativeLsoda, MxlpyNativeRawLsoda, MxlpyNativeWasmLsoda,
+        MxlpyNativeRawWasmLsoda,
     )
 }  # fmt: skip
