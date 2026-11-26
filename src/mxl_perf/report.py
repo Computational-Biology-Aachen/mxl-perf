@@ -611,6 +611,7 @@ def write_reports() -> None:
     jl_ebe = row("JLRadauIIA5", "ebeling2026")
     jl_total = setup_of("JLRadauIIA5", "ebeling2026")
     n3 = setup_of("N3", "ebeling2026")
+    q = pyrhs_ratios(load_pyrhs("pyrhs1"))
 
     (
         REPORTS / "REPORT.md"
@@ -640,6 +641,10 @@ C0 (hand-written) is the target for the first three models. C1 (generated) stand
 - **Data size:** crossing cost stays flat from 2 to 41 variables, because arrays pass by pointer. The cost is in wrapping and calling, not in copying numbers. See [01-boundary-costs.md](01-boundary-costs.md).
 
 ![Time inside and outside the callback](shares.svg)
+
+## Is it the solver or the model?
+
+**Mostly the model, but only once the loop is compiled.** `Native`'s gain over scipy combines a compiled Radau loop and a compiled model. With Radau on every model at rtol = 1e-8, giving Hairer's RADAU5 the same Python `Model.__call__` scipy gets (N0) is {span(q["loop"])}× faster than scipy's Radau, or {span(q["loop_eq"])}× at equal error. Compiling the model as well (N3) adds another {span(q["model"], 0)}×, for {span(q["both"], 0)}× in total. Compiling only the model while keeping scipy's loop (P3cffi) gains just {span(q["model_only"])}×. Once the loop is compiled, the Python model is nearly all that's left of the run time. See [09-python-rhs.md](09-python-rhs.md).
 
 ## Julia
 
@@ -693,6 +698,7 @@ Each ratio is the time that route needs to reach C1's error at rtol = 1e-8, inte
 - [06-radau-tuning.md](06-radau-tuning.md): what made Julia faster and what changed in the C code
 - [07-jacobians.md](07-jacobians.md): automatic differentiation against a derived Jacobian
 - [08-native-mxlpy.md](08-native-mxlpy.md): MxlPy's `Native` integrator through `Simulator`, end to end
+- [09-python-rhs.md](09-python-rhs.md): how much of the gain comes from the compiled loop, and how much from the compiled model
 
 Raw data from the earlier all-solver run stays in `results/run1` and `results/run2`. No report uses it, except for `results/boundary.json`.
 """)
@@ -1159,6 +1165,253 @@ The analytic Jacobian is only in the `radau_lab` harness, not in `run_radau5`.
 """)
 
 
+PYRHS = ("P0", "P3cffi", "N0", "N3")
+
+
+def load_pyrhs(run: str) -> dict[Key, dict[str, Any]]:
+    rows = {}
+    for line in (RESULTS / run / "runs.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        rows[r["strategy"], r["model"], r["rtol"]] = r
+    return rows
+
+
+def py_secs(
+    rows: dict[Key, dict[str, Any]], s: str, m: str, t: float = TOL
+) -> float | None:
+    r = rows.get((s, m, t), {})
+    return med(r) if r.get("status") == "ok" and r.get("samples_s") else None
+
+
+def py_at_error(
+    rows: dict[Key, dict[str, Any]], s: str, m: str, err: float
+) -> float | None:
+    """Time `s` would need to reach `err`, interpolated (log-log) along its tolerance sweep."""
+    pts = sorted(
+        (np.log10(rows[s, m, t]["err"]), np.log10(py_secs(rows, s, m, t)))
+        for t in SWEEP
+        if py_secs(rows, s, m, t) and rows[s, m, t].get("err")
+    )
+    if len(pts) < 2 or not pts[0][0] <= np.log10(err) <= pts[-1][0]:
+        return None
+    return float(
+        10 ** np.interp(np.log10(err), [p[0] for p in pts], [p[1] for p in pts])
+    )
+
+
+def py_same_error(
+    rows: dict[Key, dict[str, Any]], s: str, base: str, m: str
+) -> float | None:
+    """Time `s` needs to reach `base`'s error at rtol 1e-8, divided by `base`'s time."""
+    t = py_at_error(rows, s, m, rows[base, m, TOL]["err"])
+    return t / py_secs(rows, base, m) if t else None
+
+
+def all_calls(r: dict[str, Any], n: int) -> int:
+    """Every RHS call. Scipy's nfev leaves out the n calls per finite-difference Jacobian."""
+    return r["nfev"] + n * r["njev"] if r.get("njev") is not None else r["nfev"]
+
+
+def pyrhs_rows(rows: dict[Key, dict[str, Any]]) -> list[list[Any]]:
+    out = []
+    for m in MODELS:
+        p0, p3, n0, n3 = (py_secs(rows, s, m) for s in PYRHS)
+        out.append([
+            m, NVARS[m], fmt(p0), fmt(p3), fmt(n0), fmt(n3),
+            x(p0 / n0, 1), x(p0 / p3, 1), x(n0 / n3), x(p0 / n3),
+        ])  # fmt: skip
+    return out
+
+
+def pyrhs_error_rows(rows: dict[Key, dict[str, Any]]) -> list[list[Any]]:
+    out = []
+    for m in MODELS:
+        out.append([
+            m, f"{rows['P0', m, TOL]['err']:.0e}", f"{rows['N0', m, TOL]['err']:.0e}",
+            f"{rows['N3', m, TOL]['err']:.0e}", x(py_same_error(rows, "P0", "N0", m), 1),
+            x(py_same_error(rows, "P0", "N3", m)),
+        ])  # fmt: skip
+    return out
+
+
+def pyrhs_call_rows(rows: dict[Key, dict[str, Any]]) -> list[list[Any]]:
+    out = []
+    for m in MODELS:
+        r = {s: rows[s, m, TOL] for s in PYRHS}
+        calls = {s: all_calls(r[s], NVARS[m]) for s in PYRHS}
+        per = {s: py_secs(rows, s, m) / calls[s] * 1e6 for s in PYRHS}
+        out.append([
+            m, f"{r['P0']['n_steps'] - 1:,} / {r['N0']['n_steps']:,}", f"{calls['P0']:,} / {calls['N0']:,}",
+            f"{r['P0']['rhs_ns'] / 1e3:.1f}", f"{per['P0']:.1f}", f"{per['P3cffi']:.1f}", f"{per['N0']:.1f}",
+            f"{per['N3']:.2f}",
+        ])  # fmt: skip
+    return out
+
+
+def pyrhs_ratios(rows: dict[Key, dict[str, Any]]) -> dict[str, list[float]]:
+    def r(a: str, b: str) -> list[float]:
+        return [py_secs(rows, a, m) / py_secs(rows, b, m) for m in MODELS]
+
+    return {
+        "loop": r("P0", "N0"),
+        "model_only": r("P0", "P3cffi"),
+        "model": r("N0", "N3"),
+        "both": r("P0", "N3"),
+        "loop_eq": [py_same_error(rows, "P0", "N0", m) for m in MODELS],
+        "both_eq": [py_same_error(rows, "P0", "N3", m) for m in MODELS],
+    }
+
+
+def scipy_overhead_us(rows: dict[Key, dict[str, Any]]) -> list[float]:
+    """Scipy's time per RHS call beyond a bare `Model.__call__`, in µs."""
+    out = []
+    for m in MODELS:
+        r = rows["P0", m, TOL]
+        out.append(
+            py_secs(rows, "P0", m) / all_calls(r, NVARS[m]) * 1e6 - r["rhs_ns"] / 1e3
+        )
+    return out
+
+
+def span(v: list[float], d: int = 1) -> str:
+    return f"{min(v):.{d}f}–{max(v):.{d}f}"
+
+
+def pyrhs_sweep_rows(rows: dict[Key, dict[str, Any]]) -> list[list[Any]]:
+    out = []
+    for m in MODELS:
+        for s in PYRHS:
+            cells = []
+            for t in SWEEP:
+                r = rows.get((s, m, t), {})
+                cells.append(
+                    f"{fmt(med(r))}, {r['err']:.0e}"
+                    if r.get("status") == "ok"
+                    else r.get("status", "–")
+                )
+            out.append([m, s, *cells])
+    return out
+
+
+def problem_rows(d: dict[str, Any]) -> list[list[Any]]:
+    """Equal error: scipy's time at each scipy point, over RADAU5's time interpolated to that error."""
+    out = []
+    probs = list(dict.fromkeys(r["problem"] for r in d["rows"]))
+    for p in probs:
+        for jac in ("fd", "analytic"):
+            rs = [r for r in d["rows"] if r["problem"] == p and r["jac"] == jac
+                  and "time" in r["hairer"] and "time" in r["scipy"]]  # fmt: skip
+            pts = sorted(
+                (np.log10(r["hairer"]["err"]), np.log10(r["hairer"]["time"]))
+                for r in rs
+            )
+            ratios = []
+            for r in rs:
+                e = np.log10(r["scipy"]["err"])
+                if pts[0][0] <= e <= pts[-1][0]:
+                    th = 10 ** np.interp(e, [q[0] for q in pts], [q[1] for q in pts])
+                    ratios.append(r["scipy"]["time"] / th)
+            calls = [r["scipy"]["time"] / r["scipy"]["nfev"] * 1e6 for r in rs]
+            hcalls = [r["hairer"]["time"] / r["hairer"]["nfev"] * 1e6 for r in rs]
+            out.append([
+                p, "finite differences" if jac == "fd" else "analytic",
+                f"{min(ratios):.1f}–{max(ratios):.1f}×", f"{statistics.median(hcalls):.1f}",
+                f"{statistics.median(calls):.1f}",
+            ])  # fmt: skip
+        out[-1].append(f"{d['rhs_us'][p]:.1f}")
+        out[-2].append(f"{d['rhs_us'][p]:.1f}")
+    return out
+
+
+def bruss_jacobians(d: dict[str, Any]) -> tuple[int, int, int, int]:
+    r = next(r for r in d["rows"] if r["problem"].startswith("Brusselator") and r["jac"] == "fd"
+             and r["rtol"] == 1e-7)  # fmt: skip
+    return (
+        r["hairer"]["njev"],
+        r["hairer"]["nstep"],
+        r["scipy"]["njev"],
+        r["scipy"]["nstep"],
+    )
+
+
+def write_pyrhs_report() -> None:
+    rows, rows2 = load_pyrhs("pyrhs1"), load_pyrhs("pyrhs2")
+    probs = json.loads((RESULTS / "radau_pyrhs.json").read_text())
+    native = load_native("native3")
+    pairs = [
+        max(med(r), med(rows2[k])) / min(med(r), med(rows2[k]))
+        for k, r in rows.items()
+        if r["status"] == "ok" and rows2.get(k, {}).get("status") == "ok"
+    ]
+    bad = sorted(
+        f"{k[0]} on `{k[1]}` at {k[2]:g}"
+        for k, r in rows.items()
+        if r["status"] != "ok"
+    )
+    hj, hs, sj, ss = bruss_jacobians(probs)
+    q, q2 = pyrhs_ratios(rows), pyrhs_ratios(rows2)
+    gain08 = [
+        med(native["P0simraw", m, "radau", TOL]) / med(native["MNraw", m, "radau", TOL])
+        for m in MODELS
+    ]
+    cross = max(r["ref_check"] for r in probs["rows"])
+    (REPORTS / "09-python-rhs.md").write_text(f"""# Is it the solver or the model?
+
+[08-native-mxlpy.md](08-native-mxlpy.md) found `Native` Radau {span(gain08, 0)}× faster than scipy's Radau through `Simulator`:
+
+{table(["Model", "MN", "MNreuse", "MNwasm", "Scipy Radau", "Gain"], raw_rows(native))}
+
+That gain combines two changes. The integration loop moves from scipy's Python Radau to Hairer's compiled RADAU5, and the model moves from Python to compiled code. This report separates them. It adds N0, which is RADAU5 in C calling `Model.__call__` back through ctypes, the same Python function P0 hands to `solve_ivp`.
+
+## Result
+
+**The loop alone gives {span(q["loop"])}× at the same tolerance and {span(q["loop_eq"])}× at equal error. Compiling the model as well gives {span(q["model"], 0)}× on top.** That makes {span(q["both"], 0)}× in total ({span(q["both_eq"], 0)}× at equal error). Most of the gain needs both: once the loop is compiled, the Python model is nearly all that's left of the run time. The loop's share is largest on the small models, where `Model.__call__` is cheapest.
+
+Radau on every model, rtol = atol = 1e-8, bare `solve_ivp` or `run_radau5` without `Simulator`. The loop and model columns name where each part runs.
+
+{table(["Model", "Vars", "P0: scipy loop, Python model", "P3cffi: scipy loop, C model", "N0: C loop, Python model", "N3: C loop, C model", "Loop alone (P0 / N0)", "Model alone (P0 / P3cffi)", "Model after loop (N0 / N3)", "Both (P0 / N3)"], pyrhs_rows(rows))}
+
+## At equal error
+
+Scipy's Radau is more accurate than RADAU5 at the same tolerance, partly because RADAU5 tightens a requested rtol less than it says (it works with `0.1 rtol^(2/3)`), so the ratios above flatter the C loop. Each ratio here is the time P0 needs to reach the error N0 or N3 reached at 1e-8, interpolated along the tolerance sweep, divided by that route's time. Error metric as in [REPORT.md](REPORT.md).
+
+{table(["Model", "P0 error", "N0 error", "N3 error", "Loop alone, same error (P0 / N0)", "Both, same error (P0 / N3)"], pyrhs_error_rows(rows))}
+
+## Where the time goes
+
+Accepted steps and every RHS call, including finite-difference Jacobian columns. Scipy's `nfev` leaves those out, so its count here is `nfev + n·njev`. Time per call is the whole run divided by those calls, in µs.
+
+{table(["Model", "Steps P0 / N0", "RHS calls P0 / N0", "`Model.__call__` alone", "µs per call, P0", "P3cffi", "N0", "N3"], pyrhs_call_rows(rows))}
+
+- **C loop, Python model (N0):** time per call is at most about 8 µs above a bare `Model.__call__`. The loop, the ctypes crossing and RADAU5's linear algebra add little on top of the model.
+- **Scipy loop (P0, P3cffi):** scipy adds {span(scipy_overhead_us(rows), 0)} µs of its own Python per call (Newton iteration, `lu_solve`, norms, step control), whichever language the model is in. That's why compiling only the model (P3cffi) gains little on small models.
+- **Fewer calls:** RADAU5 also takes fewer steps and RHS calls than scipy at the same tolerance, but ends less accurate; the equal-error table accounts for that.
+
+## Classic stiff problems
+
+The same question on four textbook problems with small hand-written numpy RHS functions, with a finite-difference and an analytic Jacobian. RADAU5 runs here with Hairer's default settings, not the tuned `run_radau5`, calling `radau5_` directly. Tolerances sweep from 1e-3 to 1e-9. The speedup is scipy's time over RADAU5's time at scipy's error, at each scipy point inside RADAU5's range. The error metric is the largest relative error over components at t_end, without a floor, against a RADAU5 run at 1e-13 that scipy's own at 1e-12 matches within {cross:.0e}. `nfev` excludes Jacobian columns on both sides here.
+
+{table(["Problem", "Jacobian", "Speedup at equal error", "µs per nfev, RADAU5", "µs per nfev, scipy", "µs per bare RHS call"], problem_rows(probs))}
+
+- **Small systems:** the gain over scipy's Radau is about 5–20× at equal error, even with the RHS in Python. The 32× on HIRES with finite differences comes from a point where scipy's error is uneven across tolerances. RADAU5's time per call stays within a few µs of the bare RHS.
+- **Why larger than on MxlPy's models:** these RHS functions cost 1–10 µs, so scipy's per-call overhead dominates. `Model.__call__` costs 5–120 µs, which dilutes it.
+- **100 variables:** the RHS and the LU decompositions dominate both, and the gap closes. With finite differences RADAU5 is slower, because Hairer's default `THET = 0.001` recomputes the Jacobian almost every step ({hj} Jacobians in {hs} steps, against {sj} in {ss} for scipy) and each costs 100 Python calls. The tuned `run_radau5` reuses Jacobians, as [06-radau-tuning.md](06-radau-tuning.md) describes.
+
+## What this means
+
+- A compiled loop with a Python model is worth having where the model can't be lowered: it's {span(q["loop"])}× faster than scipy here ({span(q["loop_eq"])}× at equal error), with no change to the model.
+- For lowerable models, the model has to be compiled as well. That is where most of `Native`'s gain comes from.
+- Scipy could gain from a compiled Radau driver even with Python models. It has shipped Hairer's DOPRI5 and DOP853 under BSD terms for years, so licensing doesn't stand in the way. Its `solve_ivp` solvers are written step by step in Python, and RADAU5 runs its own loop, so it would not fit that interface easily.
+
+## How far to trust these numbers
+
+- **Reproducibility is worse than in the other reports:** {sum(p < 1.1 for p in pairs)} of {len(pairs)} cases agree within 10% between runs (8 s and 3 s budget per case), and the worst differs {max(pairs):.2f}×. Within a run, samples spread by about 5%. Another workload was running on the pinned core's hyperthread sibling during both runs, unlike for the other reports. The conclusions hold in both runs: the second gives {span(q2["loop"])}× for the loop alone, {span(q2["model"], 0)}× for the model on top and {span(q2["both"], 0)}× in total.
+- **Failures:** {", ".join(bad) if bad else "none"}.
+- **ctypes:** N0 calls Python through a ctypes trampoline, which costs a few µs per call. A Cython or cffi callback would cost less, so N0's figures slightly understate a compiled loop with a Python model.
+- **Same library:** N0 and N3 run the same `run_radau5` from the same build, so their ratio is the model alone.
+""")
+
+
 def main() -> None:
     REPORTS.mkdir(exist_ok=True)
     plt.rcParams["font.family"] = "sans-serif"
@@ -1170,6 +1423,7 @@ def main() -> None:
     write_tuning_report()
     write_jacobian_report()
     write_native_report()
+    write_pyrhs_report()
 
 
 if __name__ == "__main__":

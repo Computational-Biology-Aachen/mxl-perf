@@ -27,4 +27,8 @@ limit 900 "$PY" -m mxl_perf.matrix results/tuned2 --tuned --cpu "$CPU" --budget 
 limit 900 "$PY" -m mxl_perf.matrix results/native3 --native --cpu "$CPU" --budget 8 --timeout 120
 limit 600 "$PY" -m mxl_perf.matrix results/native4 --native --cpu "$CPU" --budget 3 --timeout 120
 limit 200 taskset -c "$CPU" "$PY" -W ignore -m mxl_perf.native_overhead results/native_overhead.json
+# Radau loop x model language: scipy or native loop, Python or compiled model.
+limit 2400 "$PY" -m mxl_perf.matrix results/pyrhs1 --pyrhs --cpu "$CPU" --budget 8 --timeout 300
+limit 1800 "$PY" -m mxl_perf.matrix results/pyrhs2 --pyrhs --cpu "$CPU" --budget 3 --timeout 300
+limit 600 env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 taskset -c "$CPU" "$PY" -m mxl_perf.radau_pyrhs results/radau_pyrhs.json
 "$PY" -m mxl_perf.report

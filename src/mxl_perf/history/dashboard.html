@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MxlPy history</title>
+<style>
+:root {
+  color-scheme: light;
+  --surface-0: #f6f6f4;
+  --surface-1: #ffffff;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e6e6e6;
+  --axis: #c8c8c8;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac;
+  --pos: #257de0; --neg: #ec4647;
+  --bad: #dc3c3d; --good: #008a17;
+  --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface-0: #111111; --surface-1: #191919;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --grid: #2a2a2a; --axis: #444444;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b;
+    --pos: #338ced; --neg: #eb6263; --bad: #eb6263; --good: #0aac23;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-0: #111111; --surface-1: #191919;
+  --text-primary: #efefef; --text-secondary: #9c9c9c;
+  --grid: #2a2a2a; --axis: #444444;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b;
+  --pos: #338ced; --neg: #eb6263; --bad: #eb6263; --good: #0aac23;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary); font: 14px/1.45 var(--font); }
+main { max-width: 1240px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 24px; margin: 0 0 4px; font-weight: 600; }
+h2 { font-size: 17px; margin: 40px 0 4px; font-weight: 600; }
+p.sub, .note { color: var(--text-secondary); margin: 0 0 12px; max-width: 75ch; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; margin: 20px 0 8px; }
+.seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 8px; overflow: hidden; }
+.seg button { font: inherit; border: 0; background: var(--surface-1); color: var(--text-secondary); padding: 6px 12px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--axis); }
+.seg button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); }
+.label { color: var(--text-secondary); margin-right: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 8px 0 4px; color: var(--text-primary); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 16px; height: 2px; border-radius: 1px; display: inline-block; }
+.legend i.bar { height: 10px; width: 10px; border-radius: 2px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr)); gap: 16px; }
+.card { background: var(--surface-1); border-radius: 10px; padding: 12px 12px 4px; position: relative; min-width: 0; }
+.card h3 { font-size: 13px; font-weight: 600; margin: 0 0 2px; }
+.card svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tick { fill: var(--text-secondary); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.gridline { stroke: var(--grid); stroke-width: 1; }
+.axisline { stroke: var(--axis); stroke-width: 1; }
+.cross { stroke: var(--text-secondary); stroke-width: 1; }
+.tip { position: absolute; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--axis); border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 16px #0002;
+  min-width: 170px; z-index: 5; display: none; }
+.tip .h { color: var(--text-secondary); margin-bottom: 4px; }
+.tip .r { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.tip .r i { width: 12px; height: 2px; display: inline-block; flex: none; }
+.tip .r b { font-variant-numeric: tabular-nums; min-width: 62px; }
+.tip .r em { color: var(--text-secondary); font-style: normal; }
+table { border-collapse: collapse; width: 100%; background: var(--surface-1); border-radius: 10px; overflow: hidden; font-size: 13px; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--grid); }
+th { color: var(--text-secondary); font-weight: 500; }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.scroll { overflow-x: auto; }
+.status-bad { color: var(--bad); } .status-good { color: var(--good); }
+details { margin-top: 16px; }
+summary { cursor: pointer; color: var(--text-secondary); }
+.empty { color: var(--text-secondary); padding: 24px 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>MxlPy history</h1>
+  <p class="sub" id="sub"></p>
+
+  <h2>Performance per release</h2>
+  <p class="note">Synthetic Michaelis–Menten chain with N species, t_end = 100, rtol = atol = 1e-6. Median wall time per step (log scale). Each version runs in its own env with the dependencies current at its release. A gap means the backend didn't exist yet; × marks an error or timeout.</p>
+  <div class="filters">
+    <span><span class="label">Step</span><span class="seg" id="steps"></span></span>
+    <span><span class="label">Metric</span><span class="seg" id="metric"></span></span>
+  </div>
+  <div class="legend" id="perf-legend"></div>
+  <div class="grid" id="perf"></div>
+
+  <h2>Changes between measured versions</h2>
+  <p class="note">Steps more than 15% slower or faster than the previous measured version, where the interquartile ranges don't overlap.</p>
+  <div class="scroll" id="changes"></div>
+
+  <h2>API surface</h2>
+  <p class="note">Static count over every tag, src/&lt;package&gt; only. Private = a name component starts with "_", unless a package re-exports it (e.g. <code>mxlpy.Model</code>). Churn compares public names (one per public alias) with the previous tag.</p>
+  <div class="legend" id="api-legend"></div>
+  <div class="grid" id="api"></div>
+  <div class="legend" id="churn-legend"></div>
+  <div class="grid" id="churn"></div>
+
+  <details>
+    <summary>Table view</summary>
+    <div class="scroll" id="table"></div>
+  </details>
+</main>
+<script>
+const DATA = /*DATA*/null;
+const NS = "http://www.w3.org/2000/svg";
+const COLORS = ["--s1", "--s2", "--s3", "--s4", "--s5"].map((v) => `var(${v})`);
+const STEP_LABEL = { build: "Build model", setup: "Setup + first run", warm: "Warm run", extract: "Result extraction" };
+const state = { step: "warm", metric: "median_s" };
+
+function el(tag, attrs = {}, parent) {
+  const isSvg = ["svg", "g", "path", "line", "text", "circle", "rect"].includes(tag);
+  const node = isSvg ? document.createElementNS(NS, tag) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "text") node.textContent = v;
+    else node.setAttribute(k, v);
+  }
+  if (parent) parent.appendChild(node);
+  return node;
+}
+
+function fmtTime(s) {
+  if (s == null) return "–";
+  if (s < 1e-3) return `${(s * 1e6).toPrecision(3)} µs`;
+  if (s < 1) return `${(s * 1e3).toPrecision(3)} ms`;
+  return `${s.toPrecision(3)} s`;
+}
+function fmtMB(kb) { return kb == null ? "–" : `${Math.round(kb / 1024)} MB`; }
+function fmtNum(n) { return n.toLocaleString("en-US"); }
+const METRICS = {
+  median_s: { label: "Time", fmt: fmtTime, log: true },
+  peak_rss_kb: { label: "Peak RSS", fmt: fmtMB, log: false },
+};
+
+// Line chart over an ordinal x axis. series: [{name, color, values: [num|null]}]
+function lineChart(card, { x, series, log, fmt, markers = [], tipExtra }) {
+  const W = Math.max(280, card.clientWidth - 24), H = 250, m = { l: 60, r: 12, t: 10, b: 50 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, card);
+  const vals = series.flatMap((s) => s.values).filter((v) => v != null && v > 0);
+  const tip = el("div", { class: "tip" }, card);
+  if (!vals.length) { el("text", { x: W / 2, y: H / 2, class: "tick", "text-anchor": "middle", text: "no data" }, svg); return; }
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  let ticks;
+  if (log) {
+    lo = 10 ** Math.floor(Math.log10(lo)); hi = 10 ** Math.ceil(Math.log10(hi));
+    if (lo === hi) hi = lo * 10;
+    ticks = []; for (let t = lo; t <= hi * 1.0001; t *= 10) ticks.push(t);
+  } else {
+    lo = 0; const step = 10 ** Math.floor(Math.log10(hi)); hi = Math.ceil(hi / step) * step;
+    ticks = []; for (let t = 0; t <= hi + 1e-9; t += hi / 4) ticks.push(t);
+  }
+  const yScale = (v) => {
+    const f = log ? (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) : (v - lo) / (hi - lo);
+    return m.t + (1 - f) * (H - m.t - m.b);
+  };
+  const step = (W - m.l - m.r) / Math.max(1, x.length - 1);
+  const xScale = (i) => m.l + i * step;
+  for (const t of ticks) {
+    el("line", { x1: m.l, x2: W - m.r, y1: yScale(t), y2: yScale(t), class: "gridline" }, svg);
+    el("text", { x: m.l - 6, y: yScale(t) + 3.5, class: "tick", "text-anchor": "end", text: fmt(t) }, svg);
+  }
+  el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, class: "axisline" }, svg);
+  const every = Math.ceil(x.length / Math.max(4, Math.floor(W / 44)));
+  x.forEach((lab, i) => {
+    if (i % every && i !== x.length - 1) return;
+    el("text", { x: xScale(i), y: H - m.b + 14, class: "tick", "text-anchor": "end",
+      transform: `rotate(-40 ${xScale(i)} ${H - m.b + 14})`, text: lab }, svg);
+  });
+  for (const s of series) {
+    let d = "", pen = false;
+    s.values.forEach((v, i) => {
+      if (v == null || v <= 0) { pen = false; return; }
+      d += `${pen ? "L" : "M"}${xScale(i).toFixed(1)},${yScale(v).toFixed(1)}`; pen = true;
+    });
+    el("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    s.values.forEach((v, i) => {  // isolated points still need a mark
+      const solo = v != null && v > 0 && (s.values[i - 1] == null) && (s.values[i + 1] == null);
+      if (solo) el("circle", { cx: xScale(i), cy: yScale(v), r: 4, fill: s.color, stroke: "var(--surface-1)", "stroke-width": 2 }, svg);
+    });
+  }
+  for (const mk of markers) {  // errors / timeouts along the baseline
+    const cx = xScale(mk.i), cy = H - m.b - 6;
+    el("path", { d: `M${cx - 4},${cy - 4}L${cx + 4},${cy + 4}M${cx + 4},${cy - 4}L${cx - 4},${cy + 4}`, stroke: mk.color, "stroke-width": 2, "stroke-linecap": "round" }, svg);
+  }
+  const cross = el("line", { y1: m.t, y2: H - m.b, class: "cross", visibility: "hidden" }, svg);
+  const dots = series.map((s) => el("circle", { r: 4, fill: s.color, stroke: "var(--surface-1)", "stroke-width": 2, visibility: "hidden" }, svg));
+  const hit = el("rect", { x: m.l - step / 2, y: 0, width: W - m.l - m.r + step, height: H, fill: "transparent", tabindex: 0 }, svg);
+  const show = (i) => {
+    cross.setAttribute("x1", xScale(i)); cross.setAttribute("x2", xScale(i)); cross.setAttribute("visibility", "visible");
+    series.forEach((s, k) => {
+      const v = s.values[i];
+      if (v == null || v <= 0) { dots[k].setAttribute("visibility", "hidden"); return; }
+      dots[k].setAttribute("cx", xScale(i)); dots[k].setAttribute("cy", yScale(v)); dots[k].setAttribute("visibility", "visible");
+    });
+    tip.replaceChildren();
+    el("div", { class: "h", text: x[i] }, tip);
+    series.forEach((s, k) => {
+      const r = el("div", { class: "r" }, tip);
+      el("i", { style: `background:${s.color}` }, r);
+      el("b", { text: s.values[i] == null ? "–" : fmt(s.values[i]) }, r);
+      el("span", { text: s.name }, r);
+      const extra = tipExtra ? tipExtra(k, i) : "";
+      if (extra) el("em", { text: extra }, r);
+    });
+    tip.style.display = "block";
+    const box = svg.getBoundingClientRect(), sx = box.width / W;
+    const left = xScale(i) * sx + 12;
+    tip.style.left = `${left + tip.offsetWidth > box.width ? left - tip.offsetWidth - 24 : left}px`;
+    tip.style.top = "28px";
+  };
+  const hide = () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); dots.forEach((d) => d.setAttribute("visibility", "hidden")); };
+  let cur = x.length - 1;
+  hit.addEventListener("pointermove", (e) => {
+    const box = svg.getBoundingClientRect();
+    const px = (e.clientX - box.left) * (W / box.width);
+    cur = Math.max(0, Math.min(x.length - 1, Math.round((px - m.l) / step))); show(cur);
+  });
+  hit.addEventListener("pointerleave", hide);
+  hit.addEventListener("focus", () => show(cur));
+  hit.addEventListener("blur", hide);
+  hit.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") cur = Math.min(x.length - 1, cur + 1);
+    else if (e.key === "ArrowLeft") cur = Math.max(0, cur - 1);
+    else return;
+    e.preventDefault(); show(cur);
+  });
+}
+
+// Diverging bars: up = added, down = removed, per x position
+function churnChart(card, x, up, down, extra) {
+  const W = Math.max(280, card.clientWidth - 24), H = 230, m = { l: 52, r: 8, t: 10, b: 50 };
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" }, card);
+  const tip = el("div", { class: "tip" }, card);
+  const hi = Math.max(1, ...up), lo = Math.max(1, ...down);
+  const mid = m.t + (H - m.t - m.b) * hi / (hi + lo);
+  const k = (H - m.t - m.b) / (hi + lo);
+  const band = (W - m.l - m.r) / x.length, bw = Math.min(24, band - 2);
+  const nice = (v) => { const p = 10 ** Math.floor(Math.log10(v)); return Math.floor(v / p) * p; };
+  for (const t of [nice(hi), 0, -nice(lo)]) {
+    const y = mid - t * k;
+    el("line", { x1: m.l, x2: W - m.r, y1: y, y2: y, class: t === 0 ? "axisline" : "gridline" }, svg);
+    el("text", { x: m.l - 6, y: y + 3.5, class: "tick", "text-anchor": "end", text: (t > 0 ? "+" : "") + fmtNum(t) }, svg);
+  }
+  const rounded = (x0, y0, w, h, dir) => {  // 4px rounded data end, square at the baseline
+    const r = Math.min(4, Math.abs(h), w / 2);
+    if (h <= 0) return "";
+    return dir > 0
+      ? `M${x0},${y0}V${y0 - h + r}Q${x0},${y0 - h} ${x0 + r},${y0 - h}H${x0 + w - r}Q${x0 + w},${y0 - h} ${x0 + w},${y0 - h + r}V${y0}Z`
+      : `M${x0},${y0}V${y0 + h - r}Q${x0},${y0 + h} ${x0 + r},${y0 + h}H${x0 + w - r}Q${x0 + w},${y0 + h} ${x0 + w},${y0 + h - r}V${y0}Z`;
+  };
+  const every = Math.ceil(x.length / Math.max(4, Math.floor(W / 44)));
+  x.forEach((lab, i) => {
+    const cx = m.l + band * (i + 0.5), x0 = cx - bw / 2;
+    el("path", { d: rounded(x0, mid - 1, bw, up[i] * k - 1, 1), fill: "var(--pos)" }, svg);
+    el("path", { d: rounded(x0, mid + 1, bw, down[i] * k - 1, -1), fill: "var(--neg)" }, svg);
+    if (!(i % every) || i === x.length - 1)
+      el("text", { x: cx, y: H - m.b + 14, class: "tick", "text-anchor": "end", transform: `rotate(-40 ${cx} ${H - m.b + 14})`, text: lab }, svg);
+    const hit = el("rect", { x: m.l + band * i, y: 0, width: band, height: H - m.b, fill: "transparent", tabindex: 0 }, svg);
+    const show = () => {
+      tip.replaceChildren();
+      el("div", { class: "h", text: `${lab} vs previous tag` }, tip);
+      for (const [c, v, n] of [["var(--pos)", up[i], "added"], ["var(--neg)", down[i], "removed"], ["var(--text-secondary)", extra[i], "signature changed"]]) {
+        const r = el("div", { class: "r" }, tip);
+        el("i", { style: `background:${c}` }, r); el("b", { text: fmtNum(v) }, r); el("span", { text: n }, r);
+      }
+      tip.style.display = "block";
+      const box = svg.getBoundingClientRect(), sx = box.width / W;
+      const left = cx * sx + 12;
+      tip.style.left = `${left + tip.offsetWidth > box.width ? left - tip.offsetWidth - 24 : left}px`;
+      tip.style.top = "20px";
+    };
+    hit.addEventListener("pointerenter", show); hit.addEventListener("focus", show);
+    hit.addEventListener("pointerleave", () => (tip.style.display = "none"));
+    hit.addEventListener("blur", () => (tip.style.display = "none"));
+  });
+}
+
+function legend(node, items, bar = false) {
+  node.replaceChildren();
+  for (const [name, color] of items) {
+    const s = el("span", {}, node);
+    el("i", { class: bar ? "bar" : "", style: `background:${color}` }, s);
+    s.appendChild(document.createTextNode(name));
+  }
+}
+
+function segmented(node, options, key) {
+  node.replaceChildren();
+  for (const [value, label] of options) {
+    const b = el("button", { type: "button", "aria-pressed": String(state[key] === value), text: label }, node);
+    b.addEventListener("click", () => { state[key] = value; render(); });
+  }
+}
+
+function render() {
+  const perf = DATA.perf;
+  const steps = ["build", "setup", "warm", "extract"].filter((s) => perf.some((r) => r.step === s));
+  segmented(document.getElementById("steps"), steps.map((s) => [s, STEP_LABEL[s]]), "step");
+  segmented(document.getElementById("metric"), Object.entries(METRICS).map(([k, v]) => [k, v.label]), "metric");
+  const metric = METRICS[state.metric];
+  const rows = perf.filter((r) => r.step === state.step);
+  const versions = [...new Set(perf.map((r) => r.version))];
+  const backends = state.step === "build" ? [DATA.model] : DATA.backends;
+  const color = (b) => COLORS[Math.max(0, DATA.backends.indexOf(b))];
+  legend(document.getElementById("perf-legend"), backends.map((b) => [b === DATA.model ? "model construction" : b, color(b)]));
+  const grid = document.getElementById("perf");
+  grid.replaceChildren();
+  if (!perf.length) { el("div", { class: "empty", text: "No perf rows yet: run ./history.sh CPU" }, grid); }
+  const sizes = [...new Set(perf.map((r) => r.n))].sort((a, b) => a - b);
+  for (const n of sizes) {
+    const card = el("div", { class: "card" }, grid);
+    el("h3", { text: `N = ${n}` }, card);
+    const at = (b, v) => rows.find((r) => r.backend === b && r.n === n && r.version === v);
+    const series = backends.map((b) => ({
+      name: b, color: color(b),
+      values: versions.map((v) => { const r = at(b, v); return r && r.status === "ok" ? r[state.metric] : null; }),
+    }));
+    const markers = [];
+    backends.forEach((b) => versions.forEach((v, i) => {
+      const r = at(b, v); if (r && (r.status === "error" || r.status === "timeout")) markers.push({ i, color: color(b) });
+    }));
+    lineChart(card, {
+      x: versions, series, log: metric.log, fmt: metric.fmt, markers,
+      tipExtra: (k, i) => {
+        const r = at(backends[k], versions[i]);
+        if (!r) return "";
+        if (r.status !== "ok") return r.status;
+        return r.err != null ? `err ${r.err.toExponential(1)}` : "";
+      },
+    });
+  }
+
+  // changes table
+  const ch = document.getElementById("changes");
+  ch.replaceChildren();
+  if (!DATA.changes.length) el("div", { class: "empty", text: "None flagged." }, ch);
+  else {
+    const t = el("table", {}, ch), hr = el("tr", {}, el("thead", {}, t));
+    for (const h of ["Backend", "N", "Step", "From", "To", "Before", "After", "Change"]) el("th", { text: h }, hr);
+    const tb = el("tbody", {}, t);
+    for (const c of DATA.changes) {
+      const tr = el("tr", {}, tb);
+      for (const v of [c.backend, c.n, STEP_LABEL[c.step], c.from, c.to]) el("td", { text: String(v) }, tr);
+      el("td", { class: "num", text: fmtTime(c.before_s) }, tr);
+      el("td", { class: "num", text: fmtTime(c.after_s) }, tr);
+      const slower = c.ratio > 1;
+      el("td", { class: `num ${slower ? "status-bad" : "status-good"}`, text: `${slower ? "▲ slower" : "▼ faster"} ×${(slower ? c.ratio : 1 / c.ratio).toFixed(2)}` }, tr);
+    }
+  }
+
+  // API
+  const api = DATA.api, av = api.map((r) => r.version);
+  legend(document.getElementById("api-legend"), [["public", COLORS[0]], ["private", COLORS[1]]]);  // files/LOC cards are single-series
+  const ag = document.getElementById("api");
+  ag.replaceChildren();
+  for (const [key, title] of [["classes", "Classes"], ["functions", "Top-level functions"], ["methods", "Methods"]]) {
+    const card = el("div", { class: "card" }, ag);
+    el("h3", { text: title }, card);
+    lineChart(card, { x: av, log: false, fmt: (v) => fmtNum(Math.round(v)),
+      series: [{ name: "public", color: COLORS[0], values: api.map((r) => r[key].public) },
+               { name: "private", color: COLORS[1], values: api.map((r) => r[key].private) }] });
+  }
+  for (const [title, values] of [["Files", api.map((r) => r.files)], ["Lines of code (non-blank)", api.map((r) => r.loc)]]) {
+    const card = el("div", { class: "card" }, ag);
+    el("h3", { text: title }, card);
+    lineChart(card, { x: av, log: false, fmt: (v) => fmtNum(Math.round(v)), series: [{ name: title, color: COLORS[0], values }] });
+  }
+  legend(document.getElementById("churn-legend"), [["public names added", "var(--pos)"], ["removed", "var(--neg)"]], true);
+  const cg = document.getElementById("churn");
+  cg.replaceChildren();
+  const cc = el("div", { class: "card", style: "grid-column: 1 / -1" }, cg);
+  el("h3", { text: "Public API churn per tag" }, cc);
+  churnChart(cc, av, api.map((r) => r.added), api.map((r) => r.removed), api.map((r) => r.changed));
+
+  // table view
+  const tv = document.getElementById("table");
+  tv.replaceChildren();
+  const t = el("table", {}, tv), hr = el("tr", {}, el("thead", {}, t));
+  for (const h of ["Version", "Date", "Backend", "N", "Status", "Median", "IQR", "Rel. error", "Peak RSS", "Ignored kwargs", "Message"]) el("th", { text: h }, hr);
+  const tb = el("tbody", {}, t);
+  for (const r of rows) {
+    const tr = el("tr", {}, tb);
+    for (const [v, num] of [[r.version], [r.date], [r.backend], [r.n, 1], [r.status], [fmtTime(r.median_s), 1], [fmtTime(r.iqr_s), 1],
+      [r.err == null ? "–" : r.err.toExponential(1), 1], [fmtMB(r.peak_rss_kb), 1], [(r.ignored_kwargs || []).join(", ")], [r.message || ""]])
+      el("td", { class: num ? "num" : "", text: String(v ?? "–") }, tr);
+  }
+}
+
+const versions = [...new Set(DATA.perf.map((r) => r.version))];
+document.getElementById("sub").textContent =
+  `Host ${DATA.host ?? "–"} · ${versions.length} measured versions · API surface of ${DATA.api.length} tags (${DATA.api[0]?.date ?? "?"} → ${DATA.api.at(-1)?.date ?? "?"}).`;
+render();
+let resizeTimer;
+new ResizeObserver(() => { clearTimeout(resizeTimer); resizeTimer = setTimeout(render, 150); }).observe(document.querySelector("main"));
+</script>
+</body>
+</html>

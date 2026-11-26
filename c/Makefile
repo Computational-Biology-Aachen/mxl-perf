@@ -4,7 +4,11 @@ SRC_C := ../../../pkg-js/mxlweb-core/src-c
 BLAS := $(abspath $(wildcard ../.venv/lib/python*/site-packages/scipy.libs/libscipy_openblas-*.so))
 LSODA_SRC := lsoda_wrapper.c lsoda/lsoda.c
 LSODA_LINK := $(BLAS) -Wl,-rpath,$(dir $(BLAS))
-SOURCES := radau5.c dc_decsol.c decsol.c dop853.c dopri5.c radau5_wrapper.c libf2c_stubs.c
+SOURCES := radau5.c dc_decsol.c decsol.c dop853.c dopri5.c solver_common.c libf2c_stubs.c
+# mxlweb-core's wrapper now has its own run_lsoda; ours (lsoda_wrapper.c) drives LSODA as
+# solve_ivp does, so theirs is compiled apart under another name.
+WRAPPER := $(SRC_C)/radau5_wrapper.c
+WRAPPER_FLAGS := -Drun_lsoda=mxlweb_run_lsoda -c $(WRAPPER)
 BUILD := ../build
 OPT ?= -O2
 CC := gcc
@@ -12,9 +16,11 @@ CFLAGS := -std=gnu17 -fPIC -w -I$(SRC_C) $(OPT)
 TAG ?= O2
 LIB := $(BUILD)/libhairer-$(TAG).so
 
-$(LIB): $(addprefix $(SRC_C)/,$(SOURCES)) $(LSODA_SRC)
+$(LIB): $(addprefix $(SRC_C)/,$(SOURCES)) $(WRAPPER) $(LSODA_SRC)
 	mkdir -p $(BUILD)
-	$(CC) $(CFLAGS) -Ilsoda -shared -o $@ $^ $(LSODA_LINK) -lm
+	$(CC) $(CFLAGS) $(WRAPPER_FLAGS) -o $@.wrapper.o
+	$(CC) $(CFLAGS) -Ilsoda -shared -o $@ $(filter-out $(WRAPPER),$^) $@.wrapper.o $(LSODA_LINK) -lm
+	rm -f $@.wrapper.o
 
 .PHONY: clean
 clean:
@@ -23,7 +29,9 @@ clean:
 # Standalone C0/C1 binary: make driver MODEL=<model.c> OUT=<binary>
 .PHONY: driver
 driver:
-	$(CC) -std=gnu17 -g -w -I$(SRC_C) $(OPT) driver.c count_shim.c $(MODEL) $(addprefix $(SRC_C)/,$(SOURCES)) -Ilsoda $(LSODA_SRC) -o $(OUT) $(LSODA_LINK) -lm
+	$(CC) -std=gnu17 -g -w -I$(SRC_C) $(OPT) $(WRAPPER_FLAGS) -o $(OUT).wrapper.o
+	$(CC) -std=gnu17 -g -w -I$(SRC_C) $(OPT) driver.c count_shim.c $(MODEL) $(addprefix $(SRC_C)/,$(SOURCES)) $(OUT).wrapper.o -Ilsoda $(LSODA_SRC) -o $(OUT) $(LSODA_LINK) -lm
+	rm -f $(OUT).wrapper.o
 
 .PHONY: shim
 shim: $(BUILD)/shim.so

@@ -399,6 +399,37 @@ class _NativeBase(Strategy):
         return dydt
 
 
+# MODEL_FN with raw addresses instead of POINTER(c_double): same C ABI, cheaper per call.
+_PY_MODEL_FN = ct.CFUNCTYPE(
+    None, ct.c_int, ct.c_double, ct.c_void_p, ct.c_void_p, ct.c_void_p
+)
+
+
+class N0PyModel(_NativeBase):
+    """Native loop, Python model: `Model.__call__`, the RHS P0 hands scipy, called back from C."""
+
+    name = "N0"
+
+    def prepare(self) -> None:
+        self._bind()
+        n, model = self.low.n, self.model
+        views: dict[int, np.ndarray] = {}
+
+        def view(addr: int) -> np.ndarray:
+            v = views.get(addr)
+            if v is None:
+                v = views[addr] = np.ctypeslib.as_array(
+                    (ct.c_double * n).from_address(addr)
+                )
+            return v
+
+        def fcn(_n: int, t: float, y: int, dydt: int, _pars: int) -> None:
+            view(dydt)[:] = model(t, view(y))
+
+        self.cb = _PY_MODEL_FN(fcn)
+        self.ptr = ct.cast(self.cb, ct.c_void_p).value
+
+
 class N1CShared(_NativeBase):
     name = "N1"
 
@@ -647,7 +678,7 @@ REGISTRY: dict[str, type[Strategy]] = {
     c.name: c
     for c in (
         P0Model, P0Simulator, P1Flat, P2NumbaWrapped, P3Ctypes, P3Cffi,
-        N1CShared, N2NumbaCfunc, N3Llvm, W1Wasmtime, W1bWasmMath, J1Jax,
+        N0PyModel, N1CShared, N2NumbaCfunc, N3Llvm, W1Wasmtime, W1bWasmMath, J1Jax,
         MxlpyNativeLlvm, MxlpyNativeReuse, MxlpyNativeWasm, P0SimulatorRaw,
         MxlpyNativeRawLlvm, MxlpyNativeRawReuse, MxlpyNativeRawWasm,
         MxlpyNativeLsoda, MxlpyNativeRawLsoda, MxlpyNativeWasmLsoda,

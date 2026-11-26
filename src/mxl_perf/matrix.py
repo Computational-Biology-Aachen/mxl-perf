@@ -119,6 +119,19 @@ def native_cases() -> list[tuple[str, str, str, float, float]]:
     return out
 
 
+PYRHS = ("P0", "P3cffi", "N0", "N3")
+
+
+def pyrhs_cases() -> list[tuple[str, str, str, float, float]]:
+    """Radau on every model: scipy or native loop, each with a Python or compiled model."""
+    return [
+        (s, name, "radau", t, t)
+        for name in BENCHES
+        for s in PYRHS
+        for t in POLICY_SWEEP
+    ]
+
+
 def run_case(
     case: tuple[str, str, str, float, float], args: argparse.Namespace
 ) -> dict[str, Any]:
@@ -190,6 +203,7 @@ def main() -> None:
     p.add_argument("--policy", action="store_true", help="LSODA non-stiff, Radau stiff")
     p.add_argument("--tuned", action="store_true", help="stiff Radau rows after tuning")
     p.add_argument("--native", action="store_true", help="MxlPy's Native integrator")
+    p.add_argument("--pyrhs", action="store_true", help="Radau loop x model language")
     args = p.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "machine.json").write_text(json.dumps(machine(), indent=2))
@@ -202,7 +216,9 @@ def main() -> None:
                 continue
             done.add((r["strategy"], r["model"], r["solver"], r["rtol"], r["atol"]))
     chosen = (
-        native_cases()
+        pyrhs_cases()
+        if args.pyrhs
+        else native_cases()
         if args.native
         else tuned_cases()
         if args.tuned

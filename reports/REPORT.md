@@ -31,6 +31,10 @@ C0 (hand-written) is the target for the first three models. C1 (generated) stand
 
 ![Time inside and outside the callback](shares.svg)
 
+## Is it the solver or the model?
+
+**Mostly the model, but only once the loop is compiled.** `Native`'s gain over scipy combines a compiled Radau loop and a compiled model. With Radau on every model at rtol = 1e-8, giving Hairer's RADAU5 the same Python `Model.__call__` scipy gets (N0) is 2.9–7.5× faster than scipy's Radau, or 1.4–3.4× at equal error. Compiling the model as well (N3) adds another 80–201×, for 261–1520× in total. Compiling only the model while keeping scipy's loop (P3cffi) gains just 1.3–11.0×. Once the loop is compiled, the Python model is nearly all that's left of the run time. See [09-python-rhs.md](09-python-rhs.md).
+
 ## Julia
 
 After tuning, our generated C Radau at `-O2` reaches Julia's error in no more time than `RadauIIA5` at every tolerance compared. LSODA.jl remains slower than native LSODA. What Julia did differently, and what changed in the C code, is in [06-radau-tuning.md](06-radau-tuning.md).
@@ -95,5 +99,6 @@ Each ratio is the time that route needs to reach C1's error at rtol = 1e-8, inte
 - [06-radau-tuning.md](06-radau-tuning.md): what made Julia faster and what changed in the C code
 - [07-jacobians.md](07-jacobians.md): automatic differentiation against a derived Jacobian
 - [08-native-mxlpy.md](08-native-mxlpy.md): MxlPy's `Native` integrator through `Simulator`, end to end
+- [09-python-rhs.md](09-python-rhs.md): how much of the gain comes from the compiled loop, and how much from the compiled model
 
 Raw data from the earlier all-solver run stays in `results/run1` and `results/run2`. No report uses it, except for `results/boundary.json`.
