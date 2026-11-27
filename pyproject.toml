@@ -11,7 +11,7 @@ dependencies = [
     "matplotlib>=3.10",
     "memray>=1.17",
     "mxlmodels",
-    "mxlpy",
+    "mxlpy[sundials]",
     "mxlpy-native",
     "numba>=0.68.0",
     "wasmtime>=30",
@@ -28,7 +28,7 @@ exclude-newer-package = { mxlpy = false, mxlmodels = false }
 [tool.uv.sources]
 mxlmodels = { path = "../../pkg-py/mxl-models", editable = true }
 mxlpy = { path = "../../pkg-py/MxlPy", editable = true }
-mxlpy-native = { path = "../../pkg-py/MxlPy/native", editable = true }
+mxlpy-native = { path = "../../pkg-py/mxlpy-native", editable = true }
 
 [build-system]
 requires = ["hatchling"]
@@ -58,3 +58,4 @@ ignore = [
 
 [tool.ruff.lint.per-file-ignores]
 "src/mxl_perf/report.py" = ["RUF001"] # report text uses × and µ
+"src/mxl_perf/report_gradients.py" = ["RUF001"]

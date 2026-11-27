@@ -26,6 +26,8 @@ Each case and profiling step has a time and memory limit, and so does each stage
 
 To regenerate only the reports: `.venv/bin/python -m mxl_perf.report`.
 
+The gradient and Jacobian stages (reports 10 and 11) need an MxlPy with the discrete adjoint (#256) and a matching mxlpy-native (ABI 5). `mxlpy-native` is installed editable from `../../pkg-py/mxlpy-native`, so check out matching branches of both before `uv sync`.
+
 ## MxlPy history
 
 How MxlPy's performance and API surface changed from release to release. Open [reports/history.html](reports/history.html) in a browser; it is self-contained.

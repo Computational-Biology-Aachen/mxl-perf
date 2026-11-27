@@ -100,5 +100,7 @@ Each ratio is the time that route needs to reach C1's error at rtol = 1e-8, inte
 - [07-jacobians.md](07-jacobians.md): automatic differentiation against a derived Jacobian
 - [08-native-mxlpy.md](08-native-mxlpy.md): MxlPy's `Native` integrator through `Simulator`, end to end
 - [09-python-rhs.md](09-python-rhs.md): how much of the gain comes from the compiled loop, and how much from the compiled model
+- [10-gradients.md](10-gradients.md): gradient methods (discrete and continuous adjoints, forward sensitivities, finite differences): time, memory and accuracy
+- [11-analytic-jacobian.md](11-analytic-jacobian.md): why Native's analytic Jacobian barely speeds up solves, against C codegen and mxlweb-core
 
 Raw data from the earlier all-solver run stays in `results/run1` and `results/run2`. No report uses it, except for `results/boundary.json`.

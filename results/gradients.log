@@ -1,0 +1,76 @@
+chain            n=3   reference            rtol=-      ok
+chain            n=3   discrete Radau       rtol=0.0001 ok  fwd     0.77 ms  bwd     0.22 ms  heap    0.08 MiB  err 7.0e-06
+chain            n=3   discrete LSODA       rtol=0.0001 ok  fwd     0.77 ms  bwd     0.20 ms  heap    0.07 MiB  err 3.3e-06
+chain            n=3   discrete CVODE_BDF   rtol=0.0001 ok  fwd     0.80 ms  bwd     0.21 ms  heap    0.07 MiB  err 5.4e-05
+chain            n=3   continuous Native    rtol=0.0001 ok  fwd     0.78 ms  bwd     0.47 ms  heap    0.18 MiB  err 1.0e-05
+chain            n=3   continuous Python    rtol=0.0001 ok  fwd     4.29 ms  bwd    39.93 ms  heap    0.16 MiB  err 5.9e-04
+chain            n=3   forward Sundials     rtol=0.0001 ok  fwd     8.56 ms  bwd     3.54 ms  heap    0.18 MiB  err 9.0e-06
+chain            n=3   FD Native            rtol=0.0001 ok  fwd    61.84 ms  bwd     3.35 ms  heap    0.18 MiB  err 3.1e-05
+chain            n=3   discrete Radau       rtol=1e-08  ok  fwd     0.74 ms  bwd     0.25 ms  heap    0.08 MiB  err 1.4e-08
+chain            n=3   discrete LSODA       rtol=1e-08  ok  fwd     0.78 ms  bwd     0.22 ms  heap    0.08 MiB  err 4.3e-09
+chain            n=3   discrete CVODE_BDF   rtol=1e-08  ok  fwd     0.84 ms  bwd     0.25 ms  heap    0.09 MiB  err 1.7e-08
+chain            n=3   continuous Native    rtol=1e-08  ok  fwd     0.80 ms  bwd     0.62 ms  heap    0.18 MiB  err 6.1e-08
+chain            n=3   continuous Python    rtol=1e-08  ok  fwd    13.70 ms  bwd   121.66 ms  heap    0.23 MiB  err 6.4e-08
+chain            n=3   forward Sundials     rtol=1e-08  ok  fwd    12.60 ms  bwd     3.42 ms  heap    0.17 MiB  err 6.7e-09
+chain            n=3   FD Native            rtol=1e-08  ok  fwd    63.47 ms  bwd     3.41 ms  heap    0.18 MiB  err 9.7e-07
+chain            n=10  reference            rtol=-      ok
+chain            n=10  discrete Radau       rtol=0.0001 ok  fwd     1.36 ms  bwd     0.51 ms  heap    0.28 MiB  err 1.5e-05
+chain            n=10  discrete LSODA       rtol=0.0001 ok  fwd     1.30 ms  bwd     0.45 ms  heap    0.23 MiB  err 1.8e-06
+chain            n=10  discrete CVODE_BDF   rtol=0.0001 ok  fwd     1.29 ms  bwd     0.33 ms  heap    0.23 MiB  err 7.0e-05
+chain            n=10  continuous Native    rtol=0.0001 ok  fwd     1.44 ms  bwd     1.90 ms  heap    0.54 MiB  err 2.6e-05
+chain            n=10  continuous Python    rtol=0.0001 ok  fwd    17.64 ms  bwd   139.18 ms  heap    0.37 MiB  err 3.4e-04
+chain            n=10  forward Sundials     rtol=0.0001 ok  fwd   152.05 ms  bwd    23.50 ms  heap   45.33 MiB  err 8.0e-05
+chain            n=10  FD Native            rtol=0.0001 ok  fwd   809.69 ms  bwd    24.35 ms  heap    0.73 MiB  err 3.6e-04
+chain            n=10  discrete Radau       rtol=1e-08  ok  fwd     1.85 ms  bwd     1.40 ms  heap    0.28 MiB  err 2.4e-08
+chain            n=10  discrete LSODA       rtol=1e-08  ok  fwd     1.40 ms  bwd     0.58 ms  heap    0.26 MiB  err 2.5e-09
+chain            n=10  discrete CVODE_BDF   rtol=1e-08  ok  fwd     1.61 ms  bwd     0.70 ms  heap    0.27 MiB  err 3.9e-08
+chain            n=10  continuous Native    rtol=1e-08  ok  fwd     1.74 ms  bwd     3.73 ms  heap    0.54 MiB  err 8.1e-08
+chain            n=10  continuous Python    rtol=1e-08  ok  fwd    79.49 ms  bwd   497.39 ms  heap    0.67 MiB  err 4.9e-08
+chain            n=10  forward Sundials     rtol=1e-08  ok  fwd   317.83 ms  bwd    23.91 ms  heap   45.28 MiB  err 1.9e-08
+chain            n=10  FD Native            rtol=1e-08  ok  fwd   857.12 ms  bwd    24.45 ms  heap    0.73 MiB  err 7.8e-06
+chain            n=30  reference            rtol=-      ok
+chain            n=30  discrete Radau       rtol=0.0001 ok  fwd    21.74 ms  bwd     5.51 ms  heap    7.74 MiB  err 1.4e-05
+chain            n=30  discrete LSODA       rtol=0.0001 ok  fwd    20.75 ms  bwd     3.18 ms  heap    7.55 MiB  err 2.9e-06
+chain            n=30  discrete CVODE_BDF   rtol=0.0001 ok  fwd    20.31 ms  bwd     1.95 ms  heap    7.52 MiB  err 8.0e-05
+chain            n=30  continuous Native    rtol=0.0001 ok  fwd    21.08 ms  bwd    20.40 ms  heap    8.43 MiB  err 8.4e-06
+chain            n=30  continuous Python    rtol=0.0001 ok  fwd   100.78 ms  bwd  1264.37 ms  heap    8.33 MiB  err 6.3e-05
+chain            n=30  FD Native            rtol=0.0001 ok  fwd 26739.53 ms  bwd   221.13 ms  heap    7.28 MiB  err 4.8e-05
+chain            n=30  discrete Radau       rtol=1e-08  ok  fwd    24.68 ms  bwd    16.85 ms  heap    7.74 MiB  err 4.3e-08
+chain            n=30  discrete LSODA       rtol=1e-08  ok  fwd    21.91 ms  bwd     4.58 ms  heap    7.61 MiB  err 2.8e-09
+chain            n=30  discrete CVODE_BDF   rtol=1e-08  ok  fwd    22.30 ms  bwd     5.16 ms  heap    7.61 MiB  err 2.5e-08
+chain            n=30  continuous Native    rtol=1e-08  ok  fwd    24.02 ms  bwd    39.99 ms  heap    8.43 MiB  err 2.4e-08
+chain            n=30  continuous Python    rtol=1e-08  ok  fwd   573.16 ms  bwd  4805.09 ms  heap    8.85 MiB  err 9.3e-09
+chain            n=30  FD Native            rtol=1e-08  ok  fwd 31851.42 ms  bwd   222.66 ms  heap    7.27 MiB  err 3.5e-06
+chain            n=10  reference            rtol=-      ok
+chain            n=10  discrete Radau       rtol=1e-08  ok  fwd     2.33 ms  bwd     2.05 ms  heap    0.28 MiB  err 9.2e-08
+chain            n=10  continuous Native    rtol=1e-08  ok  fwd     2.34 ms  bwd    15.08 ms  heap    0.54 MiB  err 9.1e-08
+chain            n=10  FD Native            rtol=1e-08  ok  fwd  1062.72 ms  bwd    28.69 ms  heap    0.73 MiB  err 5.7e-06
+chain            n=10  forward Sundials     rtol=1e-08  ok  fwd   727.18 ms  bwd    28.18 ms  heap   45.26 MiB  err 1.1e-08
+chain            n=10  reference            rtol=-      ok
+chain            n=10  discrete Radau       rtol=1e-08  ok  fwd     2.30 ms  bwd     2.01 ms  heap    0.28 MiB  err 1.1e-09
+chain            n=10  continuous Native    rtol=1e-08  ok  fwd     2.21 ms  bwd    29.65 ms  heap    0.54 MiB  err 8.1e-08
+chain            n=10  FD Native            rtol=1e-08  ok  fwd  1140.23 ms  bwd    26.71 ms  heap    0.73 MiB  err 1.0e-06
+chain            n=10  forward Sundials     rtol=1e-08  ok  fwd   814.94 ms  bwd    27.54 ms  heap   45.17 MiB  err 2.2e-10
+matuszynska2019  n=-   reference            rtol=-      ok
+matuszynska2019  n=-   discrete Radau       rtol=1e-06  ok  fwd     7.37 ms  bwd    18.54 ms  heap    0.49 MiB  err 1.1e-05
+matuszynska2019  n=-   continuous Native    rtol=1e-06  failed
+matuszynska2019  n=-   continuous Python    rtol=1e-06  failed
+matuszynska2019  n=-   forward Sundials     rtol=1e-06  failed
+matuszynska2019  n=-   FD Native            rtol=1e-06  ok  fwd  2305.56 ms  bwd    30.56 ms  heap    1.13 MiB  err 1.4e-03
+pfennig2024      n=-   reference            rtol=-      ok
+pfennig2024      n=-   discrete Radau       rtol=1e-06  failed
+pfennig2024      n=-   continuous Native    rtol=1e-06  failed
+pfennig2024      n=-   continuous Python    rtol=1e-06  failed
+pfennig2024      n=-   forward Sundials     rtol=1e-06  timeout/oom
+pfennig2024      n=-   FD Native            rtol=1e-06  ok  fwd  1802.90 ms  bwd    21.64 ms  heap    0.99 MiB  err 7.6e-05
+ebeling2026      n=-   reference            rtol=-      failed
+no reference for {'problem': 'ebeling2026', 'method': 'discrete Radau', 'rtol': 1e-06}, error column will be missing
+ebeling2026      n=-   discrete Radau       rtol=1e-06  failed
+no reference for {'problem': 'ebeling2026', 'method': 'continuous Native', 'rtol': 1e-06}, error column will be missing
+ebeling2026      n=-   continuous Native    rtol=1e-06  timeout/oom
+no reference for {'problem': 'ebeling2026', 'method': 'continuous Python', 'rtol': 1e-06}, error column will be missing
+ebeling2026      n=-   continuous Python    rtol=1e-06  timeout/oom
+no reference for {'problem': 'ebeling2026', 'method': 'forward Sundials', 'rtol': 1e-06}, error column will be missing
+ebeling2026      n=-   forward Sundials     rtol=1e-06  failed
+no reference for {'problem': 'ebeling2026', 'method': 'FD Native', 'rtol': 1e-06}, error column will be missing
+ebeling2026      n=-   FD Native            rtol=1e-06  ok  fwd  7702.60 ms  bwd    40.10 ms  heap    2.19 MiB  err nan

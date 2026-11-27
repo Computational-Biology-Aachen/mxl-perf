@@ -31,4 +31,9 @@ limit 200 taskset -c "$CPU" "$PY" -W ignore -m mxl_perf.native_overhead results/
 limit 2400 "$PY" -m mxl_perf.matrix results/pyrhs1 --pyrhs --cpu "$CPU" --budget 8 --timeout 300
 limit 1800 "$PY" -m mxl_perf.matrix results/pyrhs2 --pyrhs --cpu "$CPU" --budget 3 --timeout 300
 limit 600 env OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 taskset -c "$CPU" "$PY" -m mxl_perf.radau_pyrhs results/radau_pyrhs.json
+# Gradients (#256) and analytic Jacobians: need MxlPy and mxlpy-native with ABI 5 (discrete adjoint).
+limit 7200 "$PY" -m mxl_perf.gradients results/gradients --cpu "$CPU" --timeout 900 --memory 6G
+limit 1800 taskset -c "$CPU" "$PY" -m mxl_perf.jac_native results/jac_native.json --cpu "$CPU"
+limit 1800 taskset -c "$CPU" "$PY" -m mxl_perf.jac_native results/jac_native.json --simulator
+limit 3600 "$PY" -m mxl_perf.fit_backends results/fit_backends.jsonl --cpu "$CPU" --timeout 1500
 "$PY" -m mxl_perf.report
