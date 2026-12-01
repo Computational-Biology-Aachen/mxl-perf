@@ -17,7 +17,9 @@ methods (`adjoint_sensitivities.time_course_pullback`):
 Times: `first` is the first pullback (code generation included), `forward` the warm
 pullback (the solve, plus the tape or the sensitivities), `backward` the warm call of
 the pullback with `w`. Memory: memray tracks every heap allocation (C included) of one
-warm forward + backward, and reports its peak (`heap_peak`) and total (`heap_total`);
+warm forward + backward, and reports its peak (`heap_peak`). The capture is aggregated,
+as a full one of FD through Sundials on pfennig2024 grew to ~6 GB; it has no
+allocation count (its `total_allocations` counts aggregated stacks) or total bytes.
 `tape` is the bytes the discrete adjoint recorded. `rss` is the process's peak RSS,
 which includes MxlPy, llvmlite and code generation. Errors: max |g - g_ref| / max |g_ref|
 against a tight reference (`ref`).
@@ -221,16 +223,15 @@ def run_case(case: dict, out_dir: Path) -> dict:
 
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "m.bin"
-        with memray.Tracker(path, trace_python_allocators=True):
+        with memray.Tracker(
+            path,
+            trace_python_allocators=True,
+            file_format=memray.FileFormat.AGGREGATED_ALLOCATIONS,
+        ):
             pb = pullback()
             pb(w).unwrap_or_err()
             del pb
-        meta = memray.FileReader(path).metadata
-        row["heap_peak"] = meta.peak_memory
-        row["heap_total"] = int(meta.total_allocations)
-        row["heap_bytes_total"] = sum(
-            a.size for a in memray.FileReader(path).get_allocation_records()
-        )
+        row["heap_peak"] = memray.FileReader(path).metadata.peak_memory
 
     ref_path = out_dir / f"ref_{key(case, ref=True)}.npy"
     if ref_path.exists():
