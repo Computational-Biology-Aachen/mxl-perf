@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import importlib
 import json
+import logging
 import os
 import resource
 import statistics
@@ -243,20 +244,61 @@ def run_case(case: dict, out_dir: Path) -> dict:
 
 
 def reference(model: Any, wrt: list[str], w: Any, case: dict) -> Any:
-    """Forward sensitivities at 1e-12 where affordable, else the discrete adjoint at 1e-12."""
+    """Forward sensitivities at 1e-12 where affordable, else the discrete adjoint at 1e-12.
+
+    Forward sensitivities silently fall back to finite differences when the model
+    can't be differentiated symbolically (pfennig2024); that isn't a reference, so
+    such models use the discrete adjoint too. The fallback is caught by its log
+    message, which aborts the forward run before any finite differences. (Models
+    `forward_sensitivities` declines up front, e.g. with events, fall back without a
+    log; none of the benchmark models has them.)
+    """
     from mxlpy import adjoint_sensitivities as adj
     from mxlpy.integrators import Native, Sundials
 
     if len(w.columns) * len(wrt) <= 3000:
-        method, integ = "forward", partial(Sundials, rtol=1e-12, atol=1e-14)
-    else:
-        method = "discrete_adjoint"
-        integ = partial(
-            Native, rtol=1e-12, atol=1e-14, backend="llvm", max_tape_bytes=2**33
-        )
-    case["ref_method"] = method
-    res = adj.time_course(model, w, wrt, method=method, integrator=integ)
+        log = logging.getLogger("mxlpy.forward_sensitivities._core")
+        abort = _AbortOnFallback()
+        log.addHandler(abort)
+        try:
+            res = adj.time_course(
+                model,
+                w,
+                wrt,
+                method="forward",
+                integrator=partial(Sundials, rtol=1e-12, atol=1e-14),
+            )
+            case["ref_method"] = "forward"
+            return res.unwrap_or_err().gradient.to_numpy()
+        except _FellBackError:
+            pass
+        finally:
+            log.removeHandler(abort)
+    case["ref_method"] = "discrete_adjoint"
+    integ = partial(
+        Native, rtol=1e-12, atol=1e-14, backend="llvm", max_tape_bytes=2**33
+    )
+    res = adj.time_course(model, w, wrt, method="discrete_adjoint", integrator=integ)
     return res.unwrap_or_err().gradient.to_numpy()
+
+
+class _FellBackError(Exception):
+    """Forward sensitivities were about to fall back to finite differences."""
+
+
+class _AbortOnFallback(logging.Handler):
+    """Raises `_FellBackError` when forward sensitivities log their fallback.
+
+    `Logger.callHandlers` doesn't catch exceptions from `emit`, so this aborts the
+    run at the log call, before any finite differences.
+    """
+
+    def __init__(self) -> None:
+        super().__init__(logging.WARNING)
+
+    def emit(self, record: logging.LogRecord) -> None:
+        if "finite-difference sensitivities" in record.getMessage():
+            raise _FellBackError(record.getMessage())
 
 
 ###############################################################################
