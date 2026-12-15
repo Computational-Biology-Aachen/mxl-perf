@@ -358,7 +358,7 @@ function render() {
 
   // API
   const api = DATA.api, av = api.map((r) => r.version);
-  legend(document.getElementById("api-legend"), [["public", COLORS[0]], ["private", COLORS[1]]]);  // files/LOC cards are single-series
+  legend(document.getElementById("api-legend"), [["public", COLORS[0]], ["private", COLORS[1]]]);  // files/LOC cards carry their own src/tests legend
   const ag = document.getElementById("api");
   ag.replaceChildren();
   for (const [key, title] of [["classes", "Classes"], ["functions", "Top-level functions"], ["methods", "Methods"]]) {
@@ -368,10 +368,16 @@ function render() {
       series: [{ name: "public", color: COLORS[0], values: api.map((r) => r[key].public) },
                { name: "private", color: COLORS[1], values: api.map((r) => r[key].private) }] });
   }
-  for (const [title, values] of [["Files", api.map((r) => r.files)], ["Lines of code (non-blank)", api.map((r) => r.loc)]]) {
+  // package (src/, without example_models) vs hand-written tests/ vs the generated
+  // SBML test-suite models in tests/sbml/assets/
+  for (const [key, title] of [["files", "Files"], ["loc", "Lines of code (non-blank)"]]) {
     const card = el("div", { class: "card" }, ag);
     el("h3", { text: title }, card);
-    lineChart(card, { x: av, log: false, fmt: (v) => fmtNum(Math.round(v)), series: [{ name: title, color: COLORS[0], values }] });
+    legend(el("div", { class: "legend" }, card), [["src", COLORS[0]], ["tests", COLORS[2]], ["generated SBML test models", COLORS[3]]]);
+    lineChart(card, { x: av, log: false, fmt: (v) => fmtNum(Math.round(v)),
+      series: [{ name: "src", color: COLORS[0], values: api.map((r) => r[key]) },
+               { name: "tests", color: COLORS[2], values: api.map((r) => r.tests?.[key] ?? null) },
+               { name: "SBML test models", color: COLORS[3], values: api.map((r) => r.test_assets?.[key] ?? null) }] });
   }
   legend(document.getElementById("churn-legend"), [["public names added", "var(--pos)"], ["removed", "var(--neg)"]], true);
   const cg = document.getElementById("churn");

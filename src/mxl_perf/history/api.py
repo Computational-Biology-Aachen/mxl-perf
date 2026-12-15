@@ -1,6 +1,7 @@
 """Static API surface of every MxlPy tag (and HEAD), read from `git archive`.
 
-Per tag: files, LOC, classes, top-level functions and methods, split public/private
+Per tag: files and LOC (package, hand-written tests, generated SBML test models and
+examples separately), classes, top-level functions and methods, split public/private
 (private = any name component starts with "_" and isn't a dunder, unless the object is
 re-exported from a public module, e.g. `mxlpy.Model` from `mxlpy._kinetic_builder`), plus
 the sorted public symbol list with call signatures, from which churn is derived.
@@ -25,6 +26,8 @@ from mxl_perf.history.envs import MXLPY, ROOT, git
 
 OUT = ROOT / "results/history"
 EXAMPLES = "example_models"
+TESTS = "tests"
+TEST_ASSETS = "tests/sbml/assets"  # generated: one model per SBML test-suite case
 
 
 def tags() -> list[str]:
@@ -33,9 +36,9 @@ def tags() -> list[str]:
 
 
 def archive(ref: str) -> dict[str, str]:
-    """path -> source of every .py under src/ at `ref`."""
+    """path -> source of every .py under src/ and tests/ at `ref`."""
     raw = subprocess.run(
-        ["git", "-C", str(MXLPY), "archive", "--format=tar", ref, "src"],
+        ["git", "-C", str(MXLPY), "archive", "--format=tar", ref, "src", TESTS],
         capture_output=True, check=True,
     ).stdout  # fmt: skip
     out = {}
@@ -130,13 +133,21 @@ def public_path(module: str) -> bool:
 
 def surface(ref: str) -> tuple[dict[str, Any], list[str]]:
     files = archive(ref)
-    pkgs = Counter(p.split("/")[1] for p in files if p.count("/") >= 2)
+    pkgs = Counter(
+        p.split("/")[1] for p in files if p.startswith("src/") and p.count("/") >= 2
+    )
     pkg = next(p for p, _ in pkgs.most_common() if p != EXAMPLES)
     all_entries: list[Entry] = []
     aliases: dict[str, str] = {}
-    loc = n_files = ex_files = ex_loc = errors = 0
+    loc = n_files = ex_files = ex_loc = t_files = t_loc = a_files = a_loc = errors = 0
     for path, src in sorted(files.items()):
         lines = sum(1 for line in src.splitlines() if line.strip())
+        if path.startswith(f"{TEST_ASSETS}/"):
+            a_files, a_loc = a_files + 1, a_loc + lines
+            continue
+        if path.startswith(f"{TESTS}/"):
+            t_files, t_loc = t_files + 1, t_loc + lines
+            continue
         parts = Path(path).with_suffix("").parts[1:]
         if parts[0] == EXAMPLES:
             ex_files, ex_loc = ex_files + 1, ex_loc + lines
@@ -199,6 +210,8 @@ def surface(ref: str) -> tuple[dict[str, Any], list[str]]:
         },
         "public_names": len(symbols),  # symbols x public aliases
         "examples": {"files": ex_files, "loc": ex_loc},
+        "tests": {"files": t_files, "loc": t_loc},
+        "test_assets": {"files": a_files, "loc": a_loc},
         "parse_errors": errors,
     }
     # the package rename (modelbase2 -> mxlpy) shouldn't count as churn
