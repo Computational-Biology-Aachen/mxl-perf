@@ -30,7 +30,9 @@ The gradient and Jacobian stages (reports 10 and 11) need an MxlPy with the disc
 
 ## MxlPy history
 
-How MxlPy's performance and API surface changed from release to release. Open [reports/history.html](reports/history.html) in a browser; it is self-contained.
+How MxlPy's performance and API surface changed from release to release. It's published at <https://computational-biology-aachen.github.io/mxl-perf/>. Locally, open [reports/history.html](reports/history.html) in a browser; it is self-contained.
+
+The `history` workflow rebuilds the page on every MxlPy release (MxlPy's `release.yml` sends a `repository_dispatch`), on manual dispatch, and on pushes that change `results/history/` or `src/mxl_perf/history/`. CI only recomputes the API surface. Timings depend on the machine, so they come from the committed `results/history/perf.jsonl`. After a release, run `./history.sh 4 --versions new` on the laptop and push the results.
 
 ```bash
 ./history.sh 4                           # every 5th release + HEAD

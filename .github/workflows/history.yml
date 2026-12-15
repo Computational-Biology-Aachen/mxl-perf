@@ -1,0 +1,70 @@
+name: history
+
+# Rebuilds reports/history.html and deploys it to GitHub Pages.
+# The API/LOC part is recomputed from MxlPy's tags on every run (deterministic,
+# any machine). Perf rows can't be measured here (hosted runners differ from run
+# to run; the dashboard compares only within one host), so they come from the
+# committed results/history/perf.jsonl, written by `./history.sh` on the laptop.
+# Nothing is committed back.
+
+on:
+  # sent by MxlPy's release.yml once a release reached PyPI
+  repository_dispatch:
+    types: [mxlpy-release]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - results/history/**
+      - src/mxl_perf/history/**
+      - .github/workflows/history.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # same layout as the meta-repo: envs.MXLPY = <repo>/../../pkg-py/MxlPy
+      - uses: actions/checkout@v6
+        with:
+          path: misc/mxl-perf
+      - uses: actions/checkout@v6
+        with:
+          repository: Computational-Biology-Aachen/MxlPy
+          path: pkg-py/MxlPy
+          fetch-depth: 0 # api.py reads every v* tag with git archive
+      - uses: astral-sh/setup-uv@v8.2.0
+      # no `uv sync`: the project's path deps (mxl-models, mxlpy-native) aren't
+      # checked out; api.py is stdlib-only and the dashboard only needs numpy
+      - name: API surface + dashboard
+        working-directory: misc/mxl-perf
+        env:
+          PYTHONPATH: src
+        run: |
+          uv run --no-project --python 3.13 --with numpy python -m mxl_perf.history.api
+          uv run --no-project --python 3.13 --with numpy python -m mxl_perf.history.dashboard
+          mkdir -p "$GITHUB_WORKSPACE/_site"
+          cp reports/history.html "$GITHUB_WORKSPACE/_site/index.html"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
