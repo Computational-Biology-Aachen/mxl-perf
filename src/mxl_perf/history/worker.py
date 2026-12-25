@@ -28,7 +28,8 @@ import numpy as np
 
 STEPS = ("build", "setup", "warm", "extract")
 MODEL = "model"  # pseudo-backend: the backend-independent build step only
-BACKENDS = ("scipy", "diffrax", "native-llvm", "native-wasm", "sundials")
+DEFAULT = "default"  # whatever DefaultIntegrator is in this version's env
+BACKENDS = (DEFAULT, "scipy", "diffrax", "native-llvm", "native-wasm", "sundials")
 SIZES = (10, 100, 1000)
 T_END = 100.0
 STEPS_OUT = 200
@@ -125,9 +126,12 @@ class Unavailable(Exception):  # noqa: N818
 def integrator_class(backend: str) -> type:
     import mxlpy.integrators as ints
 
-    name = {"scipy": "Scipy", "diffrax": "Diffrax", "sundials": "Sundials"}.get(
-        backend, "Native"
-    )
+    name = {
+        DEFAULT: "DefaultIntegrator",
+        "scipy": "Scipy",
+        "diffrax": "Diffrax",
+        "sundials": "Sundials",
+    }.get(backend, "Native")
     try:
         cls = getattr(ints, name)
     except (AttributeError, ImportError) as e:
@@ -181,6 +185,14 @@ def make_simulator(model: Any, factory: Any) -> Any:
     from mxlpy import Simulator
 
     return Simulator(model, integrator=factory)
+
+
+def integrator_name(sim: Any) -> str:
+    """Class doing the work, e.g. "Auto (Native)" where Auto picked Native."""
+    outer = sim.integrator
+    name = type(outer).__name__
+    inner = getattr(outer, "integrator", None)
+    return name if inner is None else f"{name} ({type(inner).__name__})"
 
 
 def simulate(sim: Any) -> None:
@@ -295,6 +307,7 @@ def run(args: argparse.Namespace, rows: dict[str, dict[str, Any]]) -> None:
         else None
     )
     common["err"] = err
+    common["integrator"] = integrator_name(sim)
     done("setup", status="ok", median_s=t_init + t_first, init_s=t_init,
          first_run_s=t_first, repeats=1, **common)  # fmt: skip
 

@@ -85,7 +85,7 @@ summary { cursor: pointer; color: var(--text-secondary); }
   <p class="sub" id="sub"></p>
 
   <h2>Performance per release</h2>
-  <p class="note">Synthetic Michaelis–Menten chain with N species, t_end = 100, rtol = atol = 1e-6. Median wall time per step (log scale). Each version runs in its own env with the dependencies current at its release. A gap means the backend didn't exist yet; × marks an error or timeout.</p>
+  <p class="note">Synthetic Michaelis–Menten chain with N species, t_end = 100, rtol = atol = 1e-6. Median wall time per step (log scale). Each version runs in its own env with the dependencies current at its release. Simulations use the version's default integrator (hover for its name): Scipy's LSODA up to 0.65, CVODE BDF via Sundials from 0.70, and Auto (CVODE BDF in Native where the model compiles) after 0.77. Installs with Assimulo (conda only) defaulted to that up to 0.77; it isn't measured. A gap means the step wasn't measured for that version; × marks an error or timeout.</p>
   <div class="filters">
     <span><span class="label">Step</span><span class="seg" id="steps"></span></span>
     <span><span class="label">Metric</span><span class="seg" id="metric"></span></span>
@@ -333,7 +333,7 @@ function render() {
         const r = at(backends[k], versions[i]);
         if (!r) return "";
         if (r.status !== "ok") return r.status;
-        return r.err != null ? `err ${r.err.toExponential(1)}` : "";
+        return [r.integrator, r.err != null ? `err ${r.err.toExponential(1)}` : ""].filter(Boolean).join(", ");
       },
     });
   }
@@ -344,11 +344,11 @@ function render() {
   if (!DATA.changes.length) el("div", { class: "empty", text: "None flagged." }, ch);
   else {
     const t = el("table", {}, ch), hr = el("tr", {}, el("thead", {}, t));
-    for (const h of ["Backend", "N", "Step", "From", "To", "Before", "After", "Change"]) el("th", { text: h }, hr);
+    for (const h of ["Integrator", "N", "Step", "From", "To", "Before", "After", "Change"]) el("th", { text: h }, hr);
     const tb = el("tbody", {}, t);
     for (const c of DATA.changes) {
       const tr = el("tr", {}, tb);
-      for (const v of [c.backend, c.n, STEP_LABEL[c.step], c.from, c.to]) el("td", { text: String(v) }, tr);
+      for (const v of [[...new Set(c.integrators)].map((x) => x ?? "–").join(" → "), c.n, STEP_LABEL[c.step], c.from, c.to]) el("td", { text: String(v) }, tr);
       el("td", { class: "num", text: fmtTime(c.before_s) }, tr);
       el("td", { class: "num", text: fmtTime(c.after_s) }, tr);
       const slower = c.ratio > 1;
@@ -390,11 +390,11 @@ function render() {
   const tv = document.getElementById("table");
   tv.replaceChildren();
   const t = el("table", {}, tv), hr = el("tr", {}, el("thead", {}, t));
-  for (const h of ["Version", "Date", "Backend", "N", "Status", "Median", "IQR", "Rel. error", "Peak RSS", "Ignored kwargs", "Message"]) el("th", { text: h }, hr);
+  for (const h of ["Version", "Date", "Integrator", "N", "Status", "Median", "IQR", "Rel. error", "Peak RSS", "Ignored kwargs", "Message"]) el("th", { text: h }, hr);
   const tb = el("tbody", {}, t);
   for (const r of rows) {
     const tr = el("tr", {}, tb);
-    for (const [v, num] of [[r.version], [r.date], [r.backend], [r.n, 1], [r.status], [fmtTime(r.median_s), 1], [fmtTime(r.iqr_s), 1],
+    for (const [v, num] of [[r.version], [r.date], [r.integrator], [r.n, 1], [r.status], [fmtTime(r.median_s), 1], [fmtTime(r.iqr_s), 1],
       [r.err == null ? "–" : r.err.toExponential(1), 1], [fmtMB(r.peak_rss_kb), 1], [(r.ignored_kwargs || []).join(", ")], [r.message || ""]])
       el("td", { class: num ? "num" : "", text: String(v ?? "–") }, tr);
   }

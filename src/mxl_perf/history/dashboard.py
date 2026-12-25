@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 from mxl_perf.history.envs import ROOT
-from mxl_perf.history.worker import BACKENDS, MODEL
+from mxl_perf.history.worker import DEFAULT, MODEL
 
 RESULTS = ROOT / "results/history"
 OUT = ROOT / "reports/history.html"
@@ -38,10 +38,11 @@ def perf_rows() -> tuple[str | None, list[dict[str, Any]]]:
     host = Counter(r["host"] for r in rows).most_common(1)[0][0]
     last: dict[tuple, dict[str, Any]] = {}  # re-runs append; the newest row wins
     for r in rows:
-        if r["host"] == host:
+        # the page follows the default integrator; other backends stay in perf.jsonl
+        if r["host"] == host and r["backend"] in {DEFAULT, MODEL}:
             last[(r["version"], r["backend"], r["n"], r["step"])] = r
     keep = ("version", "sha", "date", "backend", "n", "step", "status", "median_s",
-            "iqr_s", "err", "ignored_kwargs", "repeats", "peak_rss_kb")  # fmt: skip
+            "iqr_s", "err", "integrator", "ignored_kwargs", "repeats", "peak_rss_kb")  # fmt: skip
     out = []
     for r in last.values():
         row = {k: r.get(k) for k in keep}
@@ -69,6 +70,7 @@ def changes(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
             apart = lo_b > hi_a or hi_b < lo_a
             if apart and (ratio > REGRESSION or ratio < 1 / REGRESSION):
                 out.append({"backend": backend, "n": n, "step": step,
+                            "integrators": [prev["integrator"], cur["integrator"]],
                             "from": prev["version"], "to": cur["version"],
                             "ratio": ratio, "before_s": a, "after_s": b})  # fmt: skip
     return sorted(out, key=lambda c: -abs(c["ratio"] - 1))
@@ -95,7 +97,7 @@ def main() -> None:
     host, perf = perf_rows()
     data = {
         "host": host,
-        "backends": list(BACKENDS),
+        "backends": [DEFAULT],
         "model": MODEL,
         "perf": perf,
         "changes": changes(perf),
